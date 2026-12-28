@@ -12,8 +12,15 @@ Live client: [https://skillnear.vercel.app](https://skillnear.vercel.app)
 
 ---
 
+## Screenshot
+
+![SkillNear Homepage](client/public/skillnearss.png)
+
+---
+
 ## Table of Contents
 
+- [Screenshot](#screenshot)
 - [Project Purpose](#project-purpose)
 - [Core Features](#core-features)
 - [User Roles](#user-roles)
