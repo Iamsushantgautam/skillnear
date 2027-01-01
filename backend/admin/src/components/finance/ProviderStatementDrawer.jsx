@@ -253,7 +253,7 @@ const ProviderStatementDrawer = ({
                   <tr>
                     <th>Settlement #</th>
                     <th>Date</th>
-                    <th>Gateway / Ref</th>
+                    <th>Method / Ref</th>
                     <th className="is-right">Before → After</th>
                     <th className="is-right">Amount</th>
                     <th>Status</th>
@@ -266,8 +266,16 @@ const ProviderStatementDrawer = ({
                       <td className="mono">{s.settlementNumber}</td>
                       <td className="num text-muted">{formatDateTime(s.paidAt || s.createdAt)}</td>
                       <td className="mono">
-                        <div>{s.gateway}</div>
-                        <span className="entity-cell__sub">{s.gatewayPaymentId || s.gatewayOrderId || '—'}</span>
+                        <div>
+                          {s.gateway === 'DIRECT_UPI'
+                            ? 'Direct UPI'
+                            : s.gateway === 'SANDBOX_SIGNED'
+                            ? 'Legacy Sandbox'
+                            : s.gateway === 'RAZORPAY'
+                            ? 'Legacy Razorpay'
+                            : s.gateway}
+                        </div>
+                        <span className="entity-cell__sub">{s.utrNumber || s.gatewayPaymentId || s.gatewayOrderId || '—'}</span>
                       </td>
                       <td className="num is-right">
                         {formatInr(s.outstandingBeforePaise)} →{' '}

@@ -51,7 +51,31 @@ test('maps every enum status and legacy aliases consistently without hiding unkn
   assert.equal(formatBookingStatusLabel('on_hold'), 'on hold');
   assert.equal(getBookingStatusMeta('confirmed').label, 'Confirmed');
   assert.equal(getBookingStatusMeta('in_progress').label, 'In Progress');
-  assert.equal(getBookingStatusMeta('delivered').label, 'Completed');
+  assert.equal(getBookingStatusMeta('delivered').label, 'Awaiting Payment');
+  assert.equal(getBookingStatusMeta('delivered').tone, 'warning');
+  assert.equal(
+    getBookingStatusMeta('completed', { paymentStatus: 'pending' }).label,
+    'Awaiting Payment'
+  );
+  assert.equal(
+    getBookingStatusMeta('completed', { paymentStatus: 'pending' }).tone,
+    'warning'
+  );
+  assert.equal(
+    getBookingStatusMeta('completed', {
+      paymentStatus: 'pending',
+      utrStatus: 'PENDING_VERIFICATION',
+    }).label,
+    'Pending Verification'
+  );
+  assert.equal(
+    getBookingStatusMeta('completed', { paymentStatus: 'paid' }).label,
+    'Completed'
+  );
+  assert.equal(
+    getBookingStatusMeta('completed', { paymentStatus: 'paid' }).tone,
+    'success'
+  );
   assert.equal(getPaymentStatusMeta('').label, 'Unknown');
 });
 
@@ -227,21 +251,21 @@ test('resolveBookingPaymentDisplay handles cancelled unpaid, refunds, cancellati
   assert.equal(completedPaid.label, 'Paid');
   assert.equal(completedPaid.allowPaymentAction, false);
 
-  const demoPaid = resolveBookingPaymentDisplay({
+  const utrPending = resolveBookingPaymentDisplay({
     status: 'completed',
     paymentMode: 'Online',
     paymentMethod: 'upi',
     paymentStatus: 'pending',
-    isDemoPayment: true,
-    demoPaymentStatus: 'paid',
+    utrStatus: 'PENDING_VERIFICATION',
+    utrNumber: '412345678901',
     totalPricePaise: 8720,
   });
-  assert.equal(demoPaid.label, 'Paid');
-  assert.equal(demoPaid.totalLabel, 'Order Total');
-  assert.equal(demoPaid.isTestPayment, true);
-  assert.equal(demoPaid.paymentStatus, 'pending');
-  assert.equal(demoPaid.tone, 'success');
-  assert.equal(demoPaid.allowPaymentAction, false);
+  assert.equal(utrPending.label, 'Pending Verification');
+  assert.equal(utrPending.totalLabel, 'Order Total');
+  assert.equal(utrPending.isTestPayment, false);
+  assert.equal(utrPending.paymentStatus, 'pending');
+  assert.equal(utrPending.tone, 'warning');
+  assert.equal(utrPending.allowPaymentAction, false);
 });
 
 test('formatPaymentModeLabel normalizes Cash/Online and hides pending', () => {

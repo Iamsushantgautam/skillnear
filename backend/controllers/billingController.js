@@ -33,8 +33,11 @@ import {
     getProviderFinancialSummary,
     aggregatePlatformFinanceOverview,
     getProviderFinanceHistoryFromLedger,
+    getProviderCompletedBookingHistory,
     getProviderStatementDetails,
     createSettlementOrder,
+    submitSettlementUtr,
+    adminRejectSettlementUtr,
     cancelSettlementOrder,
     verifyAndFinalizeSettlement,
     recordRefundLedgerAdjustment,
@@ -44,16 +47,17 @@ import {
     reconcileOrphanedBookingTransactions,
     getProviderDisplayName,
 } from '../services/settlementLedgerService.js';
+import {
+    adminRejectBookingUtrPayment,
+    finalizeBookingOnlinePayment,
+    getAuthoritativeBookingAmountPaise,
+} from '../services/paymentFinalizationService.js';
 import { deleteBookingWithFinancialCleanup } from '../services/bookingLifecycleService.js';
 import {
     previewTransactionDeletion,
     deleteNonBookingTransaction,
 } from '../services/transactionDeletionService.js';
-import {
-    getGatewayPublicStatus,
-    verifyRazorpayWebhookSignature,
-} from '../services/paymentGatewayService.js';
-import { verifyAndFinalizeBookingOnlinePayment } from './bookingController.js';
+import { getUpiPublicStatus } from '../services/upiPaymentService.js';
 import { generateSettlementReceiptPdf } from '../utils/settlementReceiptPdf.js';
 import { dispatchNotification } from '../services/pushNotificationService.js';
 import { isValidObjectId } from '../utils/security.js';
@@ -350,7 +354,7 @@ export const getAdminBillingSettings = async (_req, res) => {
                     : null,
                 isRateConfigComplete: hasTaxBps && hasCommBps,
             },
-            gatewayStatus: getGatewayPublicStatus(),
+            gatewayStatus: getUpiPublicStatus(),
         });
     } catch (err) {
         res.status(500).json({ message: err.message });
@@ -561,7 +565,7 @@ export const listAdminProviderSettlements = async (req, res) => {
         const paymentMethod = String(req.query.paymentMethod || 'ALL').trim().toUpperCase();
         const startDate = String(req.query.startDate || '').trim();
         const endDate = String(req.query.endDate || '').trim();
-        const ledgerMode = normalizeLedgerMode(req.query.mode || 'LIVE');
+        const ledgerMode = 'LIVE';
 
         const userFilter = { role: 'provider' };
         if (search) {
@@ -693,11 +697,58 @@ export const listAdminProviderSettlements = async (req, res) => {
             recoverableBalanceProviders: filteredRows.filter((r) => r.recoverableBalancePaise > 0).length,
         };
 
+        const [pendingBookingUtrs, pendingSettlementUtrs] = await Promise.all([
+            Booking.find({
+                isDeleted: { $ne: true },
+                isDemoPayment: { $ne: true },
+                recordType: { $ne: 'TEST' },
+                paymentStatus: { $ne: 'paid' },
+                utrStatus: 'PENDING_VERIFICATION',
+                utrNumber: { $type: 'string', $gt: '' },
+            })
+                .select('totalPrice totalPricePaise billingSnapshot.customerTotalPaise')
+                .lean(),
+            ProviderSettlement.find({
+                ...ledgerModeFilter(ledgerMode),
+                isDeleted: { $ne: true },
+                status: { $in: ['CREATED', 'PENDING'] },
+                utrStatus: 'PENDING_VERIFICATION',
+                utrNumber: { $type: 'string', $gt: '' },
+            })
+                .select('amountPaise')
+                .lean(),
+        ]);
+        const pendingUtrVerifications = {
+            bookingsCount: pendingBookingUtrs.length,
+            bookingsPaise: pendingBookingUtrs.reduce(
+                (acc, b) =>
+                    acc +
+                    Math.max(
+                        0,
+                        Math.round(
+                            Number(
+                                b.billingSnapshot?.customerTotalPaise ||
+                                    b.totalPricePaise ||
+                                    Number(b.totalPrice || 0) * 100
+                            )
+                        )
+                    ),
+                0
+            ),
+            settlementsCount: pendingSettlementUtrs.length,
+            settlementsPaise: pendingSettlementUtrs.reduce(
+                (acc, s) => acc + Math.max(0, Math.round(Number(s.amountPaise || 0))),
+                0
+            ),
+            totalCount: pendingBookingUtrs.length + pendingSettlementUtrs.length,
+        };
+
         res.set('Cache-Control', 'no-store');
         res.json({
             ledgerMode,
             filters: { search, status: rawStatus, paymentMethod, startDate, endDate },
             overview,
+            pendingUtrVerifications,
             anomaliesSummary,
             providers: pageRows,
             pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
@@ -718,7 +769,7 @@ export const getAdminProviderStatement = async (req, res) => {
         if (!isValidObjectId(providerId)) {
             return res.status(400).json({ message: 'Invalid provider ID.' });
         }
-        const ledgerMode = normalizeLedgerMode(req.query.mode || 'LIVE');
+        const ledgerMode = 'LIVE';
         const startDate = String(req.query.startDate || '').trim();
         const endDate = String(req.query.endDate || '').trim();
         const paymentMethod = String(req.query.paymentMethod || 'ALL').trim();
@@ -749,7 +800,7 @@ export const exportAdminProviderCsv = async (req, res) => {
         if (!isValidObjectId(providerId)) {
             return res.status(400).json({ message: 'Invalid provider ID.' });
         }
-        const ledgerMode = normalizeLedgerMode(req.query.mode || 'LIVE');
+        const ledgerMode = 'LIVE';
         const includeDeleted = String(req.query.includeDeleted || '').toLowerCase() === 'true';
         const csvQuery = { providerId, ...ledgerModeFilter(ledgerMode) };
         if (!includeDeleted) csvQuery.hiddenFromActive = { $ne: true };
@@ -785,16 +836,20 @@ export const listAdminSettlementOrders = async (req, res) => {
     try {
         const { page, limit, skip } = sanitizePagination(req.query);
         const statusFilter = String(req.query.status || '').toUpperCase();
-        const ledgerMode = normalizeLedgerMode(req.query.mode || 'LIVE');
+        const ledgerMode = 'LIVE';
         const includeDeleted = String(req.query.includeDeleted || '').toLowerCase() === 'true';
         const query = {
             ...ledgerModeFilter(ledgerMode),
             ...(includeDeleted ? {} : { isDeleted: { $ne: true } }),
         };
-        if (['CREATED', 'PENDING', 'PAID', 'FAILED', 'CANCELLED', 'EXPIRED'].includes(statusFilter)) {
+        if (statusFilter === 'PENDING_VERIFICATION') {
+            query.status = { $in: ['CREATED', 'PENDING'] };
+            query.utrStatus = 'PENDING_VERIFICATION';
+            query.utrNumber = { $type: 'string', $gt: '' };
+        } else if (['CREATED', 'PENDING', 'PAID', 'FAILED', 'CANCELLED', 'EXPIRED'].includes(statusFilter)) {
             query.status = statusFilter;
         }
-        const [items, total] = await Promise.all([
+        const [items, total, pendingVerificationCount] = await Promise.all([
             ProviderSettlement.find(query)
                 .populate('providerId', 'name fullName email phone')
                 .sort({ createdAt: -1 })
@@ -802,9 +857,17 @@ export const listAdminSettlementOrders = async (req, res) => {
                 .limit(limit)
                 .lean(),
             ProviderSettlement.countDocuments(query),
+            ProviderSettlement.countDocuments({
+                ...ledgerModeFilter(ledgerMode),
+                isDeleted: { $ne: true },
+                status: { $in: ['CREATED', 'PENDING'] },
+                utrStatus: 'PENDING_VERIFICATION',
+                utrNumber: { $type: 'string', $gt: '' },
+            }),
         ]);
         res.json({
             ledgerMode,
+            pendingVerificationCount,
             settlements: items,
             pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
         });
@@ -855,10 +918,9 @@ export const reconcileAdminSettlement = async (req, res) => {
         }
 
         const result = await verifyAndFinalizeSettlement({
+            settlementId: settlement._id,
             gatewayOrderId: settlement.gatewayOrderId,
             gatewayPaymentId: reference,
-            gatewaySignature: '',
-            skipSignatureCheck: true,
             actorId: req.user._id,
             io: req.io,
         });
@@ -1031,7 +1093,7 @@ export const listAdminBillingTransactions = async (req, res) => {
         const paymentMethod = String(req.query.paymentMethod || 'ALL').trim().toUpperCase();
         const startDate = String(req.query.startDate || '').trim();
         const endDate = String(req.query.endDate || '').trim();
-        const ledgerMode = normalizeLedgerMode(req.query.mode || 'LIVE');
+        const ledgerMode = 'LIVE';
         const includeDeleted = String(req.query.includeDeleted || '').toLowerCase() === 'true';
         const query = {
             ...ledgerModeFilter(ledgerMode),
@@ -1114,7 +1176,7 @@ export const listAdminBillingTransactions = async (req, res) => {
 export const getAdminCustomerPayments = async (req, res) => {
     try {
         const { page, limit, skip } = sanitizePagination(req.query);
-        const ledgerMode = normalizeLedgerMode(req.query.mode || 'LIVE');
+        const ledgerMode = 'LIVE';
         const search = String(req.query.search || '').trim();
         const paymentMethodFilter = String(req.query.paymentMethod || 'ALL').trim().toUpperCase();
         const statusFilter = String(req.query.status || 'ALL').trim().toLowerCase();
@@ -1236,9 +1298,11 @@ export const getAdminCustomerPayments = async (req, res) => {
                 )
             );
             const paymentReference = String(
-                rec?.paymentReference ||
-                    b.demoPaymentReceiptId ||
+                rec?.utrNumber ||
+                    rec?.paymentReference ||
+                    b.utrNumber ||
                     b.paymentReference ||
+                    b.demoPaymentReceiptId ||
                     b.paymentGatewayPaymentId ||
                     ''
             ).trim();
@@ -1253,7 +1317,9 @@ export const getAdminCustomerPayments = async (req, res) => {
                 : effectiveStatus === 'paid' && isCash
                 ? 'CASH_CONFIRMED'
                 : effectiveStatus === 'paid'
-                ? 'LIVE_VERIFIED'
+                ? 'UPI_ADMIN_VERIFIED'
+                : b.utrStatus === 'PENDING_VERIFICATION'
+                ? 'UTR_PENDING_VERIFICATION'
                 : 'PENDING';
 
             const breakdown = b.billingSnapshot
@@ -1302,14 +1368,26 @@ export const getAdminCustomerPayments = async (req, res) => {
                 paymentMethodRaw: String(b.paymentMethod || 'pending'),
                 paymentStatus: effectiveStatus,
                 paymentReference,
+                upiVpa: String(b.upiVpa || ''),
+                utrNumber: String(b.utrNumber || rec?.utrNumber || ''),
+                utrStatus: String(b.utrStatus || ''),
+                utrSubmittedAt: b.utrSubmittedAt || null,
+                utrRejectionReason: String(b.utrRejectionReason || ''),
                 gatewayOrderId: String(b.paymentGatewayOrderId || ''),
                 gatewayPaymentId: String(b.paymentGatewayPaymentId || ''),
                 confirmationSource: String(rec?.confirmationSource || b.paymentConfirmationSource || ''),
                 source,
                 isSimulated,
-                date: b.paymentConfirmedAt || rec?.confirmedAt || b.completedAt || b.createdAt,
+                date: b.paymentConfirmedAt || rec?.confirmedAt || b.utrSubmittedAt || b.completedAt || b.createdAt,
                 createdAt: b.createdAt,
                 canApproveCash: Boolean(ledgerMode === 'LIVE' && isCash && effectiveStatus === 'pending' && !b.isDemoPayment),
+                canVerifyUtr: Boolean(
+                    ledgerMode === 'LIVE' &&
+                        effectiveStatus === 'pending' &&
+                        b.utrStatus === 'PENDING_VERIFICATION' &&
+                        Boolean(b.utrNumber) &&
+                        !b.isDemoPayment
+                ),
                 canRefund: Boolean(effectiveStatus === 'paid' && refundedPaise < grossPaise && grossPaise > 0),
                 invoice: inv
                     ? {
@@ -1344,12 +1422,17 @@ export const getAdminCustomerPayments = async (req, res) => {
             };
         });
 
+        const pendingVerificationRows = normalizedRows.filter((r) => r.canVerifyUtr);
         const searchLower = search.toLowerCase();
         const filtered = normalizedRows.filter((row) => {
             if (paymentMethodFilter === 'CASH' && row.paymentMethod !== 'Cash') return false;
             if (paymentMethodFilter === 'ONLINE' && row.paymentMethod !== 'Online') return false;
             if (paymentMethodFilter === 'PENDING' && row.paymentMethod !== 'Pending') return false;
-            if (statusFilter && statusFilter !== 'all' && row.paymentStatus !== statusFilter) return false;
+            if (statusFilter === 'pending_verification') {
+                if (!row.canVerifyUtr) return false;
+            } else if (statusFilter && statusFilter !== 'all' && row.paymentStatus !== statusFilter) {
+                return false;
+            }
             if (searchLower) {
                 const hay = [
                     row.bookingId,
@@ -1359,6 +1442,7 @@ export const getAdminCustomerPayments = async (req, res) => {
                     row.provider?.name,
                     row.provider?.email,
                     row.paymentReference,
+                    row.utrNumber,
                     row.gatewayOrderId,
                     row.gatewayPaymentId,
                     row.invoice?.invoiceNumber,
@@ -1392,6 +1476,11 @@ export const getAdminCustomerPayments = async (req, res) => {
                 totalVolumePaise: 0,
                 paidVolumePaise: 0,
                 pendingVolumePaise: 0,
+                pendingVerificationCount: pendingVerificationRows.length,
+                pendingVerificationPaise: pendingVerificationRows.reduce(
+                    (sum, r) => sum + r.grossAmountPaise,
+                    0
+                ),
                 refundedVolumePaise: 0,
                 cashPaidPaise: 0,
                 onlinePaidPaise: 0,
@@ -1460,19 +1549,14 @@ export const listAdminBillingAuditLogs = async (req, res) => {
 
 export const getProviderFinanceSummary = async (req, res) => {
     try {
-        const ledgerMode = resolveServerLedgerMode();
-        await reconcileProviderFinanceLedger(req.user._id, { ledgerMode });
-        const [summary, testActivity] = await Promise.all([
-            getProviderFinancialSummary(req.user._id, { ledgerMode }),
-            hasTestFinanceActivity(req.user._id),
-        ]);
+        await reconcileProviderFinanceLedger(req.user._id, { ledgerMode: 'LIVE' });
+        const summary = await getProviderFinancialSummary(req.user._id, { ledgerMode: 'LIVE' });
         res.set('Cache-Control', 'no-store');
         res.json({
-            ledgerMode,
-            isSimulatedEnvironment: ledgerMode === 'TEST',
+            ledgerMode: 'LIVE',
+            isSimulatedEnvironment: false,
             summary,
-            hasTestActivity: testActivity,
-            gatewayStatus: getGatewayPublicStatus(),
+            gatewayStatus: getUpiPublicStatus(),
         });
     } catch (err) {
         res.status(500).json({ message: err.message });
@@ -1482,16 +1566,15 @@ export const getProviderFinanceSummary = async (req, res) => {
 export const getProviderFinanceHistory = async (req, res) => {
     try {
         const { page, limit, skip } = sanitizePagination(req.query);
-        const ledgerMode = resolveServerLedgerMode();
-        await reconcileProviderFinanceLedger(req.user._id, { ledgerMode });
-        const result = await getProviderFinanceHistoryFromLedger(req.user._id, {
-            ledgerMode,
+
+        await reconcileProviderFinanceLedger(req.user._id, { ledgerMode: 'LIVE' });
+        const result = await getProviderCompletedBookingHistory(req.user._id, {
             page,
             limit,
             skip,
         });
         res.set('Cache-Control', 'no-store');
-        res.json({ ledgerMode, isSimulatedEnvironment: ledgerMode === 'TEST', ...result });
+        res.json({ ...result });
     } catch (err) {
         res.status(500).json({ message: err.message });
     }
@@ -1542,7 +1625,7 @@ export const deleteAdminNonBookingTransaction = async (req, res) => {
 export const listProviderSettlements = async (req, res) => {
     try {
         const { page, limit, skip } = sanitizePagination(req.query);
-        const ledgerMode = resolveServerLedgerMode();
+        const ledgerMode = 'LIVE'; // Provider cash clearance and payout must use real funds only.
         const query = {
             providerId: req.user._id,
             ...ledgerModeFilter(ledgerMode),
@@ -1571,7 +1654,7 @@ export const listProviderSettlements = async (req, res) => {
 
 export const createProviderSettlementOrder = async (req, res) => {
     try {
-        const ledgerMode = resolveServerLedgerMode();
+        const ledgerMode = 'LIVE'; // Provider cash clearance and payout must use real funds only.
         const amountPaise =
             req.body?.amountPaise !== undefined && req.body?.amountPaise !== ''
                 ? Math.round(Number(req.body.amountPaise))
@@ -1583,15 +1666,14 @@ export const createProviderSettlementOrder = async (req, res) => {
             providerId: req.user._id,
             amountPaise,
             idempotencyKey: req.body?.idempotencyKey || '',
-            ledgerMode,
         });
 
         res.status(result.reused ? 200 : 201).json({
-            ledgerMode,
+            ledgerMode: 'LIVE',
             settlement: result.settlement,
             order: result.order || null,
             reused: result.reused,
-            gatewayStatus: getGatewayPublicStatus(),
+            gatewayStatus: getUpiPublicStatus(),
         });
     } catch (err) {
         res.status(err.statusCode || 500).json({
@@ -1627,19 +1709,60 @@ export const cancelProviderSettlementOrder = async (req, res) => {
     }
 };
 
-export const verifyProviderSettlement = async (req, res) => {
+export const submitProviderSettlementUtr = async (req, res) => {
     try {
-        const { gatewayOrderId, gatewayPaymentId, gatewaySignature } = req.body || {};
-        if (!gatewayOrderId || !gatewayPaymentId || !gatewaySignature) {
-            return sendValidationError(res, {
-                gatewayOrderId: 'Order ID, payment ID, and signature are required.',
+        if (!isValidObjectId(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid settlement ID.' });
+        }
+        const result = await submitSettlementUtr({
+            providerId: req.user._id,
+            settlementId: req.params.id,
+            utrNumber: req.body?.utrNumber,
+            actorId: req.user._id,
+            io: req.io,
+        });
+        res.status(result.alreadySubmitted ? 200 : 201).json({
+            submitted: true,
+            alreadySubmitted: result.alreadySubmitted,
+            settlement: result.settlement,
+        });
+    } catch (err) {
+        res.status(err.statusCode || 500).json({
+            success: false,
+            code: err.code || 'SETTLEMENT_UTR_FAILED',
+            message: err.message,
+        });
+    }
+};
+
+export const verifyAdminSettlementUtr = async (req, res) => {
+    try {
+        if (!isValidObjectId(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid settlement ID.' });
+        }
+        if (req.body?.bankReceiptConfirmed !== true) {
+            return res.status(400).json({
+                code: 'BANK_CONFIRMATION_REQUIRED',
+                message: 'Confirm that you verified the actual bank credit and exact amount before approving.',
             });
         }
+        const settlement = await ProviderSettlement.findById(req.params.id).lean();
+        if (!settlement) {
+            return res.status(404).json({ message: 'Settlement order not found.' });
+        }
+        const verifiedPaise =
+            req.body?.verifiedAmountPaise !== undefined && req.body?.verifiedAmountPaise !== ''
+                ? Math.round(Number(req.body.verifiedAmountPaise))
+                : req.body?.verifiedAmountInr !== undefined && req.body?.verifiedAmountInr !== ''
+                ? Math.round(Number(req.body.verifiedAmountInr) * 100)
+                : settlement.amountPaise;
+
         const result = await verifyAndFinalizeSettlement({
-            providerId: req.user._id,
-            gatewayOrderId,
-            gatewayPaymentId,
-            gatewaySignature,
+            settlementId: settlement._id,
+            gatewayOrderId: settlement.gatewayOrderId,
+            gatewayPaymentId: req.body?.utrNumber || settlement.utrNumber,
+            expectedAmountPaise: verifiedPaise,
+            expectedCurrency: 'INR',
             actorId: req.user._id,
             io: req.io,
         });
@@ -1652,7 +1775,91 @@ export const verifyProviderSettlement = async (req, res) => {
     } catch (err) {
         res.status(err.statusCode || 500).json({
             success: false,
-            code: err.code || 'VERIFICATION_FAILED',
+            code: err.code || 'SETTLEMENT_VERIFY_FAILED',
+            message: err.message,
+        });
+    }
+};
+
+export const rejectAdminSettlementUtr = async (req, res) => {
+    try {
+        if (!isValidObjectId(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid settlement ID.' });
+        }
+        const result = await adminRejectSettlementUtr({
+            settlementId: req.params.id,
+            actorId: req.user._id,
+            reason: req.body?.reason,
+            io: req.io,
+        });
+        res.json(result);
+    } catch (err) {
+        res.status(err.statusCode || 500).json({
+            success: false,
+            code: err.code || 'SETTLEMENT_REJECT_FAILED',
+            message: err.message,
+        });
+    }
+};
+
+export const verifyAdminBookingUtr = async (req, res) => {
+    try {
+        if (!isValidObjectId(req.params.bookingId)) {
+            return res.status(400).json({ message: 'Invalid booking ID.' });
+        }
+        if (req.body?.bankReceiptConfirmed !== true) {
+            return res.status(400).json({
+                code: 'BANK_CONFIRMATION_REQUIRED',
+                message: 'Confirm that you verified the actual bank credit and exact amount before approving.',
+            });
+        }
+        const booking = await Booking.findById(req.params.bookingId).lean();
+        if (!booking) return res.status(404).json({ message: 'Booking not found.' });
+        const expectedPaise = getAuthoritativeBookingAmountPaise(booking);
+        const verifiedPaise =
+            req.body?.verifiedAmountPaise !== undefined && req.body?.verifiedAmountPaise !== ''
+                ? Math.round(Number(req.body.verifiedAmountPaise))
+                : req.body?.verifiedAmountInr !== undefined && req.body?.verifiedAmountInr !== ''
+                ? Math.round(Number(req.body.verifiedAmountInr) * 100)
+                : expectedPaise;
+
+        const result = await finalizeBookingOnlinePayment({
+            bookingId: booking._id,
+            actorId: req.user._id,
+            actorRole: 'admin',
+            confirmationSource: 'UPI_ADMIN_VERIFIED',
+            verifiedPaymentReference: req.body?.utrNumber || booking.utrNumber,
+            verifiedAmountPaise: verifiedPaise,
+            paymentMethod: 'upi',
+            io: req.io,
+        });
+        res.json(result);
+    } catch (err) {
+        res.status(err.statusCode || 500).json({
+            success: false,
+            code: err.code || 'BOOKING_UTR_VERIFY_FAILED',
+            message: err.message,
+        });
+    }
+};
+
+export const rejectAdminBookingUtr = async (req, res) => {
+    try {
+        if (!isValidObjectId(req.params.bookingId)) {
+            return res.status(400).json({ message: 'Invalid booking ID.' });
+        }
+        const result = await adminRejectBookingUtrPayment({
+            bookingId: req.params.bookingId,
+            actorId: req.user._id,
+            actorRole: 'admin',
+            reason: req.body?.reason,
+            io: req.io,
+        });
+        res.json(result);
+    } catch (err) {
+        res.status(err.statusCode || 500).json({
+            success: false,
+            code: err.code || 'BOOKING_UTR_REJECT_FAILED',
             message: err.message,
         });
     }
@@ -1699,201 +1906,14 @@ export const downloadSettlementReceiptPdf = async (req, res) => {
             return res.status(409).json({ message: 'Receipt is available only after payment verification.' });
         }
         const providerName = await getProviderDisplayName(settlement.providerId);
-        const pdfBuffer = generateSettlementReceiptPdf({ settlement, providerName });
+        const buffer = generateSettlementReceiptPdf({ settlement, providerName });
         res.setHeader('Content-Type', 'application/pdf');
         res.setHeader(
             'Content-Disposition',
             `attachment; filename="receipt-${settlement.receiptNumber || settlement.settlementNumber}.pdf"`
         );
-        res.send(pdfBuffer);
+        res.send(buffer);
     } catch (err) {
         res.status(500).json({ message: err.message });
-    }
-};
-
-// ─────────────────────────────────────────────────────────────────────────────
-// PUBLIC: Verified Razorpay Webhook (HMAC-SHA256 + Raw Body + Deduplication)
-// ─────────────────────────────────────────────────────────────────────────────
-
-export const handleRazorpayWebhook = async (req, res) => {
-    try {
-        const signature = req.get('x-razorpay-signature') || '';
-        const rawBody = req.rawBody || '';
-        if (!verifyRazorpayWebhookSignature({ rawBody, signature })) {
-            return res.status(400).json({ success: false, code: 'INVALID_WEBHOOK_SIGNATURE', message: 'Invalid signature.' });
-        }
-
-        const event = req.body || {};
-        const eventType = String(event.event || '');
-        const paymentEntity = event?.payload?.payment?.entity || null;
-        const orderEntity = event?.payload?.order?.entity || null;
-        const qrEntity = event?.payload?.qr_code?.entity || null;
-        const refundEntity = event?.payload?.refund?.entity || null;
-        const gatewayOrderId = String(paymentEntity?.order_id || orderEntity?.id || '').trim();
-        const gatewayPaymentId = String(paymentEntity?.id || refundEntity?.payment_id || '').trim();
-        const entityAmount = paymentEntity?.amount ?? orderEntity?.amount ?? null;
-        const entityCurrency = String(paymentEntity?.currency || orderEntity?.currency || '').trim();
-
-        if ((eventType === 'refund.processed' || eventType === 'refund.failed') && refundEntity?.id) {
-            const refundId = String(refundEntity.id).trim();
-            const refundPayId = String(refundEntity.payment_id || '').trim();
-            const orMatch = [{ deletionRefundId: refundId }];
-            if (refundPayId) orMatch.push({ paymentGatewayPaymentId: refundPayId });
-            const targetBooking = await Booking.findOne({ $or: orMatch }).select(
-                '_id deletionStatus deletionReason deletedBy isDeleted'
-            );
-            if (!targetBooking || targetBooking.isDeleted) {
-                return res.json({ received: true, ignored: true });
-            }
-            if (targetBooking.deletionStatus === 'REFUND_PENDING' || targetBooking.deletionStatus === 'REFUND_FAILED') {
-                if (eventType === 'refund.processed') {
-                    await deleteBookingWithFinancialCleanup({
-                        bookingId: targetBooking._id,
-                        actorId: targetBooking.deletedBy || null,
-                        actorRole: 'admin',
-                        reason: targetBooking.deletionReason || `Finalized by Razorpay webhook ${refundId}`,
-                        initiateRefund: false,
-                        verifiedRefundOverride: {
-                            refundId,
-                            status: 'processed',
-                            amountPaise: Math.max(0, Math.round(Number(refundEntity.amount || 0))),
-                        },
-                        io: req.io,
-                    });
-                    return res.json({ received: true, processed: true, target: 'booking_deletion_finalized' });
-                }
-                await Booking.updateOne(
-                    { _id: targetBooking._id, isDeleted: { $ne: true } },
-                    {
-                        $set: {
-                            deletionStatus: 'REFUND_FAILED',
-                            deletionRefundId: refundId,
-                            deletionRefundStatus: 'failed',
-                        },
-                    }
-                );
-                return res.json({ received: true, processed: true, target: 'booking_deletion_refund_failed' });
-            }
-            return res.json({ received: true, ignored: true });
-        }
-
-        if (eventType === 'qr_code.credited' && qrEntity?.id && paymentEntity?.id) {
-            const qrBooking = await Booking.findOne({ paymentQrOrderId: String(qrEntity.id) });
-            if (!qrBooking || qrBooking.isDeleted || qrBooking.isArchived) {
-                return res.json({ received: true, ignored: true });
-            }
-            const expectedPaise =
-                Number(qrBooking.totalPricePaise) > 0
-                    ? Math.round(Number(qrBooking.totalPricePaise))
-                    : Math.round(Number(qrBooking.totalPrice || 0) * 100);
-            if (
-                Math.round(Number(entityAmount)) !== expectedPaise ||
-                entityCurrency.toUpperCase() !== 'INR' ||
-                String(paymentEntity.status || '').toLowerCase() !== 'captured'
-            ) {
-                return res.json({ received: true, ignored: true, reason: 'qr_amount_or_status_mismatch' });
-            }
-            const isTest = Boolean(qrBooking.paymentQrIsDemo || qrBooking.isDemoPayment);
-            const now = new Date();
-            const updatedQrBooking = await Booking.findOneAndUpdate(
-                isTest
-                    ? { _id: qrBooking._id, paymentStatus: { $ne: 'paid' }, demoPaymentStatus: { $ne: 'paid' } }
-                    : { _id: qrBooking._id, paymentStatus: { $ne: 'paid' } },
-                {
-                    $set: isTest
-                        ? {
-                              paymentMode: 'Online',
-                              paymentMethod: 'upi',
-                              isDemoPayment: true,
-                              recordType: 'TEST',
-                              demoPaymentStatus: 'paid',
-                              demoPaymentReceiptId: gatewayPaymentId,
-                              demoPaymentAmountPaise: expectedPaise,
-                              demoPaymentMethod: 'upi',
-                              paymentQrStatus: 'verified',
-                              paymentGateway: 'RAZORPAY',
-                              paymentGatewayPaymentId: gatewayPaymentId,
-                              paymentConfirmedAt: now,
-                          }
-                        : {
-                              paymentMode: 'Online',
-                              paymentMethod: 'upi',
-                              paymentStatus: 'paid',
-                              amountPaidPaise: expectedPaise,
-                              paymentReference: gatewayPaymentId,
-                              paymentGateway: 'RAZORPAY',
-                              paymentGatewayPaymentId: gatewayPaymentId,
-                              paymentQrStatus: 'verified',
-                              paymentConfirmedAt: now,
-                          },
-                },
-                { new: true }
-            );
-            if (updatedQrBooking && ['completed', 'delivered'].includes(updatedQrBooking.status)) {
-                await recordBookingCompletionLedger(updatedQrBooking, updatedQrBooking.provider, {
-                    ledgerMode: isTest ? 'TEST' : 'LIVE',
-                }).catch(() => {});
-            }
-            return res.json({ received: true, processed: true, target: 'booking_qr' });
-        }
-
-        if (!gatewayOrderId) {
-            return res.json({ received: true, ignored: true });
-        }
-
-        if (eventType === 'payment.captured' || eventType === 'order.paid') {
-            const linkedBooking = await Booking.findOne({ paymentGatewayOrderId: gatewayOrderId }).select('_id isDeleted isArchived deletionStatus');
-            if (linkedBooking) {
-                if (linkedBooking.isDeleted || linkedBooking.isArchived || (linkedBooking.deletionStatus && linkedBooking.deletionStatus !== 'NONE')) {
-                    return res.json({ received: true, ignored: true, reason: 'booking_deleted' });
-                }
-                await verifyAndFinalizeBookingOnlinePayment({
-                    bookingId: linkedBooking._id,
-                    gatewayOrderId,
-                    gatewayPaymentId: gatewayPaymentId || `webhook-${gatewayOrderId}`,
-                    gatewaySignature: signature,
-                    expectedAmountPaise: entityAmount,
-                    expectedCurrency: entityCurrency,
-                    skipSignatureCheck: true, // Webhook payload HMAC already verified above
-                    io: req.io,
-                });
-                return res.json({ received: true, processed: true, target: 'booking' });
-            }
-
-            await verifyAndFinalizeSettlement({
-                gatewayOrderId,
-                gatewayPaymentId: gatewayPaymentId || `webhook-${gatewayOrderId}`,
-                gatewaySignature: signature,
-                expectedAmountPaise: entityAmount,
-                expectedCurrency: entityCurrency,
-                skipSignatureCheck: true, // Webhook payload HMAC already verified above
-                io: req.io,
-            });
-            return res.json({ received: true, processed: true, target: 'settlement' });
-        }
-
-        if (eventType === 'payment.failed') {
-            const bookingFailed = await Booking.updateOne(
-                { paymentGatewayOrderId: gatewayOrderId, paymentStatus: { $ne: 'paid' } },
-                { $set: { paymentStatus: 'failed' } }
-            );
-            if (!bookingFailed.matchedCount) {
-                await ProviderSettlement.updateOne(
-                    { gatewayOrderId, status: { $in: ['CREATED', 'PENDING'] } },
-                    {
-                        $set: {
-                            status: 'FAILED',
-                            failureReason: String(paymentEntity?.error_description || 'Payment failed').slice(0, 300),
-                        },
-                    }
-                );
-            }
-            return res.json({ received: true, failedRecorded: true });
-        }
-
-        return res.json({ received: true, ignored: true });
-    } catch (err) {
-        console.error('Razorpay webhook error:', err.message);
-        return res.status(500).json({ received: false, message: 'Webhook processing error.' });
     }
 };

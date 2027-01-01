@@ -58,13 +58,21 @@ const bookingPaymentRecordSchema = new mongoose.Schema(
             index: true,
             trim: true,
         },
+        utrNumber: {
+            type: String,
+            default: '',
+            trim: true,
+            uppercase: true,
+        },
         confirmationSource: {
             type: String,
             enum: [
+                'UPI_ADMIN_VERIFIED',
+                'CASH_CONFIRMED',
+                // Retained strictly read-only for historical audit documents
                 'SIMULATED_DEV_QR_COLLECTED',
                 'RAZORPAY_VERIFIED',
                 'BANK_VERIFIED',
-                'CASH_CONFIRMED',
             ],
             required: true,
         },
@@ -75,7 +83,7 @@ const bookingPaymentRecordSchema = new mongoose.Schema(
         ledgerMode: {
             type: String,
             enum: ['TEST', 'LIVE'],
-            default: 'TEST',
+            default: 'LIVE',
             index: true,
         },
         confirmedAt: {
@@ -94,6 +102,11 @@ const bookingPaymentRecordSchema = new mongoose.Schema(
         },
     },
     { timestamps: true }
+);
+
+bookingPaymentRecordSchema.index(
+    { utrNumber: 1 },
+    { unique: true, partialFilterExpression: { utrNumber: { $type: 'string', $gt: '' } } }
 );
 
 const BookingPaymentRecord =

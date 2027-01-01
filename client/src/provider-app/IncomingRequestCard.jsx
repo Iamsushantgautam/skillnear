@@ -2,10 +2,11 @@ import React, { useEffect, useState, useRef } from 'react';
 import { MapPin, Clock, Check, X } from 'lucide-react';
 import StatusBadge from '../components/dashboard/shared/StatusBadge';
 import { formatMoney } from '../utils/serviceOptions';
-import { resolveBookingAmountDisplay } from '../utils/bookingStatus';
+import {
+  resolveBookingAmountDisplay,
+  resolveBookingCategoryImage,
+} from '../utils/bookingStatus';
 import { resolveItemLeafName } from '../utils/itemName';
-import { getBookingItemImageSource } from '../utils/serviceImages';
-import ServiceItemImage from '../components/ui/ServiceItemImage';
 import { formatHoursMinutes } from '../utils/bookingTime';
 import { getServiceOrderId } from '../utils/bookingIds';
 
@@ -32,6 +33,7 @@ const IncomingRequestCard = ({
   onExpire,
 }) => {
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const [failedCatImg, setFailedCatImg] = useState('');
   const expiredFiredRef = useRef(false);
   const hasExpiry = Boolean(booking?.searchExpiresAt);
 
@@ -61,7 +63,9 @@ const IncomingRequestCard = ({
       : null);
   const categoryName = categoryObj?.name || booking.service?.category || booking.serviceTitleSnapshot || 'Service';
   const items = Array.isArray(booking.items) ? booking.items : [];
-  const imageSource = getBookingItemImageSource(booking);
+  const rawCategoryImage = resolveBookingCategoryImage(booking);
+  const categoryImage =
+    rawCategoryImage && rawCategoryImage !== failedCatImg ? rawCategoryImage : '';
   const publicServiceId = booking.serviceId || getServiceOrderId(booking);
   const locality = [booking.address?.locality, booking.address?.city || 'Lucknow']
     .filter(Boolean)
@@ -97,11 +101,14 @@ const IncomingRequestCard = ({
         style={{ cursor: onOpen ? 'pointer' : 'default' }}
         onClick={() => onOpen?.(booking)}
       >
-        <ServiceItemImage
-          item={imageSource}
-          alt=""
-          className="pa-req-img"
-        />
+        {categoryImage && (
+          <img
+            src={categoryImage}
+            alt={categoryName}
+            className="pa-req-img"
+            onError={() => setFailedCatImg(categoryImage)}
+          />
+        )}
         <div className="pa-req-info">
           <div className="pa-req-badges">
             <StatusBadge

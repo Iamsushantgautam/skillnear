@@ -27,7 +27,6 @@ const DeleteTransactionModal = ({ sourceType, transactionId, onClose, onDeleted 
 
   const [confirmationMode, setConfirmationMode] = useState('');
   const [externalReference, setExternalReference] = useState('');
-  const [initiateRefund, setInitiateRefund] = useState(false);
   const [returnToBalance, setReturnToBalance] = useState(false);
   const [reason, setReason] = useState('');
   const opIdRef = useRef(makeOpId(sourceType, transactionId));
@@ -45,7 +44,6 @@ const DeleteTransactionModal = ({ sourceType, transactionId, onClose, onDeleted 
           ? data.allowedConfirmationModes[0] || ''
           : '';
         setConfirmationMode(firstMode);
-        setInitiateRefund(Boolean(firstMode === 'VERIFIED_REFUND' && data?.canInitiateGatewayRefund));
         setReturnToBalance(false);
       })
       .catch((err) => {
@@ -71,8 +69,8 @@ const DeleteTransactionModal = ({ sourceType, transactionId, onClose, onDeleted 
       setSubmitError(`Provide an audit reason (minimum ${minLen} characters).`);
       return;
     }
-    if (confirmationMode === 'VERIFIED_REFUND' && !initiateRefund && !externalReference.trim()) {
-      setSubmitError('Provide the verified refund reference ID, or choose to initiate a Razorpay refund.');
+    if (confirmationMode === 'VERIFIED_REFUND' && !externalReference.trim()) {
+      setSubmitError('Provide the verified bank / UPI refund reference ID (UTR).');
       return;
     }
     if (confirmationMode === 'VERIFIED_RECOVERY' && !externalReference.trim()) {
@@ -89,7 +87,6 @@ const DeleteTransactionModal = ({ sourceType, transactionId, onClose, onDeleted 
             reason: reason.trim(),
             confirmationMode,
             externalReference: externalReference.trim(),
-            initiateRefund: Boolean(confirmationMode === 'VERIFIED_REFUND' && initiateRefund),
             returnToBalance: Boolean(confirmationMode === 'VERIFIED_RECOVERY' || returnToBalance),
             operationId: opIdRef.current,
           },
@@ -205,7 +202,6 @@ const DeleteTransactionModal = ({ sourceType, transactionId, onClose, onDeleted 
                 value={confirmationMode}
                 onChange={(val) => {
                   setConfirmationMode(val);
-                  setInitiateRefund(Boolean(val === 'VERIFIED_REFUND' && preview.canInitiateGatewayRefund));
                   setReturnToBalance(false);
                   setSubmitError('');
                 }}
@@ -217,19 +213,8 @@ const DeleteTransactionModal = ({ sourceType, transactionId, onClose, onDeleted 
             </div>
           )}
 
-          {!preview.alreadyDeleted && confirmationMode === 'VERIFIED_REFUND' && preview.canInitiateGatewayRefund && (
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
-              <input
-                type="checkbox"
-                checked={initiateRefund}
-                onChange={(e) => setInitiateRefund(e.target.checked)}
-              />
-              Initiate official Razorpay refund before reversing ledger
-            </label>
-          )}
-
           {!preview.alreadyDeleted &&
-            ((confirmationMode === 'VERIFIED_REFUND' && !initiateRefund) ||
+            (confirmationMode === 'VERIFIED_REFUND' ||
               confirmationMode === 'VERIFIED_RECOVERY') && (
               <div className="form-field">
                 <label htmlFor="tx-del-ref" className="form-label">

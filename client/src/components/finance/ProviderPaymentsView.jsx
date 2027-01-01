@@ -1,12 +1,10 @@
 import React, { useEffect, useState, useCallback, useRef, useMemo } from 'react';
-import { Download, AlertTriangle, ArrowUpRight, Wallet, Receipt, CheckCircle2, X } from 'lucide-react';
+import { Download, AlertTriangle, ArrowUpRight, Wallet, Receipt, CheckCircle2, X, Copy, Clock } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../utils/api';
 import useAuthStore from '../../store/useAuthStore';
 import { acquireSocket, releaseSocket } from '../../utils/socket';
 import { formatDateTime } from '../../utils/bookingTime';
-import { formatCustomerFeeLabel } from '../../utils/billingLabels';
-import { loadRazorpayCheckoutScript } from '../../utils/razorpayCheckout';
 import Button from '../ui/Button';
 import StatusBadge from '../dashboard/shared/StatusBadge';
 import { LoadingBoundary, SkeletonButton, SkeletonText } from '../ui/Skeleton';
@@ -48,19 +46,26 @@ const ProviderPaymentsView = ({
 }) => {
   const user = useAuthStore((s) => s.user);
   const [summary, setSummary] = useState(null);
-  const [serverMode, setServerMode] = useState('LIVE');
-  const [gatewayStatus, setGatewayStatus] = useState(null);
+  const [upiStatus, setUpiStatus] = useState(null);
   const [history, setHistory] = useState([]);
+  const [jobNetTotal, setJobNetTotal] = useState(null);
+  const [onlineBookingTotal, setOnlineBookingTotal] = useState(null);
+  const [historyPage, setHistoryPage] = useState(1);
+  const [historyTotalPages, setHistoryTotalPages] = useState(1);
+  const [historyLoadingMore, setHistoryLoadingMore] = useState(false);
   const [settlements, setSettlements] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [subTab, setSubTab] = useState(highlightSettlement ? 'dues' : 'history');
+  const [subTab, setSubTab] = useState(highlightSettlement ? 'settlements' : 'history');
 
   const [payModalOpen, setPayModalOpen] = useState(false);
   const [payMode, setPayMode] = useState('FULL');
   const [partialAmountInr, setPartialAmountInr] = useState('');
   const [paying, setPaying] = useState(false);
   const [activeOrder, setActiveOrder] = useState(null); // { settlement, order }
+  const [settlementUtr, setSettlementUtr] = useState('');
+  const [settlementUtrError, setSettlementUtrError] = useState('');
+  const [submittingUtr, setSubmittingUtr] = useState(false);
   const [cancellingOrderId, setCancellingOrderId] = useState('');
   const [restoredBanner, setRestoredBanner] = useState(false);
   const wasBlockedRef = useRef(false);
@@ -74,17 +79,17 @@ const ProviderPaymentsView = ({
         api.get('/api/billing/provider/settlements', { params: { limit: 20 } }),
       ]);
       const nextSum = sumRes.data?.summary || null;
-      const nextMode = sumRes.data?.ledgerMode === 'TEST' ? 'TEST' : 'LIVE';
-      if (nextMode === 'LIVE' && wasBlockedRef.current && nextSum && !nextSum.restriction?.isBlocked) {
+      if (wasBlockedRef.current && nextSum && !nextSum.restriction?.isBlocked) {
         setRestoredBanner(true);
       }
-      if (nextMode === 'LIVE') {
-        wasBlockedRef.current = Boolean(nextSum?.restriction?.isBlocked);
-      }
-      setServerMode(nextMode);
+      wasBlockedRef.current = Boolean(nextSum?.restriction?.isBlocked);
       setSummary(nextSum);
-      setGatewayStatus(sumRes.data?.gatewayStatus || null);
+      setUpiStatus(sumRes.data?.gatewayStatus || null);
       setHistory(Array.isArray(histRes.data?.items) ? histRes.data.items : []);
+      setJobNetTotal(histRes.data?.totalJobNetEarningsPaise ?? null);
+      setOnlineBookingTotal(histRes.data?.totalOnlineBookingValuePaise ?? null);
+      setHistoryPage(1);
+      setHistoryTotalPages(histRes.data?.pagination?.totalPages || 1);
       setSettlements(Array.isArray(stlRes.data?.settlements) ? stlRes.data.settlements : []);
     } catch (err) {
       setError(err?.response?.data?.message || 'Unable to load payment details.');
@@ -92,6 +97,22 @@ const ProviderPaymentsView = ({
       setLoading(false);
     }
   }, []);
+
+  const loadMoreHistory = async () => {
+    if (historyLoadingMore || historyPage >= historyTotalPages) return;
+    setHistoryLoadingMore(true);
+    try {
+      const next = historyPage + 1;
+      const { data } = await api.get('/api/billing/provider/history', { params: { page: next, limit: 30 } });
+      setHistory(previous => [...new Map([...previous, ...(data?.items || [])].map(row => [row._id, row])).values()]);
+      setHistoryPage(next);
+      setHistoryTotalPages(data?.pagination?.totalPages || 1);
+    } catch (err) {
+      setError(err?.response?.data?.message || 'Unable to load booking history.');
+    } finally {
+      setHistoryLoadingMore(false);
+    }
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -125,7 +146,7 @@ const ProviderPaymentsView = ({
   }, [user?._id, loadFinance, onRefreshWithdrawals]);
 
   useEffect(() => {
-    if (highlightSettlement) setSubTab('dues');
+    if (highlightSettlement) setSubTab('settlements');
   }, [highlightSettlement]);
 
   const openActiveSettlement = useMemo(() => {
@@ -141,6 +162,8 @@ const ProviderPaymentsView = ({
 
   const handleOpenPayNow = (resumeSettlement = null) => {
     if (!summary || summary.outstandingDuePaise <= 0) return;
+    setSettlementUtr('');
+    setSettlementUtrError('');
     if (resumeSettlement) {
       setActiveOrder({ settlement: resumeSettlement, order: null });
       setPayMode(resumeSettlement.settlementType === 'PARTIAL' ? 'PARTIAL' : 'FULL');
@@ -161,50 +184,15 @@ const ProviderPaymentsView = ({
     setPayModalOpen(true);
   };
 
-  const openRazorpayCheckout = (order, settlement) =>
-    loadRazorpayCheckoutScript().then((loaded) => {
-      if (!loaded || !window.Razorpay) {
-        toast.error('Could not load Razorpay Checkout. Check your internet connection.');
-        return;
-      }
-      const rzp = new window.Razorpay({
-        key: order.keyId,
-        amount: order.amountPaise,
-        currency: order.currency || 'INR',
-        name: 'SkillNear',
-        description: `Settlement ${settlement?.settlementNumber || ''}`,
-        order_id: order.gatewayOrderId,
-        prefill: {
-          name: user?.fullName || user?.name || '',
-          email: user?.email || '',
-          contact: user?.phone || '',
-        },
-        theme: { color: '#0f0f0f' },
-        handler: async (resp) => {
-          try {
-            const verifyRes = await api.post('/api/billing/provider/settlements/verify', {
-              gatewayOrderId: resp.razorpay_order_id,
-              gatewayPaymentId: resp.razorpay_payment_id,
-              gatewaySignature: resp.razorpay_signature,
-            });
-            toast.success(
-              verifyRes.data?.summary?.restriction?.isBlocked
-                ? 'Payment verified. Remaining dues updated.'
-                : 'Payment verified! New bookings are restored.'
-            );
-            setActiveOrder(null);
-            setPayModalOpen(false);
-            await loadFinance();
-          } catch (verErr) {
-            toast.error(verErr?.response?.data?.message || 'Payment verification failed.');
-          }
-        },
-      });
-      rzp.on('payment.failed', (fail) => {
-        toast.error(fail?.error?.description || 'Payment failed. Dues were not updated.');
-      });
-      rzp.open();
-    });
+  const handleCopyUpiVpa = async (vpa) => {
+    if (!vpa) return;
+    try {
+      await navigator.clipboard.writeText(vpa);
+      toast.success('UPI ID copied.');
+    } catch {
+      toast.error('Could not copy UPI ID.');
+    }
+  };
 
   const handleSubmitSettlement = async (e) => {
     e.preventDefault();
@@ -236,7 +224,7 @@ const ProviderPaymentsView = ({
       const order = data.order;
       const settlement = data.settlement;
       if (!settlement) {
-        toast.error('Order could not be initialized. Check payment gateway configuration.');
+        toast.error('Could not generate Direct UPI settlement QR.');
         return;
       }
 
@@ -248,22 +236,53 @@ const ProviderPaymentsView = ({
         return;
       }
 
-      if (order?.gateway === 'RAZORPAY') {
-        await openRazorpayCheckout(order, settlement);
-        await loadFinance();
-      } else {
-        toast.error('Razorpay credentials are not configured on this server for this mode.');
-        setActiveOrder({ settlement, order });
-        await loadFinance();
-      }
+      setActiveOrder({ settlement, order });
+      setSettlementUtr('');
+      setSettlementUtrError('');
+      await loadFinance();
     } catch (err) {
       const existingActive = err?.response?.data?.activeSettlement;
       if (existingActive) {
         setActiveOrder({ settlement: existingActive, order: null });
       }
-      toast.error(err?.response?.data?.message || 'Could not start settlement payment.');
+      toast.error(err?.response?.data?.message || 'Could not generate UPI QR for settlement.');
     } finally {
       setPaying(false);
+    }
+  };
+
+  const handleSubmitSettlementUtr = async (e) => {
+    e.preventDefault();
+    const stlId = activeOrder?.settlement?._id;
+    if (!stlId || submittingUtr || !networkOnline) return;
+    const cleaned = String(settlementUtr || '').trim().toUpperCase();
+    if (!/^[A-Z0-9]{6,35}$/.test(cleaned)) {
+      setSettlementUtrError('Enter a valid UTR / RRN (6 to 35 letters or digits).');
+      return;
+    }
+    setSubmittingUtr(true);
+    setSettlementUtrError('');
+    try {
+      const { data } = await api.post(`/api/billing/provider/settlements/${stlId}/utr`, {
+        utrNumber: cleaned,
+      });
+      toast.success(
+        data?.alreadySubmitted
+          ? 'This UTR is already pending admin verification.'
+          : 'UTR submitted. Dues update after admin verifies bank credit.'
+      );
+      setActiveOrder((prev) => ({
+        ...(prev || {}),
+        settlement: data.settlement || prev?.settlement,
+      }));
+      setSettlementUtr('');
+      await loadFinance();
+    } catch (err) {
+      const msg = err?.response?.data?.message || 'Could not submit UTR reference.';
+      setSettlementUtrError(msg);
+      toast.error(msg);
+    } finally {
+      setSubmittingUtr(false);
     }
   };
 
@@ -322,7 +341,7 @@ const ProviderPaymentsView = ({
           </div>
         </section>
         <div className="pf-tabs" aria-hidden="true">
-          {[120, 120, 145, 100].map((width, index) => (
+          {[120, 145, 100].map((width, index) => (
             <SkeletonButton key={index} loading width={width} height={36} />
           ))}
         </div>
@@ -336,16 +355,13 @@ const ProviderPaymentsView = ({
 
   const outstanding = summary?.outstandingDuePaise || 0;
   const maxLimit = summary?.restriction?.maxLimitPaise || 0;
-  const isTestEnv = serverMode === 'TEST';
-  const isBlocked = !isTestEnv && Boolean(summary?.restriction?.isBlocked);
-  const isWarning = !isTestEnv && Boolean(summary?.restriction?.isWarning);
-  const dueBreakdown = Array.isArray(summary?.dueBreakdown) ? summary.dueBreakdown : [];
+  const isBlocked = Boolean(summary?.restriction?.isBlocked);
+  const isWarning = Boolean(summary?.restriction?.isWarning);
+  const onlineCollected = onlineBookingTotal ?? summary?.onlineCollectedPaise ?? 0;
   const onlineBalance = summary?.availableOnlineWithdrawalPaise || 0;
   const reservedWd = summary?.withdrawnReservedPaise || 0;
   const paidWd = summary?.withdrawnPaidPaise || 0;
-  const canPayInCurrentMode = Boolean(
-    gatewayStatus?.configured && gatewayStatus?.mode === serverMode
-  );
+  const upiConfigured = Boolean(upiStatus?.configured);
 
   return (
     <div className="pf-wrap">
@@ -358,7 +374,7 @@ const ProviderPaymentsView = ({
         </div>
       )}
 
-      {restoredBanner && !isBlocked && !isTestEnv && (
+      {restoredBanner && !isBlocked && (
         <div className="pf-alert" role="status">
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <CheckCircle2 size={18} aria-hidden="true" />
@@ -417,21 +433,28 @@ const ProviderPaymentsView = ({
 
       {/* Primary Financial Summaries (ledger-sourced) */}
       <section className="pf-kpi-grid" aria-label="Primary financial summary">
-        <div className="pf-kpi">
-          <span className="pf-kpi__label">Cash Collected</span>
-          <span className="pf-kpi__value">{formatRs(summary?.cashCollectedPaise || 0)}</span>
-          <span className="pf-kpi__sub">Received directly from customers</span>
-        </div>
-
-        <div className="pf-kpi">
-          <span className="pf-kpi__label">Online Collected</span>
-          <span className="pf-kpi__value">{formatRs(summary?.onlineCollectedPaise || 0)}</span>
-          <span className="pf-kpi__sub">Paid by customers into SkillNear</span>
+        <div className="pf-kpi pf-kpi--collection" role="group" aria-label="Collection summary">
+          <span className="pf-kpi__label">{onlineCollected !== (summary?.onlineCollectedPaise ?? 0) ? 'Total Booking Amount' : 'Total Collected'}</span>
+          <span className="pf-kpi__value">{formatRs(Number(summary?.cashCollectedPaise ?? 0) + Number(onlineCollected))}</span>
+          <div className="pf-kpi__collection-breakdown">
+            <div className="pf-kpi__collection-part">
+              <div className="pf-kpi__collection-line">
+                <span className="pf-kpi__label">Cash</span>
+                <strong>{formatRs(summary?.cashCollectedPaise ?? 0)}</strong>
+              </div>
+            </div>
+            <div className="pf-kpi__collection-part">
+              <div className="pf-kpi__collection-line">
+                <span className="pf-kpi__label">Online</span>
+                <strong>{formatRs(onlineCollected)}</strong>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="pf-kpi">
           <span className="pf-kpi__label">Total Net Earnings</span>
-          <span className="pf-kpi__value">{formatRs(summary?.netEarningsPaise || 0)}</span>
+          <span className="pf-kpi__value">{formatRs(jobNetTotal ?? summary?.netEarningsPaise ?? 0)}</span>
           <span className="pf-kpi__sub">Cash + online after deductions</span>
         </div>
 
@@ -502,7 +525,7 @@ const ProviderPaymentsView = ({
                 variant="outline"
                 disabled={!networkOnline || onlineBalance <= 0}
                 icon={<ArrowUpRight size={14} aria-hidden="true" />}
-                onClick={() => onOpenWithdraw(onlineBalance / 100, serverMode)}
+                onClick={() => onOpenWithdraw(onlineBalance / 100)}
               >
                 Withdraw
               </Button>
@@ -548,7 +571,6 @@ const ProviderPaymentsView = ({
       {/* Navigation Tabs */}
       <div className="pf-tabs" role="tablist" aria-label="Payment details">
         {[
-          { key: 'dues', label: 'Settlement Dues' },
           { key: 'history', label: 'Booking History' },
           { key: 'settlements', label: 'Settlement Payments' },
           { key: 'withdrawals', label: 'Withdrawals' },
@@ -566,56 +588,11 @@ const ProviderPaymentsView = ({
         ))}
       </div>
 
-      {subTab === 'dues' && (
-        <section className="pf-section" aria-label="Company settlement breakdown">
-          <div className="pf-section__head">
-            <h3 className="pf-section__title">Amounts owed to SkillNear</h3>
-            {outstanding > 0 && (
-              <Button size="sm" variant="primary" disabled={!networkOnline} onClick={() => handleOpenPayNow()}>
-                {openActiveSettlement ? 'Resume Payment' : `Pay Now (${formatRs(outstanding)})`}
-              </Button>
-            )}
-          </div>
-          {dueBreakdown.length === 0 && (summary?.companyDuesAccruedPaise || 0) === 0 ? (
-            <p className="pf-row__sub">No company settlement charges accrued yet.</p>
-          ) : (
-            <div className="pf-rows">
-              {dueBreakdown.map((item) => (
-                <div key={item.ruleKey} className="pf-row">
-                  <div className="pf-row__main">
-                    <span className="pf-row__title">{formatCustomerFeeLabel(item.ruleName)}</span>
-                    <span className="pf-row__sub">
-                      {item.type.replace(/_/g, ' ')}
-                      {item.remittedBy === 'COMPANY' ? ' · Company remittance' : ''}
-                    </span>
-                  </div>
-                  <div className="pf-row__right">
-                    <strong>{formatRs(item.amountPaise)}</strong>
-                  </div>
-                </div>
-              ))}
-              <div className="pf-row">
-                <span className="pf-row__sub">Settlements paid &amp; online dues recovered</span>
-                <strong style={{ fontVariantNumeric: 'tabular-nums' }}>
-                  − {formatRs(summary?.companyDuesSettledPaise || 0)}
-                </strong>
-              </div>
-              <div className="pf-row">
-                <strong>Remaining due</strong>
-                <strong style={{ fontSize: 16, fontVariantNumeric: 'tabular-nums' }}>
-                  {formatRs(outstanding)}
-                </strong>
-              </div>
-            </div>
-          )}
-        </section>
-      )}
-
       {subTab === 'history' && (
         <section className="pf-section" aria-label="Booking-wise payment history">
           <h3 className="pf-section__title">Booking-wise Payment History</h3>
           {history.length === 0 ? (
-            <p className="pf-row__sub">Completed verified bookings recorded in your ledger will appear here.</p>
+            <p className="pf-row__sub">Completed cash and online bookings will appear here.</p>
           ) : (
             <div className="pf-rows">
               {history.map((row) => (
@@ -641,7 +618,7 @@ const ProviderPaymentsView = ({
                           {` · Payout credited: ${formatRs(row.onlinePayoutCreditedPaise || 0)}`}
                         </>
                       ) : row.companyDuePaise > 0 ? (
-                        `Due accrued: ${formatRs(row.companyDuePaise)}`
+                        'Due accrued: ' + formatRs(row.companyDuePaise) + (row.priorDuesRecoveredPaise > 0 ? ' · Recovered from wallet: ' + formatRs(row.priorDuesRecoveredPaise) : '')
                       ) : (
                         'Settled'
                       )}
@@ -656,6 +633,12 @@ const ProviderPaymentsView = ({
             </div>
           )}
         </section>
+      )}
+
+      {subTab === 'history' && historyPage < historyTotalPages && (
+        <Button variant="outline" disabled={historyLoadingMore} onClick={loadMoreHistory}>
+          {historyLoadingMore ? 'Loading...' : 'Load more bookings'}
+        </Button>
       )}
 
       {subTab === 'settlements' && (
@@ -682,7 +665,7 @@ const ProviderPaymentsView = ({
                     <strong>{formatRs(s.amountPaise)}</strong>
                     <StatusBadge
                       status={s.status === 'PAID' ? 'paid' : ['FAILED', 'EXPIRED', 'CANCELLED'].includes(s.status) ? 'rejected' : 'pending'}
-                      label={s.status}
+                      label={s.utrStatus === 'PENDING_VERIFICATION' ? 'Pending Verification' : s.status}
                     />
                     {s.status === 'PAID' && (
                       <Button
@@ -778,7 +761,8 @@ const ProviderPaymentsView = ({
               Outstanding dues: <strong>{formatRs(outstanding)}</strong>
             </p>
 
-            <form onSubmit={handleSubmitSettlement} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {!activeOrder?.settlement ? (
+              <form onSubmit={handleSubmitSettlement} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {summary?.restriction?.allowPartialSettlement && (
                   <div style={{ display: 'flex', gap: 8 }}>
                     <button
@@ -814,15 +798,9 @@ const ProviderPaymentsView = ({
                   </label>
                 )}
 
-                {activeOrder?.settlement?.gateway === 'RAZORPAY' && (
-                  <div style={{ padding: 10, background: '#fafafa', border: '1px solid #e5e7eb', borderRadius: 8, fontSize: 12.5 }}>
-                    Pending order: <strong>{activeOrder.settlement.settlementNumber}</strong> ({formatRs(activeOrder.settlement.amountPaise)})
-                  </div>
-                )}
-
-                {!canPayInCurrentMode && (
+                {!upiConfigured && (
                   <p className="pf-alert__desc" style={{ color: '#991b1b' }}>
-                    Online settlement payments are not configured for this server environment yet.
+                    Direct UPI is not configured on this server yet (<code>UPI_MERCHANT_VPA</code> missing). Contact an administrator.
                   </p>
                 )}
 
@@ -832,16 +810,139 @@ const ProviderPaymentsView = ({
                     type="submit"
                     variant="primary"
                     loading={paying}
-                    disabled={paying || !canPayInCurrentMode}
+                    disabled={paying || !upiConfigured}
                   >
-                    {activeOrder?.settlement?.gateway === 'RAZORPAY'
-                      ? `Resume ${formatRs(activeOrder.settlement.amountPaise)}`
-                      : payMode === 'PARTIAL'
-                      ? `Pay ₹${Number(partialAmountInr || 0).toFixed(2)}`
-                      : `Pay ${formatRs(outstanding)}`}
+                    {payMode === 'PARTIAL'
+                      ? `Generate QR · ₹${Number(partialAmountInr || 0).toFixed(2)}`
+                      : `Generate QR · ${formatRs(outstanding)}`}
                   </Button>
                 </div>
               </form>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div style={{ padding: 10, background: '#fafafa', border: '1px solid #e5e7eb', borderRadius: 8, fontSize: 12.5 }}>
+                  Settlement: <strong>{activeOrder.settlement.settlementNumber}</strong> ·{' '}
+                  <strong>{formatRs(activeOrder.settlement.amountPaise)}</strong>
+                </div>
+
+                {activeOrder.settlement.utrStatus === 'PENDING_VERIFICATION' ? (
+                  <div
+                    role="status"
+                    style={{
+                      padding: '12px 14px',
+                      borderRadius: 10,
+                      border: '1px solid #fcd34d',
+                      background: '#fffbeb',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 6,
+                      fontSize: 13,
+                      color: '#92400e',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
+                      <Clock size={15} aria-hidden="true" />
+                      Pending admin bank verification
+                    </div>
+                    <div>
+                      Submitted UTR: <strong style={{ fontFamily: 'monospace' }}>{activeOrder.settlement.utrNumber}</strong>
+                    </div>
+                    <div style={{ fontSize: 12 }}>
+                      Dues will be reduced as soon as an admin verifies receipt in the company bank account.
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    {activeOrder.settlement.utrStatus === 'REJECTED' && activeOrder.settlement.utrRejectionReason && (
+                      <div
+                        role="alert"
+                        style={{
+                          padding: '10px 12px',
+                          borderRadius: 8,
+                          border: '1px solid #fecaca',
+                          background: '#fef2f2',
+                          fontSize: 12.5,
+                          color: '#991b1b',
+                        }}
+                      >
+                        <strong>Previous UTR rejected:</strong> {activeOrder.settlement.utrRejectionReason}. Submit the correct UTR below.
+                      </div>
+                    )}
+
+                    {(activeOrder.order?.imageUrl || activeOrder.settlement.upiQrImageUrl) && (
+                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+                        <img
+                          src={activeOrder.order?.imageUrl || activeOrder.settlement.upiQrImageUrl}
+                          alt={`UPI QR for ${formatRs(activeOrder.settlement.amountPaise)}`}
+                          width={200}
+                          height={200}
+                          style={{ width: 200, height: 200, borderRadius: 12, border: '1px solid #e2e3e6', background: '#fff', padding: 8 }}
+                        />
+                        {(activeOrder.order?.upiVpa || activeOrder.settlement.upiVpa) && (
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5 }}>
+                            <span>
+                              UPI ID:{' '}
+                              <strong style={{ fontFamily: 'monospace' }}>
+                                {activeOrder.order?.upiVpa || activeOrder.settlement.upiVpa}
+                              </strong>
+                            </span>
+                            <button
+                              type="button"
+                              aria-label="Copy UPI ID"
+                              onClick={() => handleCopyUpiVpa(activeOrder.order?.upiVpa || activeOrder.settlement.upiVpa)}
+                              style={{ border: 'none', background: 'transparent', padding: 2, cursor: 'pointer', display: 'inline-flex' }}
+                            >
+                              <Copy size={13} aria-hidden="true" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    <form onSubmit={handleSubmitSettlementUtr} style={{ display: 'flex', flexDirection: 'column', gap: 8 }} noValidate>
+                      <label htmlFor="stl-utr-input" style={{ fontSize: 13, fontWeight: 600 }}>
+                        Enter UTR / UPI Transaction Reference
+                      </label>
+                      <input
+                        id="stl-utr-input"
+                        type="text"
+                        className="pf-input"
+                        autoComplete="off"
+                        placeholder="e.g. 412345678901"
+                        value={settlementUtr}
+                        disabled={submittingUtr || !networkOnline}
+                        onChange={(e) => {
+                          setSettlementUtr(e.target.value.toUpperCase());
+                          if (settlementUtrError) setSettlementUtrError('');
+                        }}
+                      />
+                      {settlementUtrError && (
+                        <p role="alert" style={{ margin: 0, fontSize: 12, color: '#b91c1c' }}>
+                          {settlementUtrError}
+                        </p>
+                      )}
+                      <Button type="submit" variant="primary" loading={submittingUtr} disabled={submittingUtr || !settlementUtr.trim()}>
+                        Submit UTR for Verification
+                      </Button>
+                    </form>
+                  </>
+                )}
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    disabled={cancellingOrderId === activeOrder.settlement._id}
+                    onClick={() => handleCancelOrder(activeOrder.settlement._id)}
+                  >
+                    Cancel request
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={() => setPayModalOpen(false)}>
+                    Close
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -1,14 +1,14 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import api from '../../utils/api';
-import { LoadingState, ErrorBanner } from '../Feedback';
+import { ErrorBanner } from '../Feedback';
 import './finance.css';
 
-const FinanceModeContext = createContext({ mode: null, gatewayStatus: null });
+const FinanceModeContext = createContext({ mode: 'LIVE', gatewayStatus: null });
 export const useFinanceMode = () => useContext(FinanceModeContext);
 
-// The gateway configuration is authoritative. Never allow a UI toggle or stale
-// URL/session value to mix test and live ledgers.
+// Active admin finance always operates strictly on genuine LIVE records.
+// Historical test records remain untouched in the database for audit history only.
 export const useConfiguredFinanceMode = () => {
   const [gatewayStatus, setGatewayStatus] = useState(null);
   const [error, setError] = useState('');
@@ -18,36 +18,34 @@ export const useConfiguredFinanceMode = () => {
   useEffect(() => {
     let mounted = true;
     setError('');
-    setGatewayStatus(null);
-    api.get('/api/admin/billing/settings')
+    api
+      .get('/api/admin/billing/settings')
       .then((res) => {
-        const status = res.data?.gatewayStatus;
-        if (!status) throw new Error('Payment configuration unavailable.');
-        if (mounted) setGatewayStatus(status);
+        if (mounted) setGatewayStatus(res.data?.gatewayStatus || null);
       })
       .catch(() => {
         if (mounted) setError('Could not load the payment configuration.');
       });
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+    };
   }, [attempt]);
 
-  const mode = gatewayStatus
-    ? (gatewayStatus.isTestMode || String(gatewayStatus.mode).toUpperCase() === 'TEST' ? 'TEST' : 'LIVE')
-    : null;
-  return { mode, gatewayStatus, error, retry };
+  return { mode: 'LIVE', gatewayStatus, error, retry };
 };
 
 export const FinanceLayout = () => {
   const { mode, gatewayStatus, error, retry } = useConfiguredFinanceMode();
   if (error) return <ErrorBanner message={error} onRetry={retry} />;
-  if (!mode) return <LoadingState label="Loading finance configuration." />;
 
   return (
     <FinanceModeContext.Provider value={{ mode, gatewayStatus }}>
       <div className="page-stack">
-        {gatewayStatus?.configured && (
-          <div className="fin-env-bar" role="status">
-            <span className="fin-env-bar__meta">Razorpay: {mode === 'TEST' ? 'Test credentials (no real payouts)' : 'Live'}</span>
+        {gatewayStatus && !gatewayStatus.configured && (
+          <div className="fin-env-bar" role="alert">
+            <span className="fin-env-bar__meta">
+              Direct UPI not configured: set <code>UPI_MERCHANT_VPA</code> in backend environment variables to enable UPI QR payments.
+            </span>
           </div>
         )}
         <Outlet />

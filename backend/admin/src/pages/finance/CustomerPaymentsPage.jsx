@@ -67,38 +67,58 @@ const CustomerPaymentsPage = () => {
       {error && <ErrorBanner message={error} onRetry={loadPayments} />}
 
       {summary && (
-        <FinanceSummaryGrid
-          columns={4}
-          label="Customer payment totals"
-          items={[
-            {
-              key: 'paid',
-              label: 'Paid Volume',
-              value: formatInr(summary.paidVolumePaise),
-              sub: `Cash ${formatInr(summary.cashPaidPaise)} · Online ${formatInr(summary.onlinePaidPaise)}`,
-              tone: 'success',
-            },
-            {
-              key: 'pending',
-              label: 'Pending Volume',
-              value: formatInr(summary.pendingVolumePaise),
-              sub: 'Unpaid / awaiting completion',
-              tone: summary.pendingVolumePaise > 0 ? 'warning' : undefined,
-            },
-            {
-              key: 'refunded',
-              label: 'Refunded',
-              value: formatInr(summary.refundedVolumePaise),
-              sub: 'Recorded refund adjustments',
-            },
-            {
-              key: 'count',
-              label: 'Matching Bookings',
-              value: String(pagination.total || summary.totalCount || 0),
-              sub: `Gross listed: ${formatInr(summary.totalVolumePaise)}`,
-            },
-          ]}
-        />
+        <>
+          {(summary.pendingVerificationCount || 0) > 0 && status !== 'pending_verification' && (
+            <div className="fin-anomaly is-warning" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+              <span>
+                <strong>{summary.pendingVerificationCount} UPI payment{summary.pendingVerificationCount === 1 ? '' : 's'}</strong>{' '}
+                ({formatInr(summary.pendingVerificationPaise)}) submitted a UTR and await manual bank verification.
+              </span>
+              <button
+                type="button"
+                className="fin-inline-link"
+                style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontWeight: 700 }}
+                onClick={() => setStatus('pending_verification')}
+              >
+                Show pending verifications →
+              </button>
+            </div>
+          )}
+          <FinanceSummaryGrid
+            columns={4}
+            label="Customer payment totals"
+            items={[
+              {
+                key: 'pending-verification',
+                label: 'Awaiting UTR Review',
+                value: String(summary.pendingVerificationCount || 0),
+                sub: formatInr(summary.pendingVerificationPaise || 0),
+                tone: (summary.pendingVerificationCount || 0) > 0 ? 'warning' : undefined,
+                onClick: () => setStatus((prev) => (prev === 'pending_verification' ? 'all' : 'pending_verification')),
+              },
+              {
+                key: 'paid',
+                label: 'Paid Volume',
+                value: formatInr(summary.paidVolumePaise),
+                sub: `Cash ${formatInr(summary.cashPaidPaise)} · Online ${formatInr(summary.onlinePaidPaise)}`,
+                tone: 'success',
+              },
+              {
+                key: 'pending',
+                label: 'Pending Volume',
+                value: formatInr(summary.pendingVolumePaise),
+                sub: 'Unpaid / awaiting verification',
+                tone: summary.pendingVolumePaise > 0 ? 'warning' : undefined,
+              },
+              {
+                key: 'refunded',
+                label: 'Refunded',
+                value: formatInr(summary.refundedVolumePaise),
+                sub: `Matching: ${pagination.total || summary.totalCount || 0}`,
+              },
+            ]}
+          />
+        </>
       )}
 
       <section className="section-block">
@@ -136,6 +156,7 @@ const CustomerPaymentsPage = () => {
                 onChange={setStatus}
                 options={[
                   { value: 'all', label: 'All statuses' },
+                  { value: 'pending_verification', label: 'Pending Verification (UTR)' },
                   { value: 'paid', label: 'Paid' },
                   { value: 'pending', label: 'Pending' },
                   { value: 'failed', label: 'Failed' },

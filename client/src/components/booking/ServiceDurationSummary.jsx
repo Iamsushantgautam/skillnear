@@ -27,6 +27,10 @@ const ServiceDurationSummary = ({ booking }) => {
   }, [isOngoing]);
 
   const timing = isOngoing ? getServiceTimingState(booking, nowMs) : initialTiming;
+  const paymentStatus = String(
+    booking?.paymentSummary?.status || booking?.paymentStatus || ''
+  ).toLowerCase();
+  const isPaidOrRefunded = paymentStatus === 'paid' || paymentStatus === 'refunded';
 
   return (
     <dl className="bs-detail-list">
@@ -60,7 +64,8 @@ const ServiceDurationSummary = ({ booking }) => {
       {timing.completedAt && (
         <div className="bs-detail-row">
           <dt style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Calendar size={13} aria-hidden="true" /> Service completed
+            <Calendar size={13} aria-hidden="true" />{' '}
+            {isPaidOrRefunded ? 'Service completed' : 'Service finished'}
           </dt>
           <dd>{formatDateTime(timing.completedAt)}</dd>
         </div>

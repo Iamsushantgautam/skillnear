@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Bell, CheckCircle2, Download, Eye, Sliders, Trash2 } from 'lucide-react';
+import { Bell, CheckCircle2, Download, Eye, Sliders, Trash2, XCircle } from 'lucide-react';
 import api from '../../utils/api';
 import { formatAdminApiError } from '../../utils/adminErrors';
 import { formatDateTime } from '../../utils/istTime';
@@ -28,9 +28,15 @@ const ProviderSettlementsPage = () => {
   const [search, setSearch] = useState('');
   const [methodFilter, setMethodFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState(() =>
-    String(searchParams.get('status') || 'ALL').toUpperCase()
+    searchParams.get('tab') === 'orders'
+      ? 'ALL'
+      : String(searchParams.get('status') || 'ALL').toUpperCase()
   );
-  const [orderStatusFilter, setOrderStatusFilter] = useState('ALL');
+  const [orderStatusFilter, setOrderStatusFilter] = useState(() =>
+    searchParams.get('tab') === 'orders'
+      ? String(searchParams.get('status') || 'ALL').toUpperCase()
+      : 'ALL'
+  );
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
 
@@ -57,7 +63,11 @@ const ProviderSettlementsPage = () => {
 
   const [reconcileOrder, setReconcileOrder] = useState(null);
   const [reconcileRef, setReconcileRef] = useState('');
+  const [reconcileBankConfirmed, setReconcileBankConfirmed] = useState(false);
   const [reconcileError, setReconcileError] = useState('');
+  const [rejectOrder, setRejectOrder] = useState(null);
+  const [rejectOrderReason, setRejectOrderReason] = useState('');
+  const [rejectOrderError, setRejectOrderError] = useState('');
   const [deleteTarget, setDeleteTarget] = useState(null); // { sourceType, id }
 
   const loadData = useCallback(async () => {
@@ -198,22 +208,50 @@ const ProviderSettlementsPage = () => {
   const handleReconcileOrder = async (e) => {
     e.preventDefault();
     if (!reconcileOrder) return;
-    if (!reconcileRef.trim()) {
-      setReconcileError('Enter the verified bank or gateway reference ID.');
+    const effectiveUtr = (reconcileRef || reconcileOrder.utrNumber || '').trim().toUpperCase();
+    if (!effectiveUtr) {
+      setReconcileError('Enter the verified bank UTR reference ID.');
+      return;
+    }
+    if (!reconcileBankConfirmed) {
+      setReconcileError('Confirm that you checked the actual bank credit and exact amount.');
       return;
     }
     try {
-      await api.post(`/api/admin/billing/settlements/${reconcileOrder._id}/reconcile`, {
-        paymentReference: reconcileRef.trim(),
-        reason: `Verified manual reconciliation (${reconcileRef.trim()})`,
+      await api.post(`/api/admin/billing/settlements/${reconcileOrder._id}/verify-utr`, {
+        bankReceiptConfirmed: true,
+        utrNumber: effectiveUtr,
+        verifiedAmountPaise: reconcileOrder.amountPaise,
       });
       showToast({ message: 'Settlement verified and ledger updated.', tone: 'success' });
       setReconcileOrder(null);
       setReconcileRef('');
+      setReconcileBankConfirmed(false);
       setReconcileError('');
       await loadData();
     } catch (err) {
-      setReconcileError(formatAdminApiError(err, 'Reconciliation failed.'));
+      setReconcileError(formatAdminApiError(err, 'Verification failed.'));
+    }
+  };
+
+  const handleRejectSettlementUtr = async (e) => {
+    e.preventDefault();
+    if (!rejectOrder) return;
+    if (rejectOrderReason.trim().length < 5) {
+      setRejectOrderError('Provide a rejection reason (min 5 characters).');
+      return;
+    }
+    try {
+      await api.post(`/api/admin/billing/settlements/${rejectOrder._id}/reject-utr`, {
+        reason: rejectOrderReason.trim(),
+      });
+      showToast({ message: 'Settlement UTR rejected. Provider can resubmit.', tone: 'success' });
+      setRejectOrder(null);
+      setRejectOrderReason('');
+      setRejectOrderError('');
+      await loadData();
+    } catch (err) {
+      setRejectOrderError(formatAdminApiError(err, 'Rejection failed.'));
     }
   };
 
@@ -226,6 +264,7 @@ const ProviderSettlementsPage = () => {
       o.providerId?.name,
       o.providerId?.email,
       o.gatewayPaymentId,
+      o.utrNumber,
       o.gatewayOrderId,
     ]
       .filter(Boolean)
@@ -330,6 +369,7 @@ const ProviderSettlementsPage = () => {
                 onChange={setOrderStatusFilter}
                 options={[
                   { value: 'ALL', label: 'All order statuses' },
+                  { value: 'PENDING_VERIFICATION', label: 'Pending Verification (UTR)' },
                   { value: 'CREATED', label: 'Created' },
                   { value: 'PENDING', label: 'Pending' },
                   { value: 'PAID', label: 'Paid' },
@@ -456,7 +496,7 @@ const ProviderSettlementsPage = () => {
                     <td>{s.providerId?.fullName || s.providerId?.name || 'Provider'}</td>
                     <td className="num is-right text-strong">{formatInr(s.amountPaise)}</td>
                     <td className="mono text-muted">
-                      {s.gatewayPaymentId || s.gatewayOrderId || s.gateway}
+                      {s.utrNumber || s.gatewayPaymentId || s.gatewayOrderId || (s.gateway === 'DIRECT_UPI' ? 'Direct UPI' : s.gateway)}
                     </td>
                     <td className="num is-right">
                       {formatInr(s.outstandingBeforePaise)} →{' '}
@@ -467,17 +507,37 @@ const ProviderSettlementsPage = () => {
                     <td>
                       <StatusBadge
                         status={s.status === 'PAID' ? 'paid' : s.status === 'FAILED' ? 'rejected' : 'pending'}
-                        label={s.status}
+                        label={s.utrStatus === 'PENDING_VERIFICATION' ? 'Pending Verification' : s.status}
                       />
                     </td>
                     <td className="num text-muted">{formatDateTime(s.paidAt || s.createdAt)}</td>
                     <td className="is-right">
-                      <AdminRowActions label="Settlement actions" items={[
-                        s.status !== 'PAID' && { label: 'Verify', icon: <CheckCircle2 size={14} />, onClick: () => {
-                          setReconcileOrder(s); setReconcileRef(''); setReconcileError('');
-                        }},
-                        { label: 'Remove / reverse settlement', icon: <Trash2 size={15} />, danger: true, onClick: () => setDeleteTarget({ sourceType: 'SETTLEMENT', id: s._id }) },
-                      ]} />
+                      <div className="row-actions" style={{ justifyContent: 'flex-end', alignItems: 'center', gap: 6 }}>
+                        {s.utrStatus === 'PENDING_VERIFICATION' && s.status !== 'PAID' && (
+                          <Button
+                            size="sm"
+                            variant="primary"
+                            icon={<CheckCircle2 size={13} />}
+                            onClick={() => {
+                              setReconcileOrder(s);
+                              setReconcileRef(s.utrNumber || '');
+                              setReconcileBankConfirmed(false);
+                              setReconcileError('');
+                            }}
+                          >
+                            Verify UTR
+                          </Button>
+                        )}
+                        <AdminRowActions label="Settlement actions" items={[
+                          s.status !== 'PAID' && { label: s.utrNumber ? 'Verify UTR' : 'Verify bank receipt', icon: <CheckCircle2 size={14} />, onClick: () => {
+                            setReconcileOrder(s); setReconcileRef(s.utrNumber || ''); setReconcileBankConfirmed(false); setReconcileError('');
+                          }},
+                          s.utrStatus === 'PENDING_VERIFICATION' && s.status !== 'PAID' && { label: 'Reject UTR', icon: <XCircle size={14} />, danger: true, onClick: () => {
+                            setRejectOrder(s); setRejectOrderReason(''); setRejectOrderError('');
+                          }},
+                          { label: 'Remove / reverse settlement', icon: <Trash2 size={15} />, danger: true, onClick: () => setDeleteTarget({ sourceType: 'SETTLEMENT', id: s._id }) },
+                        ]} />
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -594,23 +654,84 @@ const ProviderSettlementsPage = () => {
           }}
         >
           <form onSubmit={handleReconcileOrder} className="auth-form" noValidate>
+            <dl className="fin-kv-list">
+              <div>
+                <dt>Provider</dt>
+                <dd>{reconcileOrder.providerId?.fullName || reconcileOrder.providerId?.name || 'Provider'}</dd>
+              </div>
+              <div>
+                <dt>Expected Amount</dt>
+                <dd className="num text-strong">{formatInr(reconcileOrder.amountPaise)}</dd>
+              </div>
+              {reconcileOrder.upiVpa && (
+                <div>
+                  <dt>Payee UPI ID</dt>
+                  <dd className="mono">{reconcileOrder.upiVpa}</dd>
+                </div>
+              )}
+            </dl>
             <div className="form-field">
-              <label htmlFor="ps-rec-ref" className="form-label">Verified bank / gateway reference</label>
+              <label htmlFor="ps-rec-ref" className="form-label">Verified UTR / Bank reference</label>
               <input
                 id="ps-rec-ref"
                 type="text"
                 className={`input-field mono${reconcileError ? ' is-invalid' : ''}`}
                 value={reconcileRef}
                 onChange={(e) => {
-                  setReconcileRef(e.target.value);
+                  setReconcileRef(e.target.value.toUpperCase());
                   if (reconcileError) setReconcileError('');
                 }}
               />
-              <FieldError error={reconcileError} />
             </div>
+            <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13 }}>
+              <input
+                type="checkbox"
+                checked={reconcileBankConfirmed}
+                onChange={(e) => { setReconcileBankConfirmed(e.target.checked); if (reconcileError) setReconcileError(''); }}
+              />
+              <span>
+                I confirm that I verified receipt of <strong>{formatInr(reconcileOrder.amountPaise)}</strong> in the company bank account.
+              </span>
+            </label>
+            <FieldError error={reconcileError} />
             <div className="modal-actions">
               <Button variant="ghost" onClick={() => setReconcileOrder(null)}>Cancel</Button>
-              <Button type="submit" variant="primary">Mark Verified Paid</Button>
+              <Button type="submit" variant="primary" disabled={!reconcileBankConfirmed}>Mark Verified Paid</Button>
+            </div>
+          </form>
+        </Modal>
+      )}
+
+      {rejectOrder && (
+        <Modal
+          title={`Reject UTR — ${rejectOrder.settlementNumber}`}
+          onClose={() => {
+            setRejectOrder(null);
+            setRejectOrderError('');
+          }}
+        >
+          <form onSubmit={handleRejectSettlementUtr} className="auth-form" noValidate>
+            <p className="entity-cell__sub" style={{ margin: 0 }}>
+              Rejecting UTR <strong className="mono">{rejectOrder.utrNumber}</strong> lets the provider submit a corrected reference. Dues will not change.
+            </p>
+            <div className="form-field">
+              <label htmlFor="ps-rej-reason" className="form-label">Rejection reason</label>
+              <input
+                id="ps-rej-reason"
+                type="text"
+                className={`input-field${rejectOrderError ? ' is-invalid' : ''}`}
+                placeholder="e.g. UTR not found in bank statement"
+                value={rejectOrderReason}
+                onChange={(e) => {
+                  setRejectOrderReason(e.target.value);
+                  if (rejectOrderError) setRejectOrderError('');
+                }}
+              />
+              <FieldError error={rejectOrderError} />
+            </div>
+            <div className="modal-actions">
+              <Button variant="ghost" onClick={() => setRejectOrder(null)}>Cancel</Button>
+              <Button type="submit" variant="danger">Reject UTR</Button>
             </div>
           </form>
         </Modal>

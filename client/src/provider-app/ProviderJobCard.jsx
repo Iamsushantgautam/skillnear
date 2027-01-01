@@ -114,7 +114,7 @@ const ProviderJobCard = ({ booking = null, onOpen, showPaymentStatus = false, sh
             <div className="bs-card__service-id">ID: {publicServiceId}</div>
           )}
           <div className="bs-card__meta-inline">
-            <BookingStatusText status={booking.status} />
+            <BookingStatusText status={booking.status} booking={booking} />
             <span className="bs-dot" aria-hidden="true">·</span>
             <span className="bs-card__model">
               {booking.bookingMode === 'HOURLY_PROVIDER' ? 'Hourly' : 'Fixed Price'}
@@ -180,7 +180,12 @@ const ProviderJobCard = ({ booking = null, onOpen, showPaymentStatus = false, sh
         {timing.completedAt && (
           <span className="pa-job-timing__row">
             <Clock size={13} aria-hidden="true" />
-            <span>Service completed: {formatDateTime(timing.completedAt)}</span>
+            <span>
+              {paymentStatus === 'paid' || paymentStatus === 'refunded'
+                ? 'Service completed'
+                : 'Service finished'}
+              : {formatDateTime(timing.completedAt)}
+            </span>
           </span>
         )}
         {timing.state === 'in_progress' && timing.durationLabel && (

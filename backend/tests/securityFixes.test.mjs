@@ -37,9 +37,7 @@ import {
 } from '../controllers/userController.js';
 import {
     updateBookingStatus,
-    verifyAndFinalizeBookingOnlinePayment,
     confirmBookingCashPayment,
-    createBookingPaymentOrder,
     generateServiceStartOtp,
     verifyServiceStartOtp,
     acceptBooking,
@@ -51,14 +49,11 @@ import {
     PUBLIC_PROVIDER_SELECT,
 } from '../utils/userSerializer.js';
 import { isBookingEligibleForInvoice } from '../services/invoiceService.js';
+import crypto from 'node:crypto';
 import {
     isStatusTransitionAllowed,
     validateBookingTransition,
 } from '../services/bookingLifecycleService.js';
-import {
-    computeHmacSha256Hex,
-    setRazorpayClientOverride,
-} from '../services/paymentGatewayService.js';
 import {
     hashBoundOtp,
     hashOtp,
@@ -464,201 +459,7 @@ test('confirmBookingCashPayment enforces COD ownership, OTP, completion, and rep
     );
 });
 
-test('verifyAndFinalizeBookingOnlinePayment rejects tampering, isolates demo mode, and verifies live HMAC idempotently', async () => {
-    const customerId = makeId();
-    const bookingId = makeId();
-    const orderId = 'order_live_12345';
-    const paymentId = 'pay_live_67890';
-    const validSig = computeHmacSha256Hex(`${orderId}|${paymentId}`, TEST_RZP_SECRET);
-
-    let bookingState = {
-        _id: bookingId,
-        user: customerId,
-        status: 'confirmed',
-        paymentStatus: 'unpaid',
-        paymentMode: 'Online',
-        paymentMethod: 'online',
-        paymentGateway: 'RAZORPAY',
-        paymentGatewayOrderId: orderId,
-        paymentGatewayAmountPaise: 75000,
-        paymentGatewayCurrency: 'INR',
-        totalPrice: 750,
-        totalPricePaise: 75000,
-        isDemoPayment: false,
-        demoPaymentStatus: '',
-        recordType: 'TEST',
-    };
-
-    const mockRzpPayments = new Map([
-        [paymentId, { id: paymentId, order_id: orderId, amount: 75000, currency: 'INR', status: 'captured' }],
-    ]);
-    setRazorpayClientOverride({
-        payments: {
-            fetch: async (id) => mockRzpPayments.get(String(id)) || null,
-        },
-    });
-    try {
-    await withStubs(
-        [
-            [Booking, 'findById', () => makeChainQuery(bookingState)],
-            [Booking, 'updateOne', async () => ({ modifiedCount: 1 })],
-            [
-                Booking,
-                'findOneAndUpdate',
-                (_filter, update) => {
-                    bookingState = { ...bookingState, ...update.$set };
-                    return makeChainQuery(bookingState);
-                },
-            ],
-        ],
-        async () => {
-            // Mismatched order ID
-            await assert.rejects(
-                () =>
-                    verifyAndFinalizeBookingOnlinePayment({
-                        bookingId,
-                        gatewayOrderId: 'order_wrong',
-                        gatewayPaymentId: paymentId,
-                        gatewaySignature: validSig,
-                        secretOverride: TEST_RZP_SECRET,
-                    }),
-                (err) => err.code === 'PAYMENT_ORDER_MISMATCH'
-            );
-
-            // Mismatched amount
-            await assert.rejects(
-                () =>
-                    verifyAndFinalizeBookingOnlinePayment({
-                        bookingId,
-                        gatewayOrderId: orderId,
-                        gatewayPaymentId: paymentId,
-                        gatewaySignature: validSig,
-                        expectedAmountPaise: 100,
-                        secretOverride: TEST_RZP_SECRET,
-                    }),
-                (err) => err.code === 'PAYMENT_AMOUNT_MISMATCH'
-            );
-
-            // Mismatched currency
-            await assert.rejects(
-                () =>
-                    verifyAndFinalizeBookingOnlinePayment({
-                        bookingId,
-                        gatewayOrderId: orderId,
-                        gatewayPaymentId: paymentId,
-                        gatewaySignature: validSig,
-                        expectedCurrency: 'USD',
-                        secretOverride: TEST_RZP_SECRET,
-                    }),
-                (err) => err.code === 'PAYMENT_CURRENCY_MISMATCH'
-            );
-
-            // Bad signature
-            await assert.rejects(
-                () =>
-                    verifyAndFinalizeBookingOnlinePayment({
-                        bookingId,
-                        gatewayOrderId: orderId,
-                        gatewayPaymentId: paymentId,
-                        gatewaySignature: '0'.repeat(64),
-                        secretOverride: TEST_RZP_SECRET,
-                    }),
-                (err) => err.code === 'INVALID_SIGNATURE'
-            );
-
-            // Valid signature succeeds and replay returns alreadyPaid: true
-            const first = await verifyAndFinalizeBookingOnlinePayment({
-                bookingId,
-                actorId: customerId,
-                gatewayOrderId: orderId,
-                gatewayPaymentId: paymentId,
-                gatewaySignature: validSig,
-                expectedAmountPaise: 75000,
-                expectedCurrency: 'INR',
-                secretOverride: TEST_RZP_SECRET,
-            });
-            assert.equal(first.alreadyPaid, false);
-            assert.equal(first.isDemo, false);
-            assert.equal(bookingState.paymentStatus, 'paid');
-            assert.equal(bookingState.amountPaidPaise, 75000);
-
-            const replay = await verifyAndFinalizeBookingOnlinePayment({
-                bookingId,
-                actorId: customerId,
-                gatewayOrderId: orderId,
-                gatewayPaymentId: paymentId,
-                gatewaySignature: validSig,
-                secretOverride: TEST_RZP_SECRET,
-            });
-            assert.equal(replay.alreadyPaid, true);
-
-            // Official Razorpay Test Mode isolated from real financials
-            const testOrderId = 'order_rzp_test1';
-            const testPayId = 'pay_rzp_test1';
-            const testSig = computeHmacSha256Hex(`${testOrderId}|${testPayId}`, TEST_RZP_SECRET);
-            mockRzpPayments.set(testPayId, { id: testPayId, order_id: testOrderId, amount: 75000, currency: 'INR', status: 'captured' });
-            bookingState = {
-                ...bookingState,
-                paymentStatus: 'unpaid',
-                amountPaidPaise: 0,
-                paymentGateway: 'RAZORPAY',
-                paymentGatewayOrderId: testOrderId,
-                isDemoPayment: true,
-                demoPaymentStatus: 'pending',
-            };
-            const demoRes = await verifyAndFinalizeBookingOnlinePayment({
-                bookingId,
-                actorId: customerId,
-                gatewayOrderId: testOrderId,
-                gatewayPaymentId: testPayId,
-                gatewaySignature: testSig,
-                secretOverride: TEST_RZP_SECRET,
-            });
-            assert.equal(demoRes.isDemo, true);
-            assert.equal(bookingState.demoPaymentStatus, 'paid');
-            assert.equal(bookingState.paymentStatus, 'unpaid'); // NEVER real paid!
-            assert.equal(isBookingEligibleForInvoice(bookingState), false);
-
-            // Uncaptured payment rejected even with valid signature
-            const authOrderId = 'order_rzp_auth1';
-            const authPayId = 'pay_rzp_auth1';
-            const authSig = computeHmacSha256Hex(`${authOrderId}|${authPayId}`, TEST_RZP_SECRET);
-            mockRzpPayments.set(authPayId, { id: authPayId, order_id: authOrderId, amount: 75000, currency: 'INR', status: 'authorized' });
-            bookingState = {
-                ...bookingState,
-                paymentStatus: 'unpaid',
-                paymentGatewayOrderId: authOrderId,
-                isDemoPayment: false,
-                demoPaymentStatus: '',
-            };
-            await assert.rejects(
-                () =>
-                    verifyAndFinalizeBookingOnlinePayment({
-                        bookingId,
-                        gatewayOrderId: authOrderId,
-                        gatewayPaymentId: authPayId,
-                        gatewaySignature: authSig,
-                        secretOverride: TEST_RZP_SECRET,
-                    }),
-                (err) => err.code === 'PAYMENT_NOT_CAPTURED' && err.statusCode === 409
-            );
-
-            // Cancelled booking cannot create payment order
-            process.env.NODE_ENV = 'test';
-            bookingState = { ...bookingState, status: 'cancelled' };
-            const rCancelled = makeRes();
-            await createBookingPaymentOrder(
-                { params: { id: String(bookingId) }, user: { _id: customerId, role: 'customer' } },
-                rCancelled
-            );
-            assert.equal(rCancelled.statusCode, 409);
-            assert.equal(rCancelled.body?.code, 'BOOKING_CANCELLED');
-        }
-    );
-    } finally {
-        setRazorpayClientOverride(null);
-    }
-});
+// Razorpay verifyAndFinalizeBookingOnlinePayment removed — Direct UPI UTR verification tested in directUpiPayments.test.mjs.
 
 test('isBookingEligibleForInvoice requires completed AND real paid booking', () => {
     assert.equal(isBookingEligibleForInvoice({ status: 'completed', paymentStatus: 'paid' }), true);

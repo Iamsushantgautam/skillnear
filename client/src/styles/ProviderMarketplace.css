@@ -1165,6 +1165,14 @@
 }
 
 @media (max-width: 767px) {
+  .pm-provider-profile .pm-profile-rail {
+    display: none;
+  }
+
+  .pm-provider-profile .pm-profile-username {
+    display: none;
+  }
+
   .pm-hourly-summary-desktop {
     display: none;
   }

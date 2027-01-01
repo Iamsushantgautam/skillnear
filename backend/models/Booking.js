@@ -283,6 +283,51 @@ const bookingSchema = new mongoose.Schema(
             type: String,
             default: '',
         },
+        upiVpa: {
+            type: String,
+            default: '',
+            trim: true,
+        },
+        utrNumber: {
+            type: String,
+            default: '',
+            trim: true,
+            uppercase: true,
+        },
+        utrStatus: {
+            type: String,
+            enum: ['', 'PENDING_VERIFICATION', 'VERIFIED', 'REJECTED'],
+            default: '',
+        },
+        utrSubmittedAt: {
+            type: Date,
+            default: null,
+        },
+        utrSubmittedBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            default: null,
+        },
+        utrRejectionReason: {
+            type: String,
+            default: '',
+            trim: true,
+            maxlength: 300,
+        },
+        utrHistory: {
+            type: [
+                {
+                    utrNumber: { type: String, trim: true, uppercase: true, default: '' },
+                    status: { type: String, default: 'PENDING_VERIFICATION' },
+                    submittedAt: { type: Date, default: Date.now },
+                    submittedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+                    reviewedAt: { type: Date, default: null },
+                    reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+                    reason: { type: String, default: '' },
+                },
+            ],
+            default: [],
+        },
         paymentGatewayOrderId: {
             type: String,
             default: '',
@@ -581,6 +626,10 @@ bookingSchema.index(
 bookingSchema.index(
     { paymentGatewayPaymentId: 1 },
     { unique: true, partialFilterExpression: { paymentGatewayPaymentId: { $type: 'string', $gt: '' } } }
+);
+bookingSchema.index(
+    { utrNumber: 1 },
+    { unique: true, partialFilterExpression: { utrNumber: { $type: 'string', $gt: '' } } }
 );
 bookingSchema.index(
     { 'items.serviceItemId': 1 },

@@ -14,8 +14,6 @@ import {
     declineBookingRequest,
     acknowledgeBookingOffer,
     selectBookingPaymentMethod,
-    createBookingPaymentOrder,
-    verifyBookingOnlinePayment,
     confirmBookingCashPayment,
     generateServiceStartOtp,
     verifyServiceStartOtp,
@@ -35,14 +33,12 @@ import {
     downloadBookingInvoicePdf,
 } from '../controllers/invoiceController.js';
 import { createRateLimiter } from '../utils/security.js';
-
 import {
     getCompletionPaymentState,
-    createCompletionPaymentOrder,
     generateCompletionPaymentQr,
-    markCompletionQrPaid,
-    markCompletionOnlinePaid,
+    submitCompletionPaymentUtr,
 } from '../controllers/completionPaymentController.js';
+
 const router = express.Router();
 
 const otpLimiter = createRateLimiter({
@@ -102,12 +98,8 @@ router.post('/:id/decline', protect, provider, declineBookingRequest);
 router.post('/:id/ack', protect, provider, acknowledgeBookingOffer);
 router.post('/:id/payment-method', protect, paymentLimiter, selectBookingPaymentMethod);
 router.get('/:id/collection', protect, getCompletionPaymentState);
-router.post('/:id/collection/order', protect, paymentLimiter, createCompletionPaymentOrder);
 router.post('/:id/collection/qr', protect, paymentLimiter, generateCompletionPaymentQr);
-router.post('/:id/collection/qr/:orderId/mark-paid', protect, paymentLimiter, markCompletionQrPaid);
-router.post('/:id/collection/mark-paid', protect, paymentLimiter, markCompletionOnlinePaid);
-router.post('/:id/payment/order', protect, paymentLimiter, createBookingPaymentOrder);
-router.post('/:id/payment/verify', protect, paymentLimiter, verifyBookingOnlinePayment);
+router.post('/:id/collection/utr', protect, paymentLimiter, submitCompletionPaymentUtr);
 router.post('/:id/confirm-cash-payment', protect, paymentLimiter, confirmBookingCashPayment);
 router.post('/:id/otp/generate', protect, otpLimiter, generateServiceStartOtp);
 router.post('/:id/otp/verify', protect, otpLimiter, verifyServiceStartOtp);

@@ -656,17 +656,14 @@ export const createNewUser = async (req, res) => {
 // @access  Private/Admin
 export const getWithdrawals = async (req, res) => {
     try {
-        const rawMode = String(req.query.mode || 'LIVE').trim().toUpperCase();
         const statusFilter = String(req.query.status || 'ALL').trim().toLowerCase();
         const search = String(req.query.search || '').trim();
         const userId = String(req.query.userId || '').trim();
         const envelope = String(req.query.envelope || '').toLowerCase() === 'true';
         const includeDeleted = String(req.query.includeDeleted || '').toLowerCase() === 'true';
 
-        const modeFilter =
-            rawMode === 'ALL'
-                ? {}
-                : ledgerModeFilter(normalizeLedgerMode(rawMode));
+        // Active withdrawal lists strictly exclude historical TEST records
+        const modeFilter = ledgerModeFilter('LIVE');
 
         const baseFilter = {
             ...modeFilter,
@@ -739,7 +736,7 @@ export const getWithdrawals = async (req, res) => {
         res.set('Cache-Control', 'no-store');
         if (envelope) {
             return res.json({
-                ledgerMode: rawMode === 'ALL' ? 'ALL' : normalizeLedgerMode(rawMode),
+                ledgerMode: 'LIVE',
                 counts,
                 withdrawals: filtered,
             });

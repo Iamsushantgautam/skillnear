@@ -5,8 +5,8 @@ import {
   resolveBookingPaymentDisplay,
 } from '../../utils/bookingStatus';
 
-export function BookingStatusText({ status, className = '' }) {
-  const meta = getBookingStatusMeta(status);
+export function BookingStatusText({ status, booking = null, className = '' }) {
+  const meta = getBookingStatusMeta(status, booking);
   return (
     <span className={`bs-status-text bs-status-text--${meta.tone} ${className}`.trim()}>
       {meta.label}

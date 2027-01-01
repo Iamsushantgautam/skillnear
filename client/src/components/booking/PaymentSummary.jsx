@@ -49,10 +49,9 @@ const PaymentSummary = ({ booking }) => {
   const refunded = paymentDisplay.refundedPaise / 100;
   const cancellationFee = paymentDisplay.cancellationFeePaise / 100;
   const method = formatPaymentModeLabel(booking) || 'Pending';
-  const isDemoPrepaid =
-    booking?.isDemoPayment === true &&
-    String(booking?.demoPaymentStatus || '').toLowerCase() === 'paid';
-  const demoReceipt = String(booking?.demoPaymentReceiptId || booking?.paymentGatewayPaymentId || '');
+  const utrNumber = String(booking?.utrNumber || booking?.paymentSummary?.utrNumber || '').trim();
+  const utrStatus = String(booking?.utrStatus || booking?.paymentSummary?.utrStatus || '').trim();
+  const isUtrPending = utrStatus === 'PENDING_VERIFICATION' && status !== 'paid';
 
   return (
     <BillingBreakdown
@@ -81,8 +80,12 @@ const PaymentSummary = ({ booking }) => {
       )}
       <div className="bs-totals__row">
         <span>Payment status</span>
-        {isDemoPrepaid || status === 'paid' ? (
+        {status === 'paid' ? (
           <PaymentStatusText booking={booking} status={status} />
+        ) : isUtrPending ? (
+          <span className="bs-status-text bs-status-text--warning">
+            Pending Verification
+          </span>
         ) : !paymentDisplay.isCancelled ? (
           <span className="bs-status-text bs-status-text--warning">
             Payment Pending
@@ -91,10 +94,10 @@ const PaymentSummary = ({ booking }) => {
           <PaymentStatusText booking={booking} status={status} />
         )}
       </div>
-      {isDemoPrepaid && demoReceipt && (
+      {utrNumber && (
         <div className="bs-totals__row">
-          <span>Demo receipt</span>
-          <span style={{ fontSize: 12, fontVariantNumeric: 'tabular-nums' }}>{demoReceipt}</span>
+          <span>UTR Reference</span>
+          <span style={{ fontSize: 12, fontFamily: 'monospace', fontVariantNumeric: 'tabular-nums' }}>{utrNumber}</span>
         </div>
       )}
       {(amountPaid > 0 || !paymentDisplay.isCancelled) && (

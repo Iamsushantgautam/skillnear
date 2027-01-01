@@ -27,7 +27,6 @@ const ProviderEarningsPage = ({ networkOnline = true, onReturnToRequests, wrapCl
   const [withdrawalsLoading, setWithdrawalsLoading] = useState(true);
   const [showWithdraw, setShowWithdraw] = useState(false);
   const [availableOnline, setAvailableOnline] = useState(0);
-  const [withdrawLedgerMode, setWithdrawLedgerMode] = useState('LIVE');
   const [amount, setAmount] = useState('');
   const [method, setMethod] = useState('Bank Transfer');
   const [details, setDetails] = useState('');
@@ -81,7 +80,6 @@ const ProviderEarningsPage = ({ networkOnline = true, onReturnToRequests, wrapCl
       }
       await api.post('/api/withdrawals', {
         amount: numeric,
-        expectedLedgerMode: withdrawLedgerMode,
         method,
         details: details.trim(),
         idempotencyKey: idempotencyKeyRef.current,
@@ -133,8 +131,7 @@ const ProviderEarningsPage = ({ networkOnline = true, onReturnToRequests, wrapCl
         highlightSettlement={highlightSettlement}
         refreshSignal={refreshSignal}
         onCancelWithdrawal={handleCancelWithdrawal}
-        onOpenWithdraw={(maxOnline, mode) => {
-          setWithdrawLedgerMode(mode);
+        onOpenWithdraw={(maxOnline) => {
           idempotencyKeyRef.current = makeIdempotencyKey();
           setAvailableOnline(maxOnline);
           setAmount('');
@@ -159,7 +156,6 @@ const ProviderEarningsPage = ({ networkOnline = true, onReturnToRequests, wrapCl
             <p style={{ margin: 0, fontSize: 12.5, color: '#52525b' }}>
               Available online payout balance: ₹{Number(availableOnline || 0).toFixed(2)}
             </p>
-            {withdrawLedgerMode === 'TEST' && <p style={{ margin: 0, fontSize: 12.5, color: '#52525b' }}>This request uses the test ledger; no real funds will be transferred.</p>}
             {formError && <p className="sn-field-error" role="alert">{formError}</p>}
             <label htmlFor="pw-amount" style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13 }}>
               Amount (INR)

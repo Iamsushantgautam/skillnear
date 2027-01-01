@@ -293,7 +293,7 @@ const ProviderProfilePage = () => {
                       <BadgeCheck size={19} className="pm-verified-icon" aria-label="Verified provider" />
                     )}
                   </div>
-                  {provider.username && <p className="dash-subtitle">@{provider.username.replace(/^@+/, '')}</p>}
+                  {provider.username && <p className="dash-subtitle pm-profile-username">@{provider.username.replace(/^@+/, '')}</p>}
                   {providerCategoryNames.length > 0 && <p className="dash-subtitle">{providerCategoryNames.join(' · ')}</p>}
 
                 </div>

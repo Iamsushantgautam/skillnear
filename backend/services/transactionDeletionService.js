@@ -8,10 +8,6 @@ import {
     runInFinanceTransaction,
 } from './settlementLedgerService.js';
 import { recordBillingAudit } from './billingEngineService.js';
-import {
-    fetchGatewayPaymentRefunds,
-    refundGatewayPayment,
-} from './paymentGatewayService.js';
 
 export const ALLOWED_SOURCE_TYPES = new Set([
     'SETTLEMENT',
@@ -73,10 +69,6 @@ const resolveSettlementImpact = async (doc) => {
     const activeImpactEntries = ledgerEntries.filter((e) => !isReversalEntry(e));
     const isPaid = String(doc.status || '').toUpperCase() === 'PAID';
     const hasBalanceImpact = isPaid || activeImpactEntries.length > 0;
-    const isRazorpayCaptured =
-        doc.gateway === 'RAZORPAY' &&
-        Boolean(String(doc.gatewayPaymentId || '').trim()) &&
-        isPaid;
 
     const duesImpactPaise = activeImpactEntries
         .filter((e) => e.bucket === 'COMPANY_DUES')
@@ -99,11 +91,9 @@ const resolveSettlementImpact = async (doc) => {
         hasBalanceImpact,
         requiresConfirmation: hasBalanceImpact,
         allowedConfirmationModes: hasBalanceImpact
-            ? isRazorpayCaptured
-                ? ['VERIFIED_REFUND', 'AUTHORIZED_CORRECTION']
-                : ['AUTHORIZED_CORRECTION', 'VERIFIED_REFUND']
+            ? ['VERIFIED_REFUND', 'AUTHORIZED_CORRECTION']
             : [],
-        canInitiateGatewayRefund: isRazorpayCaptured,
+        canInitiateGatewayRefund: false,
         linkedLedgerCount: ledgerEntries.length,
         impact: {
             duesRestorePaise: Math.max(0, duesImpactPaise),
@@ -294,7 +284,6 @@ export const deleteNonBookingTransaction = async ({
     reason = '',
     confirmationMode = '',
     externalReference = '',
-    initiateRefund = false,
     returnToBalance = false,
     operationId = '',
     io = null,
@@ -341,9 +330,9 @@ export const deleteNonBookingTransaction = async ({
                 'REASON_REQUIRED'
             );
         }
-        if (cleanMode === 'VERIFIED_REFUND' && !initiateRefund && !cleanRef) {
+        if (cleanMode === 'VERIFIED_REFUND' && !cleanRef) {
             throw makeError(
-                'Provide the verified refund reference ID, or initiate an official Razorpay refund.',
+                'Provide the verified bank/UPI refund reference ID (UTR).',
                 400,
                 'REFUND_REFERENCE_REQUIRED'
             );
@@ -383,64 +372,8 @@ export const deleteNonBookingTransaction = async ({
         );
     }
 
-    // 2. For captured Razorpay settlements when initiateRefund === true, run gateway refund FIRST (double-refund guarded)
-    let gatewayRefundId = '';
-    if (
-        cleanType === 'SETTLEMENT' &&
-        cleanMode === 'VERIFIED_REFUND' &&
-        initiateRefund &&
-        preview.canInitiateGatewayRefund
-    ) {
-        const existingRefunds = await fetchGatewayPaymentRefunds(doc.gatewayPaymentId);
-        const alreadyRefunded = existingRefunds.find(
-            (r) =>
-                ['processed', 'pending'].includes(String(r?.status || '').toLowerCase()) &&
-                Math.round(Number(r?.amount || 0)) === preview.amountPaise
-        );
-        if (alreadyRefunded) {
-            const st = String(alreadyRefunded.status || '').toLowerCase();
-            if (st === 'pending') {
-                throw makeError(
-                    `Razorpay refund ${alreadyRefunded.id} is still pending. Settlement was NOT reversed yet.`,
-                    202,
-                    'REFUND_PENDING',
-                    { refundId: alreadyRefunded.id }
-                );
-            }
-            gatewayRefundId = String(alreadyRefunded.id);
-        } else {
-            const created = await refundGatewayPayment({
-                paymentId: doc.gatewayPaymentId,
-                amountPaise: preview.amountPaise,
-                receipt: `rfnd-${doc.settlementNumber || String(doc._id).slice(-8)}`,
-                notes: {
-                    settlementId: String(doc._id),
-                    settlementNumber: String(doc.settlementNumber || ''),
-                    operationId: opId,
-                },
-            });
-            const createdStatus = String(created?.status || '').toLowerCase();
-            if (createdStatus === 'failed') {
-                throw makeError(
-                    `Razorpay refund ${created?.refundId || ''} failed. Settlement was NOT reversed.`,
-                    502,
-                    'REFUND_FAILED',
-                    { refundId: created?.refundId || '' }
-                );
-            }
-            if (createdStatus !== 'processed') {
-                throw makeError(
-                    `Razorpay refund ${created?.refundId || ''} is pending confirmation. Retry deletion once processed.`,
-                    202,
-                    'REFUND_PENDING',
-                    { refundId: created?.refundId || '' }
-                );
-            }
-            gatewayRefundId = String(created.refundId || '');
-        }
-    }
-
-    const effectiveRef = gatewayRefundId || cleanRef;
+    const effectiveRef = cleanRef;
+    const gatewayRefundId = '';
 
     // 3. Execute atomic ledger reversal + soft-delete strictly serialized per (provider, mode)
     const txOut = await runInFinanceTransaction(`finance:${preview.providerId}:${mode}`, async (session) => {

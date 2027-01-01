@@ -75,7 +75,7 @@ export const BOOKING_STATUS_MAP = Object.freeze({
   confirmed: { label: 'Confirmed', tone: 'info' },
   accepted: { label: 'Confirmed', tone: 'info' },
   in_progress: { label: 'In Progress', tone: 'info' },
-  delivered: { label: 'Completed', tone: 'success' },
+  delivered: { label: 'Awaiting Payment', tone: 'warning' },
   completed: { label: 'Completed', tone: 'success' },
   revision_requested: { label: 'In Progress', tone: 'info' },
   cancelled: { label: 'Cancelled', tone: 'danger' },
@@ -162,11 +162,25 @@ export const buildStatusCounts = (records = []) => {
   return counts;
 };
 
-export const getBookingStatusMeta = (status) => {
+export const getBookingStatusMeta = (status, booking = null) => {
   if (typeof status !== 'string' || !status.trim()) {
     return { label: 'Unknown', tone: 'muted' };
   }
   const key = status.trim().toLowerCase();
+  if ((key === 'delivered' || key === 'completed') && booking) {
+    const payStatus = String(
+      booking.paymentSummary?.status || booking.paymentStatus || ''
+    ).toLowerCase();
+    const utrStatus = String(
+      booking.utrStatus || booking.paymentSummary?.utrStatus || ''
+    ).toUpperCase();
+    if (payStatus !== 'paid' && payStatus !== 'refunded') {
+      return utrStatus === 'PENDING_VERIFICATION'
+        ? { label: 'Pending Verification', tone: 'warning' }
+        : { label: 'Awaiting Payment', tone: 'warning' };
+    }
+    return { label: 'Completed', tone: 'success' };
+  }
   if (BOOKING_STATUS_MAP[key]) return BOOKING_STATUS_MAP[key];
   return {
     label: status.trim().replace(/_/g, ' '),
@@ -328,16 +342,17 @@ export const resolveBookingPaymentDisplay = (booking) => {
   );
 
   if (!isCancelled) {
-    const isDemoVerified =
-      booking?.isDemoPayment === true &&
-      String(booking?.demoPaymentStatus || '').toLowerCase() === 'paid';
-    if (isDemoVerified && paymentStatus !== 'paid') {
+    const isPaid = paymentStatus === 'paid';
+    const isUtrPending =
+      String(booking?.utrStatus || ps.utrStatus || '').toUpperCase() === 'PENDING_VERIFICATION' &&
+      !isPaid;
+    if (isUtrPending) {
       return {
         isCancelled: false,
         paymentStatus,
-        isTestPayment: true,
-        label: 'Paid',
-        tone: 'success',
+        isTestPayment: false,
+        label: 'Pending Verification',
+        tone: 'warning',
         totalLabel: 'Order Total',
         strikethroughTotal: false,
         noPaymentDue: false,
@@ -345,11 +360,10 @@ export const resolveBookingPaymentDisplay = (booking) => {
         cancellationFeePaise: 0,
         amountPaidPaise: 0,
         refundedPaise: 0,
-        outstandingPaise: 0,
+        outstandingPaise: totalPaise,
         allowPaymentAction: false,
       };
     }
-    const isPaid = paymentStatus === 'paid';
     const isRefunded = paymentStatus === 'refunded';
     return {
       isCancelled: false,

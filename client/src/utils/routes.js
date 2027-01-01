@@ -22,7 +22,6 @@ export const CUSTOMER_ROUTES = Object.freeze({
   ACCOUNT_ADDRESSES: '/account/addresses',
   ACCOUNT_PAYMENTS: '/account/payments',
   ACCOUNT_REVIEWS: '/account/reviews',
-  ACCOUNT_FAVORITES: '/account/favorites',
   ACCOUNT_SHOPS: '/account/shops',
   ACCOUNT_SHOPS_NEW: '/account/shops/new',
   ACCOUNT_NOTIFICATIONS: '/account/notifications',
@@ -181,8 +180,6 @@ export function resolveLegacyDashboardTarget(search = '', user = null) {
       return { path: CUSTOMER_ROUTES.ACCOUNT_PAYMENTS, fullDocument: false };
     case 'reviews':
       return { path: CUSTOMER_ROUTES.ACCOUNT_REVIEWS, fullDocument: false };
-    case 'favorites':
-      return { path: CUSTOMER_ROUTES.ACCOUNT_FAVORITES, fullDocument: false };
     case 'notifications':
       return { path: CUSTOMER_ROUTES.ACCOUNT_NOTIFICATIONS, fullDocument: false };
     case 'login_devices':

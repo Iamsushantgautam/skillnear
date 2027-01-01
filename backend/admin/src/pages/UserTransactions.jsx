@@ -12,7 +12,6 @@ import StatusBadge from '../components/StatusBadge';
 import { LoadingState, EmptyState, ErrorBanner } from '../components/Feedback';
 import FinanceSummaryGrid from '../components/finance/FinanceSummaryGrid';
 import FinanceFilterBar from '../components/finance/FinanceFilterBar';
-import { useConfiguredFinanceMode } from '../components/finance/FinanceContext';
 import CustomerPaymentsTable from '../components/finance/CustomerPaymentsTable';
 import DeleteTransactionModal from '../components/finance/DeleteTransactionModal';
 import { formatInr, formatShortId } from '../components/finance/financeFormat';
@@ -21,7 +20,7 @@ const UserTransactions = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [userName, setUserName] = useState('');
-  const { mode, error: gatewayError, retry: retryGateway } = useConfiguredFinanceMode();
+  const mode = 'LIVE';
   const [tab, setTab] = useState('payments');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -115,7 +114,6 @@ const UserTransactions = () => {
         }
       />
 
-      {gatewayError && <ErrorBanner message={gatewayError} onRetry={retryGateway} />}
       {error && <ErrorBanner message={error} onRetry={loadData} />}
 
       {summary && (

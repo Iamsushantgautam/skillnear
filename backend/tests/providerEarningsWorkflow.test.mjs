@@ -24,10 +24,7 @@ import {
     transitionWithdrawalStatus,
     reconcileProviderFinanceLedger,
 } from '../services/settlementLedgerService.js';
-import {
-    computeHmacSha256Hex,
-    setRazorpayClientOverride,
-} from '../services/paymentGatewayService.js';
+import BookingPaymentRecord from '../models/BookingPaymentRecord.js';
 
 const makeId = () => new mongoose.Types.ObjectId();
 
@@ -133,8 +130,8 @@ const createInMemoryFinanceEnv = async (fn, envPatch = {}) => {
     const prevEnv = {};
     for (const [k, v] of Object.entries({
         NODE_ENV: 'development',
-        RAZORPAY_KEY_ID: 'rzp_test_unitkey',
-        RAZORPAY_KEY_SECRET: 'rzp_test_unitsecret',
+        UPI_MERCHANT_VPA: 'skillnear@icici',
+        UPI_MERCHANT_NAME: 'SkillNear',
         ...envPatch,
     })) {
         prevEnv[k] = process.env[k];
@@ -161,24 +158,7 @@ const createInMemoryFinanceEnv = async (fn, envPatch = {}) => {
             defaultProviderCommissionBps: 1000,
             currency: 'INR',
         },
-        mockOrders: new Map(),
-        mockPayments: new Map(),
     };
-    let mockOrderSeq = 0;
-
-    setRazorpayClientOverride({
-        orders: {
-            create: async (params) => {
-                mockOrderSeq += 1;
-                const ord = { id: `order_rzp_${mockOrderSeq}`, amount: params.amount, currency: params.currency };
-                db.mockOrders.set(ord.id, ord);
-                return ord;
-            },
-        },
-        payments: {
-            fetch: async (paymentId) => db.mockPayments.get(String(paymentId)) || null,
-        },
-    });
 
     const orig = {
         bookingFindById: Booking.findById,
@@ -346,10 +326,15 @@ const createInMemoryFinanceEnv = async (fn, envPatch = {}) => {
     Notification.updateOne = async () => ({ modifiedCount: 1 });
     User.findById = () => makeQuery({ _id: makeId(), name: 'Test Provider', fullName: 'Test Provider' });
 
+    const origRecFindOne = BookingPaymentRecord.findOne;
+    const origBookingFindOne = Booking.findOne;
+    BookingPaymentRecord.findOne = () => makeQuery(null);
+    Booking.findOne = (filter) => makeQuery(db.bookings.find((b) => matchesFilter(b, filter)) || null);
     try {
         await fn(db);
     } finally {
-        setRazorpayClientOverride(null);
+        BookingPaymentRecord.findOne = origRecFindOne;
+        Booking.findOne = origBookingFindOne;
         Booking.findById = orig.bookingFindById;
         Booking.find = orig.bookingFind;
         Booking.updateOne = orig.bookingUpdateOne;
@@ -508,6 +493,29 @@ describe('SkillNear Provider Earnings & Settlement Acceptance Tests', () => {
         });
     });
 
+    test('cash dues consume existing same-ledger online wallet, leaving only unpaid remainder', async () => {
+        await createInMemoryFinanceEnv(async (db) => {
+            const providerId = makeId();
+            const online = makeBooking({ providerId, isCash: false, grossPaise: 100000, companyChargesPaise: 20000, netEarningsPaise: 80000 });
+            const cash = makeBooking({ providerId, isCash: true, grossPaise: 100000, companyChargesPaise: 30000, netEarningsPaise: 70000 });
+            const cash2 = makeBooking({ providerId, isCash: true, grossPaise: 100000, companyChargesPaise: 60000, netEarningsPaise: 40000 });
+            db.bookings.push(online, cash, cash2);
+            await recordBookingCompletionLedger(online, providerId);
+            await recordBookingCompletionLedger(cash, providerId);
+            await recordBookingCompletionLedger(cash, providerId);
+            let summary = await getProviderFinancialSummary(providerId, { ledgerMode: 'LIVE' });
+            assert.equal(summary.availableOnlineWithdrawalPaise, 50000);
+            assert.equal(summary.outstandingDuePaise, 0);
+            assert.equal(summary.netEarningsPaise, 150000);
+            await recordBookingCompletionLedger(cash2, providerId);
+            summary = await getProviderFinancialSummary(providerId, { ledgerMode: 'LIVE' });
+            assert.equal(summary.availableOnlineWithdrawalPaise, 0);
+            assert.equal(summary.outstandingDuePaise, 10000);
+            assert.equal(summary.netEarningsPaise, 190000);
+            assert.equal((await getProviderFinancialSummary(providerId, { ledgerMode: 'TEST' })).availableOnlineWithdrawalPaise, 0);
+        });
+    });
+
     test('when online net earnings are less than outstanding dues, remainder carries forward and payout credited is ₹0', async () => {
         await createInMemoryFinanceEnv(async (db) => {
             const providerId = makeId();
@@ -574,103 +582,82 @@ describe('SkillNear Provider Earnings & Settlement Acceptance Tests', () => {
             const cash = makeBooking({
                 providerId,
                 isCash: true,
-                isDemo: true,
+                isDemo: false,
                 grossPaise: 500000,
                 companyChargesPaise: 100000,
                 netEarningsPaise: 400000,
             });
             db.bookings.push(cash);
-            await recordBookingCompletionLedger(cash, providerId, { ledgerMode: 'TEST' });
+            await recordBookingCompletionLedger(cash, providerId, { ledgerMode: 'LIVE' });
 
-            // Repeated / concurrent Pay clicks reuse the EXACT same active order
+            // Repeated / concurrent Pay clicks reuse the EXACT same active Direct UPI order
             const [r1, r2, r3] = await Promise.all([
-                createSettlementOrder({ providerId, amountPaise: 100000, idempotencyKey: 'k1', ledgerMode: 'TEST' }),
-                createSettlementOrder({ providerId, amountPaise: 100000, idempotencyKey: 'k2', ledgerMode: 'TEST' }),
-                createSettlementOrder({ providerId, amountPaise: 100000, idempotencyKey: 'k3', ledgerMode: 'TEST' }),
+                createSettlementOrder({ providerId, amountPaise: 100000, idempotencyKey: 'k1' }),
+                createSettlementOrder({ providerId, amountPaise: 100000, idempotencyKey: 'k2' }),
+                createSettlementOrder({ providerId, amountPaise: 100000, idempotencyKey: 'k3' }),
             ]);
             assert.equal(String(r1.settlement._id), String(r2.settlement._id));
             assert.equal(String(r2.settlement._id), String(r3.settlement._id));
             assert.equal(db.settlements.length, 1);
+            assert.equal(r1.settlement.gateway, 'DIRECT_UPI');
 
             // Creating order MUST NOT reduce dues
-            const beforeVerify = await getProviderFinancialSummary(providerId, { ledgerMode: 'TEST' });
+            const beforeVerify = await getProviderFinancialSummary(providerId, { ledgerMode: 'LIVE' });
             assert.equal(beforeVerify.outstandingDuePaise, 100000);
 
             // Creating conflicting partial order while full order is open -> 409 ACTIVE_SETTLEMENT_EXISTS
             await assert.rejects(
-                () => createSettlementOrder({ providerId, amountPaise: 40000, ledgerMode: 'TEST' }),
+                () => createSettlementOrder({ providerId, amountPaise: 40000 }),
                 (err) => err.code === 'ACTIVE_SETTLEMENT_EXISTS' && err.statusCode === 409
             );
 
             // Cancel active full order -> still ₹1000 due, now allow partial ₹400 order
             await cancelSettlementOrder({ providerId, settlementId: r1.settlement._id });
-            const partial1 = await createSettlementOrder({ providerId, amountPaise: 40000, ledgerMode: 'TEST' });
+            const partial1 = await createSettlementOrder({ providerId, amountPaise: 40000 });
             assert.equal(partial1.reused, false);
 
             // Simulate failure -> dues unchanged, retry allowed
             await markSettlementFailedOrExpired({ settlementId: partial1.settlement._id, status: 'FAILED', reason: 'Bank declined' });
-            assert.equal((await getProviderFinancialSummary(providerId, { ledgerMode: 'TEST' })).outstandingDuePaise, 100000);
+            assert.equal((await getProviderFinancialSummary(providerId, { ledgerMode: 'LIVE' })).outstandingDuePaise, 100000);
 
             // Simulate expiry -> dues unchanged, retry allowed
-            const partial2 = await createSettlementOrder({ providerId, amountPaise: 40000, ledgerMode: 'TEST' });
+            const partial2 = await createSettlementOrder({ providerId, amountPaise: 40000 });
             await markSettlementFailedOrExpired({ settlementId: partial2.settlement._id, status: 'EXPIRED' });
-            assert.equal((await getProviderFinancialSummary(providerId, { ledgerMode: 'TEST' })).outstandingDuePaise, 100000);
+            assert.equal((await getProviderFinancialSummary(providerId, { ledgerMode: 'LIVE' })).outstandingDuePaise, 100000);
 
             // Valid partial payment ₹400 + duplicate verify replay
-            const partial3 = await createSettlementOrder({ providerId, amountPaise: 40000, ledgerMode: 'TEST' });
-            const payId = 'pay_rzp_partial400';
-            db.mockPayments.set(payId, {
-                id: payId,
-                order_id: partial3.settlement.gatewayOrderId,
-                amount: 40000,
-                currency: 'INR',
-                status: 'captured',
-            });
-            const sig = computeHmacSha256Hex(`${partial3.settlement.gatewayOrderId}|${payId}`, 'rzp_test_unitsecret');
-
+            const partial3 = await createSettlementOrder({ providerId, amountPaise: 40000 });
+            const payId = '411122223333';
             const [v1, v2] = await Promise.all([
-                verifyAndFinalizeSettlement({ providerId, gatewayOrderId: partial3.settlement.gatewayOrderId, gatewayPaymentId: payId, gatewaySignature: sig }),
-                verifyAndFinalizeSettlement({ providerId, gatewayOrderId: partial3.settlement.gatewayOrderId, gatewayPaymentId: payId, gatewaySignature: sig }),
+                verifyAndFinalizeSettlement({ settlementId: partial3.settlement._id, gatewayOrderId: partial3.settlement.gatewayOrderId, gatewayPaymentId: payId, expectedAmountPaise: 40000 }),
+                verifyAndFinalizeSettlement({ settlementId: partial3.settlement._id, gatewayOrderId: partial3.settlement.gatewayOrderId, gatewayPaymentId: payId, expectedAmountPaise: 40000 }),
             ]);
             assert.equal(v1.settlement.status, 'PAID');
             assert.equal(v2.settlement.status, 'PAID');
             assert.ok(v1.alreadyPaid || v2.alreadyPaid);
 
-            const midSummary = await getProviderFinancialSummary(providerId, { ledgerMode: 'TEST' });
+            const midSummary = await getProviderFinancialSummary(providerId, { ledgerMode: 'LIVE' });
             assert.equal(midSummary.outstandingDuePaise, 60000);
             assert.equal(midSummary.settlementsPaidPaise, 40000);
 
             // Overpayment above remaining ₹600 rejected
             await assert.rejects(
-                () => createSettlementOrder({ providerId, amountPaise: 70000, ledgerMode: 'TEST' }),
+                () => createSettlementOrder({ providerId, amountPaise: 70000 }),
                 (err) => err.code === 'OVERPAYMENT_NOT_ALLOWED'
             );
 
             // Full remaining payment ₹600 brings dues to ₹0
-            const finalOrder = await createSettlementOrder({ providerId, amountPaise: 60000, ledgerMode: 'TEST' });
-            const finalPayId = 'pay_rzp_final600';
-            db.mockPayments.set(finalPayId, {
-                id: finalPayId,
-                order_id: finalOrder.settlement.gatewayOrderId,
-                amount: 60000,
-                currency: 'INR',
-                status: 'captured',
-            });
-            const finalSig = computeHmacSha256Hex(`${finalOrder.settlement.gatewayOrderId}|${finalPayId}`, 'rzp_test_unitsecret');
+            const finalOrder = await createSettlementOrder({ providerId, amountPaise: 60000 });
             await verifyAndFinalizeSettlement({
-                providerId,
+                settlementId: finalOrder.settlement._id,
                 gatewayOrderId: finalOrder.settlement.gatewayOrderId,
-                gatewayPaymentId: finalPayId,
-                gatewaySignature: finalSig,
+                gatewayPaymentId: '444455556666',
+                expectedAmountPaise: 60000,
             });
 
-            const done = await getProviderFinancialSummary(providerId, { ledgerMode: 'TEST' });
+            const done = await getProviderFinancialSummary(providerId, { ledgerMode: 'LIVE' });
             assert.equal(done.outstandingDuePaise, 0);
             assert.equal(done.settlementsPaidPaise, 100000);
-            // Strictly isolated: LIVE ledger must remain untouched!
-            const liveSum = await getProviderFinancialSummary(providerId, { ledgerMode: 'LIVE' });
-            assert.equal(liveSum.settlementsPaidPaise, 0);
-            assert.equal(liveSum.netEarningsPaise, 0);
         });
     });
 
@@ -891,14 +878,20 @@ describe('SkillNear Provider Earnings & Settlement Acceptance Tests', () => {
                 (err) => err.code === 'INSUFFICIENT_BALANCE'
             );
 
-            // Cannot create LIVE settlement order using rzp_test_* credentials (fails closed)
+            // Cannot create LIVE settlement order when UPI_MERCHANT_VPA is missing (fails closed)
             const cash = makeBooking({ providerId, isCash: true, grossPaise: 100000, companyChargesPaise: 10000, netEarningsPaise: 90000 });
             db.bookings.push(cash);
             await recordBookingCompletionLedger(cash, providerId, { ledgerMode: 'LIVE' });
-            await assert.rejects(
-                () => createSettlementOrder({ providerId, amountPaise: 10000, ledgerMode: 'LIVE' }),
-                (err) => err.code === 'LIVE_GATEWAY_NOT_CONFIGURED' && err.statusCode === 503
-            );
+            const prevVpa = process.env.UPI_MERCHANT_VPA;
+            delete process.env.UPI_MERCHANT_VPA;
+            try {
+                await assert.rejects(
+                    () => createSettlementOrder({ providerId, amountPaise: 10000 }),
+                    (err) => err.code === 'UPI_NOT_CONFIGURED' && err.statusCode === 503
+                );
+            } finally {
+                if (prevVpa !== undefined) process.env.UPI_MERCHANT_VPA = prevVpa;
+            }
 
             // Pure aggregator sanity check
             const agg = aggregateLedgerEntries([

@@ -26,20 +26,22 @@ test('ProviderActiveJobPage completes service first and mounts CollectPaymentPan
   assert.match(src, /isCompletedBooking[\s\S]*?<CollectPaymentPanel/);
 });
 
-test('CollectPaymentPanel requires cash confirmation checkbox and uses official Razorpay Checkout/QR', () => {
+test('CollectPaymentPanel requires cash confirmation checkbox and uses Direct UPI QR + UTR verification (zero Razorpay)', () => {
   const src = read('src/components/booking/CollectPaymentPanel.jsx');
   assert.match(src, /\/api\/bookings\/\$\{bookingId\}\/collection/);
   assert.match(src, /cashReceivedConfirmed:\s*true/);
   assert.match(src, /disabled=\{!cashConfirmed/);
-  assert.match(src, /loadRazorpayCheckoutScript/);
-  assert.match(src, /Check QR Payment Status/);
+  assert.match(src, /\/collection\/utr/);
+  assert.match(src, /Pending Admin Verification/);
+  assert.match(src, /UPI_MERCHANT_VPA/);
+  assert.doesNotMatch(src, /razorpay/i);
   assert.doesNotMatch(src, /Simulate Success/);
   assert.doesNotMatch(src, /DEMO QR/);
   assert.match(src, /Slide to Mark as Paid/);
   assert.match(src, /loadingLabel="Recording payment…"/);
 });
 
-test('Customer post-booking screens remove DemoGatewayPayment and standalone gateway files are gone', () => {
+test('Customer post-booking screens remove DemoGatewayPayment, Razorpay helper, and standalone gateway files', () => {
   const findingSrc = read('src/pages/booking/ProviderFindingPage.jsx');
   const detailsSrc = read('src/pages/booking/BookingDetailsPage.jsx');
   const summarySrc = read('src/components/booking/PaymentSummary.jsx');
@@ -49,7 +51,8 @@ test('Customer post-booking screens remove DemoGatewayPayment and standalone gat
   assert.doesNotMatch(findingSrc, /PAYMENT_OPTIONS/);
   assert.doesNotMatch(detailsSrc, /DemoGatewayPayment/);
   assert.match(detailsSrc, /<CollectPaymentPanel/);
-  assert.match(summarySrc, /isDemoPrepaid \|\| status === 'paid'/);
+  assert.match(summarySrc, /isUtrPending/);
+  assert.match(summarySrc, /Pending Verification/);
   assert.match(summarySrc, /PaymentStatusText/);
   assert.match(summarySrc, /Payment Pending/);
   // .mco-slider must be declared globally (outside mobile media query)
@@ -57,6 +60,7 @@ test('Customer post-booking screens remove DemoGatewayPayment and standalone gat
   const desktopMediaPos = cssSrc.indexOf('@media (min-width: 768px)');
   assert.ok(sliderPos > desktopMediaPos, 'Expected .mco-slider* rules outside mobile media query');
 
+  assert.equal(fs.existsSync(path.resolve(process.cwd(), 'src/utils/razorpayCheckout.js')), false);
   assert.equal(fs.existsSync(path.resolve(process.cwd(), 'src/components/booking/DemoGatewayPayment.jsx')), false);
   assert.equal(fs.existsSync(path.resolve(process.cwd(), 'src/components/payments/SkillNearPayModal.jsx')), false);
   assert.equal(fs.existsSync(path.resolve(process.cwd(), 'src/components/payments/SkillNearPay.css')), false);

@@ -23,14 +23,15 @@ import useAuthStore from '../../store/useAuthStore';
 import useChatUnreadStore from '../../store/useChatUnreadStore';
 import { formatDateTime, formatBookingDate } from '../../utils/bookingTime';
 import { getServiceOrderId } from '../../utils/bookingIds';
-import { getBookingItemImageSource } from '../../utils/serviceImages';
-import ServiceItemImage from '../../components/ui/ServiceItemImage';
 import { LoadingBoundary, SkeletonMedia, SkeletonText } from '../../components/ui/Skeleton';
 import {
   BookingStatusText,
   PaymentStatusText,
 } from '../../components/booking/BookingStatusText';
-import { formatBookingStatusLabel } from '../../utils/bookingStatus';
+import {
+  formatBookingStatusLabel,
+  resolveBookingCategoryImage,
+} from '../../utils/bookingStatus';
 import BookingItemList from '../../components/booking/BookingItemList';
 import ServiceDurationSummary from '../../components/booking/ServiceDurationSummary';
 import PaymentSummary from '../../components/booking/PaymentSummary';
@@ -59,6 +60,7 @@ const BookingDetailsPage = () => {
   const [declining, setDeclining] = useState(false);
   const [ratingOpen, setRatingOpen] = useState(false);
   const [showCancelDialog, setShowCancelDialog] = useState(false);
+  const [failedCatImg, setFailedCatImg] = useState('');
   const chatUnreadCount = useChatUnreadStore((s) =>
     Number(s.unreadByBooking?.[String(id || '')] || 0)
   );
@@ -288,7 +290,9 @@ const BookingDetailsPage = () => {
       : null;
   const categoryName =
     categoryObj?.name || booking.service?.category || booking.serviceTitleSnapshot || 'Service booking';
-  const imageSource = getBookingItemImageSource(booking);
+  const rawCategoryImage = resolveBookingCategoryImage(booking);
+  const categoryImage =
+    rawCategoryImage && rawCategoryImage !== failedCatImg ? rawCategoryImage : '';
   const publicServiceId = booking.serviceId || getServiceOrderId(booking);
   const invoiceIssued = Boolean(booking.invoiceIssued || booking.invoiceId);
   const paymentStatus = String(
@@ -316,6 +320,15 @@ const BookingDetailsPage = () => {
 
   // Build real server timestamp timeline only (never fabricates entries)
   const rawHistory = Array.isArray(booking.statusHistory) ? booking.statusHistory : [];
+  const isFinishedPaid = paymentStatus === 'paid' || paymentStatus === 'refunded';
+  const utrStatusUpper = String(
+    booking.utrStatus || booking.paymentSummary?.utrStatus || ''
+  ).toUpperCase();
+  const hideDuplicatePaymentStatus =
+    isCompleted &&
+    !isFinishedPaid &&
+    utrStatusUpper !== 'REJECTED' &&
+    paymentStatus !== 'failed';
   const timeline =
     rawHistory.length > 0
       ? rawHistory
@@ -325,7 +338,13 @@ const BookingDetailsPage = () => {
           (booking.serviceOtpVerifiedAt || booking.startedAt)
             ? { status: 'in_progress', at: booking.serviceOtpVerifiedAt || booking.startedAt, note: 'Service started' }
             : null,
-          booking.completedAt ? { status: 'completed', at: booking.completedAt, note: 'Service completed' } : null,
+          booking.completedAt
+            ? {
+                status: isFinishedPaid ? 'completed' : 'delivered',
+                at: booking.completedAt,
+                note: isFinishedPaid ? 'Service completed' : 'Service finished — awaiting payment',
+              }
+            : null,
           booking.cancelledAt ? { status: 'cancelled', at: booking.cancelledAt, note: 'Booking cancelled' } : null,
         ].filter(Boolean);
 
@@ -428,14 +447,17 @@ const BookingDetailsPage = () => {
           {/* Booking Overview */}
           <header className="bs-sheet__head">
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, minWidth: 0 }}>
-              <ServiceItemImage
-                item={imageSource}
-                alt={categoryName}
-                width={56}
-                height={56}
-                className="bs-card__media"
-                style={{ width: 56, height: 56 }}
-              />
+              {categoryImage && (
+                <img
+                  src={categoryImage}
+                  alt={categoryName}
+                  width={56}
+                  height={56}
+                  className="bs-card__media"
+                  style={{ width: 56, height: 56 }}
+                  onError={() => setFailedCatImg(categoryImage)}
+                />
+              )}
               <div style={{ minWidth: 0 }}>
                 <h1 className="bs-card__category" style={{ fontSize: 19 }}>
                   {categoryName}
@@ -446,9 +468,13 @@ const BookingDetailsPage = () => {
                   </div>
                 )}
                 <div className="bs-card__meta-inline" style={{ marginTop: 6 }}>
-                  <BookingStatusText status={status} />
-                  <span className="bs-dot" aria-hidden="true">·</span>
-                  <PaymentStatusText booking={booking} status={paymentStatus} />
+                  <BookingStatusText status={rawStatus} booking={booking} />
+                  {!hideDuplicatePaymentStatus && (
+                    <>
+                      <span className="bs-dot" aria-hidden="true">·</span>
+                      <PaymentStatusText booking={booking} status={paymentStatus} />
+                    </>
+                  )}
                   <span className="bs-dot" aria-hidden="true">·</span>
                   <span className="bs-card__model">
                     {isHourly ? 'Hourly Provider' : 'Fixed Price'}

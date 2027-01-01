@@ -24,7 +24,7 @@ import {
 import Button from '../components/Button';
 import Dropdown from '../components/Dropdown';
 import Avatar from '../components/Avatar';
-import StatusBadge from '../components/StatusBadge';
+import StatusBadge, { getBookingStatusBadge } from '../components/StatusBadge';
 import Modal from '../components/Modal';
 import ProviderServicesEditor from '../components/ProviderServicesEditor';
 import ProviderProfessionsEditor from '../components/ProviderProfessionsEditor';
@@ -725,7 +725,7 @@ const UserDetails = () => {
                           )}
                         </td>
                         <td data-label="Status" className="is-right">
-                          <StatusBadge status={b.status} />
+                          <StatusBadge {...getBookingStatusBadge(b)} />
                         </td>
                       </tr>
                     ))}

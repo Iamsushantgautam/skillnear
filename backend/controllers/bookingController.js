@@ -100,20 +100,6 @@ import {
     recordBookingCompletionLedger,
 } from '../services/settlementLedgerService.js';
 import {
-    assertRazorpayPaymentMatchesOrder,
-    createGatewayOrder,
-    fetchGatewayPayment,
-    getGatewayPublicStatus,
-    verifyRazorpayPaymentSignature,
-} from '../services/paymentGatewayService.js';
-
-const isCheckoutPrepaidDemoBooking = (booking) =>
-    Boolean(
-        booking &&
-        booking.isDemoPayment === true &&
-        String(booking.demoPaymentStatus || '').toLowerCase() === 'paid'
-    );
-import {
     ACTIVE_BOOKING_FILTER,
     findCustomerActiveBooking,
     buildActiveBookingConflictPayload,
@@ -2331,6 +2317,7 @@ export const updateBookingStatus = async (req, res) => {
             actorRole: req.user.role,
             hasAssignedProvider: Boolean(booking.provider),
             otpVerified: Boolean(booking.serviceOtpVerifiedAt),
+            paymentPaid: String(booking.paymentStatus || '').toLowerCase() === 'paid',
             isOwner: isCustomer,
             isAssignedProvider: isProvider,
         });
@@ -2357,7 +2344,7 @@ export const updateBookingStatus = async (req, res) => {
         const statusNow = new Date();
         if (resolvedStatus === 'in_progress' && !booking.startedAt && !booking.serviceOtpVerifiedAt) {
             updateData.startedAt = statusNow;
-        } else if (resolvedStatus === 'completed') {
+        } else if (resolvedStatus === 'delivered' || resolvedStatus === 'completed') {
             const effectiveEnd = booking.completedAt || statusNow;
             const effectiveStart = booking.serviceOtpVerifiedAt || booking.startedAt;
             if (effectiveStart && new Date(effectiveEnd).getTime() < new Date(effectiveStart).getTime()) {
@@ -2369,7 +2356,8 @@ export const updateBookingStatus = async (req, res) => {
             if (!booking.completedAt) {
                 updateData.completedAt = statusNow;
             }
-            // Completing a booking NEVER marks paymentStatus as 'paid' — payment confirmation is separate.
+            // Finishing service NEVER marks paymentStatus as 'paid' — booking stays in
+            // 'delivered' (awaiting payment) until payment is confirmed/verified.
             if (booking.paymentStatus === 'pending') {
                 updateData.paymentStatus = 'unpaid';
             }
@@ -2391,6 +2379,8 @@ export const updateBookingStatus = async (req, res) => {
                         note:
                             resolvedStatus === 'completed'
                                 ? 'Service marked completed'
+                                : resolvedStatus === 'delivered'
+                                ? 'Service finished — awaiting payment'
                                 : resolvedStatus === 'cancelled'
                                 ? 'Booking cancelled'
                                 : `Status updated to ${resolvedStatus.replace('_', ' ')}`,
@@ -2493,7 +2483,7 @@ export const updateBookingStatus = async (req, res) => {
                 updatedBooking.user?._id || updatedBooking.user
             ),
         });
-        if (req.io && ['completed', 'cancelled'].includes(resolvedStatus)) {
+        if (req.io && ['delivered', 'completed', 'cancelled'].includes(resolvedStatus)) {
             const closeEvent = { bookingId: String(updatedBooking._id), status: resolvedStatus };
             if (recipientId) {
                 const recipientRoom = recipientId._id ? recipientId._id.toString() : recipientId.toString();
@@ -2835,12 +2825,21 @@ export const updateBooking = async (req, res) => {
         const effectiveProviderId =
             provider && /^[a-f0-9]{24}$/i.test(String(provider)) ? provider : booking.provider;
         if (status && status !== booking.status) {
+            const nextIsCashPaid =
+                paymentStatus === 'paid' &&
+                (paymentMode === 'Cash' ||
+                    booking.paymentMode === 'Cash' ||
+                    (paymentMode !== 'Online' &&
+                        booking.paymentMode !== 'Online' &&
+                        booking.paymentMethod === 'cash_on_delivery'));
             const transition = validateBookingTransition({
                 fromStatus: booking.status,
                 toStatus: status,
                 actorRole: 'admin',
                 hasAssignedProvider: Boolean(effectiveProviderId),
                 otpVerified: Boolean(booking.serviceOtpVerifiedAt),
+                paymentPaid:
+                    String(booking.paymentStatus || '').toLowerCase() === 'paid' || nextIsCashPaid,
             });
             if (!transition.ok) {
                 return res.status(transition.statusCode).json({
@@ -2850,11 +2849,20 @@ export const updateBooking = async (req, res) => {
             }
             const resolvedStatus = transition.resolvedStatus;
             booking.status = resolvedStatus;
-            if (resolvedStatus === 'completed' && !booking.completedAt) booking.completedAt = now;
+            if (['delivered', 'completed'].includes(resolvedStatus) && !booking.completedAt) {
+                booking.completedAt = now;
+            }
             if (resolvedStatus === 'cancelled' && !booking.cancelledAt) booking.cancelledAt = now;
             booking.statusHistory = [
                 ...(Array.isArray(booking.statusHistory) ? booking.statusHistory : []),
-                { status: resolvedStatus, at: now, note: `Updated by admin to ${resolvedStatus}` },
+                {
+                    status: resolvedStatus,
+                    at: now,
+                    note:
+                        resolvedStatus === 'delivered'
+                            ? 'Service finished — awaiting payment'
+                            : `Updated by admin to ${resolvedStatus}`,
+                },
             ];
         }
         if (paymentMode && ['Pending', 'Cash', 'Online'].includes(paymentMode)) {
@@ -2862,19 +2870,19 @@ export const updateBooking = async (req, res) => {
         }
         if (paymentStatus && ['pending', 'unpaid', 'paid', 'failed', 'refunded'].includes(paymentStatus)) {
             if (paymentStatus === 'paid') {
-                if (isCheckoutPrepaidDemoBooking(booking)) {
+                if (booking.isDemoPayment === true && booking.recordType === 'TEST') {
                     return res.status(409).json({
-                        code: 'DEMO_PAYMENT_ISOLATED',
-                        message: 'Demo-prepaid bookings cannot be marked as real paid revenue.',
+                        code: 'HISTORICAL_TEST_RECORD',
+                        message: 'Historical test bookings cannot be marked as real paid revenue.',
                     });
                 }
                 const isCashBooking =
                     booking.paymentMode === 'Cash' ||
                     (booking.paymentMode !== 'Online' && booking.paymentMethod === 'cash_on_delivery');
-                if (!isCashBooking && !booking.paymentGatewayPaymentId) {
+                if (!isCashBooking && booking.paymentConfirmationSource !== 'UPI_ADMIN_VERIFIED') {
                     return res.status(409).json({
                         code: 'VERIFIED_PAYMENT_REQUIRED',
-                        message: 'Online bookings cannot be marked paid without verified gateway payment proof.',
+                        message: 'Online bookings must be verified through the Direct UPI UTR verification dialog.',
                     });
                 }
                 if (isCashBooking && booking.paymentStatus !== 'paid') {
@@ -2882,9 +2890,12 @@ export const updateBooking = async (req, res) => {
                     booking.paymentReference = booking.paymentReference || `COD-${booking.serviceOrderId || booking._id}`;
                     booking.paymentConfirmedAt = now;
                     booking.paymentConfirmedBy = req.user._id;
+                    if (booking.status === 'delivered') {
+                        booking.status = 'completed';
+                    }
                     booking.statusHistory = [
                         ...(Array.isArray(booking.statusHistory) ? booking.statusHistory : []),
-                        { status: booking.status, at: now, note: 'Cash collection confirmed by admin' },
+                        { status: booking.status, at: now, note: 'Cash collection confirmed by admin and booking completed' },
                     ];
                 }
                 booking.amountPaidPaise =
@@ -3432,7 +3443,7 @@ export const selectBookingPaymentMethod = async (req, res) => {
         if (!['confirmed', 'pending'].includes(booking.status)) {
             return res.status(400).json({ message: 'Payment method cannot be changed at this stage.' });
         }
-        if (String(booking.paymentStatus || '').toLowerCase() === 'paid' || isCheckoutPrepaidDemoBooking(booking)) {
+        if (String(booking.paymentStatus || '').toLowerCase() === 'paid') {
             return res.status(409).json({
                 code: 'ALREADY_PAID',
                 message: 'Payment has already been completed for this booking and cannot be changed.',
@@ -3493,364 +3504,6 @@ export const generateServiceStartOtp = async (_req, res) => {
     });
 };
 
-// @desc    Verify and atomically finalize an online booking payment (shared by HTTP verify & webhook)
-export const verifyAndFinalizeBookingOnlinePayment = async ({
-    bookingId,
-    actorId = null,
-    gatewayOrderId,
-    gatewayPaymentId,
-    gatewaySignature,
-    expectedAmountPaise = null,
-    expectedCurrency = 'INR',
-    secretOverride,
-    skipSignatureCheck = false,
-    io = null,
-}) => {
-    const booking = await Booking.findById(bookingId);
-    if (!booking) {
-        const err = new Error('Booking not found.');
-        err.statusCode = 404;
-        err.code = 'BOOKING_NOT_FOUND';
-        throw err;
-    }
-    if (booking.isDeleted || booking.isArchived || (booking.deletionStatus && booking.deletionStatus !== 'NONE')) {
-        const err = new Error('This booking has been deleted or is pending deletion refund verification.');
-        err.statusCode = 409;
-        err.code = 'BOOKING_DELETED';
-        throw err;
-    }
-
-    const orderId = String(gatewayOrderId || '').trim();
-    const paymentId = String(gatewayPaymentId || '').trim();
-    if (!orderId || !paymentId) {
-        const err = new Error('Order ID and payment ID are required.');
-        err.statusCode = 400;
-        err.code = 'INVALID_PAYMENT_PAYLOAD';
-        throw err;
-    }
-
-    if (!booking.paymentGatewayOrderId || booking.paymentGatewayOrderId !== orderId) {
-        const err = new Error('Order ID does not match this booking.');
-        err.statusCode = 400;
-        err.code = 'PAYMENT_ORDER_MISMATCH';
-        throw err;
-    }
-
-    const isDemo = booking.isDemoPayment === true;
-
-    const authoritativePaise =
-        Number(booking.paymentGatewayAmountPaise) > 0
-            ? Math.round(Number(booking.paymentGatewayAmountPaise))
-            : Number(booking.totalPricePaise) > 0
-            ? Math.round(Number(booking.totalPricePaise))
-            : Math.round(Number(booking.totalPrice || 0) * 100);
-    const authoritativeCurrency = String(booking.paymentGatewayCurrency || 'INR').toUpperCase();
-
-    if (
-        expectedAmountPaise !== null &&
-        expectedAmountPaise !== undefined &&
-        Math.round(Number(expectedAmountPaise)) !== authoritativePaise
-    ) {
-        const err = new Error('Verified payment amount does not match booking total.');
-        err.statusCode = 400;
-        err.code = 'PAYMENT_AMOUNT_MISMATCH';
-        throw err;
-    }
-
-    if (
-        expectedCurrency &&
-        String(expectedCurrency).trim().toUpperCase() !== authoritativeCurrency
-    ) {
-        const err = new Error('Verified payment currency does not match booking currency.');
-        err.statusCode = 400;
-        err.code = 'PAYMENT_CURRENCY_MISMATCH';
-        throw err;
-    }
-
-    // Replay-safe idempotency for already paid real or demo booking
-    if (!isDemo && booking.paymentStatus === 'paid') {
-        return { booking, alreadyPaid: true, isDemo: false };
-    }
-    if (isDemo && booking.demoPaymentStatus === 'paid') {
-        return { booking, alreadyPaid: true, isDemo: true };
-    }
-
-    if (!skipSignatureCheck) {
-        const ok = verifyRazorpayPaymentSignature({
-            orderId,
-            paymentId,
-            signature: gatewaySignature,
-            secretOverride,
-        });
-        if (!ok) {
-            await Booking.updateOne(
-                { _id: booking._id, paymentStatus: { $ne: 'paid' } },
-                {
-                    $set: isDemo
-                        ? { demoPaymentStatus: 'failed' }
-                        : { paymentStatus: 'failed' },
-                }
-            );
-            const err = new Error('Invalid payment signature. Booking was not marked paid.');
-            err.statusCode = 400;
-            err.code = 'INVALID_SIGNATURE';
-            throw err;
-        }
-
-        // Authoritatively fetch the payment from Razorpay to verify captured status, order_id, amount & currency
-        const fetchedPayment = await fetchGatewayPayment(paymentId);
-        assertRazorpayPaymentMatchesOrder({
-            payment: fetchedPayment,
-            expectedOrderId: orderId,
-            expectedAmountPaise: authoritativePaise,
-            expectedCurrency: authoritativeCurrency,
-        });
-    }
-
-    const now = new Date();
-    if (isDemo) {
-        // Strictly isolate demo/sandbox payments: NEVER set real paymentStatus='paid', invoice, or ledger.
-        const updatedDemo = await Booking.findOneAndUpdate(
-            { _id: booking._id, demoPaymentStatus: { $ne: 'paid' } },
-            {
-                $set: {
-                    isDemoPayment: true,
-                    demoPaymentStatus: 'paid',
-                    paymentGatewayPaymentId: paymentId,
-                    paymentConfirmedAt: now,
-                    paymentConfirmedBy: actorId || booking.user,
-                },
-                $push: {
-                    statusHistory: {
-                        status: booking.status,
-                        at: now,
-                        note: 'Demo/sandbox payment verified (isolated from live financials)',
-                    },
-                },
-            },
-            { new: true }
-        );
-        if (!updatedDemo) {
-            const raceWinner = await Booking.findById(booking._id);
-            return { booking: raceWinner, alreadyPaid: true, isDemo: true };
-        }
-        if (['completed', 'delivered'].includes(updatedDemo.status)) {
-            try {
-                await recordBookingCompletionLedger(updatedDemo, actorId || updatedDemo.user, {
-                    ledgerMode: 'TEST',
-                });
-            } catch (ledgerErr) {
-                console.error('Demo online payment TEST ledger write failed:', ledgerErr.message);
-            }
-        }
-        return { booking: updatedDemo, alreadyPaid: false, isDemo: true };
-    }
-
-    const updated = await Booking.findOneAndUpdate(
-        {
-            _id: booking._id,
-            paymentStatus: { $ne: 'paid' },
-            paymentGatewayOrderId: orderId,
-        },
-        {
-            $set: {
-                paymentMode: 'Online',
-                paymentMethod: 'online',
-                paymentStatus: 'paid',
-                amountPaidPaise: authoritativePaise,
-                paymentReference: paymentId,
-                paymentGatewayPaymentId: paymentId,
-                paymentConfirmedAt: now,
-                paymentConfirmedBy: actorId || booking.user,
-            },
-            $push: {
-                statusHistory: {
-                    status: booking.status,
-                    at: now,
-                    note: `Online payment verified (${paymentId})`,
-                },
-            },
-        },
-        { new: true }
-    );
-
-    if (!updated) {
-        const raceWinner = await Booking.findById(booking._id);
-        return { booking: raceWinner, alreadyPaid: true, isDemo: false };
-    }
-
-    if (isBookingEligibleForInvoice(updated)) {
-        try {
-            const issued = await issueInvoiceForBooking(updated);
-            if (issued) {
-                updated.invoiceId = issued._id;
-                updated.invoiceNumber = issued.invoiceNumber;
-                updated.invoiceIssued = true;
-                updated.invoiceIssuedAt = issued.issuedAt;
-            }
-        } catch (invErr) {
-            console.error('Online payment invoice issue failed:', invErr.message);
-        }
-    }
-
-    if (['completed', 'delivered'].includes(updated.status) && updated.paymentStatus === 'paid') {
-        try {
-            await recordBookingCompletionLedger(updated, actorId || updated.user);
-        } catch (ledgerErr) {
-            console.error('Online payment ledger write failed:', ledgerErr.message);
-        }
-    }
-
-    await emitBookingSyncEvents({
-        io,
-        booking: updated,
-        eventName: 'bookingUpdate',
-    });
-
-    return { booking: updated, alreadyPaid: false, isDemo: false };
-};
-
-// @desc    Create authoritative online payment order for an unpaid booking
-// @route   POST /api/bookings/:id/payment/order
-// @access  Private (customer owner or admin)
-export const createBookingPaymentOrder = async (req, res) => {
-    try {
-        if (!isValidObjectId(req.params.id)) {
-            return res.status(400).json({ message: 'Invalid booking ID.' });
-        }
-        const booking = await Booking.findById(req.params.id);
-        if (!booking) return res.status(404).json({ message: 'Booking not found.' });
-
-        const isOwner = Boolean(booking.user) && String(booking.user) === String(req.user._id);
-        if (!isOwner && req.user.role !== 'admin') {
-            return res.status(403).json({ code: 'FORBIDDEN_ACTION', message: 'Not authorized to pay for this booking.' });
-        }
-        if (booking.isDeleted || booking.isArchived || (booking.deletionStatus && booking.deletionStatus !== 'NONE')) {
-            return res.status(409).json({ code: 'BOOKING_DELETED', message: 'This booking is deleted or pending deletion and cannot accept payments.' });
-        }
-        if (booking.status === 'cancelled') {
-            return res.status(409).json({ code: 'BOOKING_CANCELLED', message: 'Cancelled bookings cannot be paid.' });
-        }
-        if (booking.paymentStatus === 'paid' || isCheckoutPrepaidDemoBooking(booking)) {
-            return res.status(409).json({ code: 'ALREADY_PAID', message: 'This booking is already paid.' });
-        }
-
-        const amountPaise =
-            Number(booking.totalPricePaise) > 0
-                ? Math.round(Number(booking.totalPricePaise))
-                : Math.round(Number(booking.totalPrice || 0) * 100);
-        if (!Number.isFinite(amountPaise) || amountPaise < 100) {
-            return res.status(400).json({ code: 'INVALID_AMOUNT', message: 'Booking payable amount is invalid.' });
-        }
-
-        const gw = getGatewayPublicStatus();
-        if (
-            booking.paymentGateway === 'RAZORPAY' &&
-            booking.paymentGatewayOrderId &&
-            Number(booking.paymentGatewayAmountPaise) === amountPaise &&
-            Boolean(booking.isDemoPayment) === gw.isTestMode
-        ) {
-            return res.json({
-                reused: true,
-                order: {
-                    gateway: 'RAZORPAY',
-                    gatewayOrderId: booking.paymentGatewayOrderId,
-                    keyId: gw.keyId,
-                    amountPaise,
-                    currency: booking.paymentGatewayCurrency || 'INR',
-                    mode: gw.mode,
-                    isTestMode: gw.isTestMode,
-                    isDemoPayment: Boolean(booking.isDemoPayment),
-                },
-            });
-        }
-
-        const order = await createGatewayOrder({
-            amountPaise,
-            currency: 'INR',
-            receipt: `bk-${String(booking._id).slice(-12)}`,
-            notes: { purpose: 'booking_payment', bookingId: String(booking._id) },
-            ledgerMode: gw.isTestMode ? 'TEST' : 'LIVE',
-        });
-        const isTestOrder = Boolean(order.isTestMode);
-
-        booking.paymentGateway = 'RAZORPAY';
-        booking.paymentGatewayOrderId = order.gatewayOrderId;
-        booking.paymentGatewayAmountPaise = order.amountPaise;
-        booking.paymentGatewayCurrency = order.currency || 'INR';
-        booking.isDemoPayment = isTestOrder;
-        booking.recordType = isTestOrder ? 'TEST' : 'LIVE';
-        if (isTestOrder) booking.demoPaymentStatus = 'pending';
-        await booking.save();
-
-        return res.status(201).json({
-            reused: false,
-            order: {
-                ...order,
-                isDemoPayment: isTestOrder,
-            },
-        });
-    } catch (err) {
-        return res.status(err.statusCode || 500).json({
-            code: err.code || 'PAYMENT_ORDER_FAILED',
-            message: err.message || 'Unable to create payment order.',
-        });
-    }
-};
-
-// @desc    Verify online booking payment signature & finalize atomically
-// @route   POST /api/bookings/:id/payment/verify
-// @access  Private (customer owner or admin)
-export const verifyBookingOnlinePayment = async (req, res) => {
-    try {
-        if (!isValidObjectId(req.params.id)) {
-            return res.status(400).json({ message: 'Invalid booking ID.' });
-        }
-        const booking = await Booking.findById(req.params.id).select('user provider status');
-        if (!booking) return res.status(404).json({ message: 'Booking not found.' });
-
-        const isOwner = Boolean(booking.user) && String(booking.user) === String(req.user._id);
-        const isAssignedProvider =
-            Boolean(booking.provider) &&
-            String(booking.provider) === String(req.user._id) &&
-            ['completed', 'delivered'].includes(String(booking.status || '').toLowerCase());
-        if (!isOwner && !isAssignedProvider && req.user.role !== 'admin') {
-            return res.status(403).json({ code: 'FORBIDDEN_ACTION', message: 'Not authorized to verify this payment.' });
-        }
-
-        const { gatewayOrderId, gatewayPaymentId, gatewaySignature } = req.body || {};
-        if (!gatewayOrderId || !gatewayPaymentId || !gatewaySignature) {
-            return res.status(400).json({
-                code: 'INVALID_PAYMENT_PAYLOAD',
-                message: 'Order ID, payment ID, and gateway signature are required.',
-            });
-        }
-
-        const result = await verifyAndFinalizeBookingOnlinePayment({
-            bookingId: booking._id,
-            actorId: req.user._id,
-            gatewayOrderId,
-            gatewayPaymentId,
-            gatewaySignature,
-            io: req.io,
-        });
-
-        return res.json({
-            verified: true,
-            alreadyPaid: result.alreadyPaid,
-            isDemoPayment: result.isDemo,
-            paymentStatus: result.booking.paymentStatus,
-            demoPaymentStatus: result.booking.demoPaymentStatus || '',
-            booking: result.booking,
-        });
-    } catch (err) {
-        return res.status(err.statusCode || 500).json({
-            code: err.code || 'PAYMENT_VERIFICATION_FAILED',
-            message: err.message || 'Unable to verify payment.',
-        });
-    }
-};
-
 // @desc    Audited Cash-on-Delivery collection confirmation (assigned provider or admin only)
 // @route   POST /api/bookings/:id/confirm-cash-payment
 // @access  Private (assigned provider or admin)
@@ -3878,12 +3531,6 @@ export const confirmBookingCashPayment = async (req, res) => {
             });
         }
 
-        if (isCheckoutPrepaidDemoBooking(booking)) {
-            return res.status(409).json({
-                code: 'ALREADY_PAID',
-                message: 'Payment has already been verified for this booking.',
-            });
-        }
         const rawMode = String(booking.paymentMode || '').trim().toLowerCase();
         const isExplicitOnlineBooking = rawMode === 'online' || (rawMode !== 'cash' && rawMode !== 'pending' && ['online', 'upi'].includes(String(booking.paymentMethod || '').toLowerCase()));
         if (isExplicitOnlineBooking) {
@@ -3930,6 +3577,7 @@ export const confirmBookingCashPayment = async (req, res) => {
             },
             {
                 $set: {
+                    status: 'completed',
                     paymentMode: 'Cash',
                     paymentMethod: 'cash_on_delivery',
                     paymentGateway: 'COD',
@@ -3941,9 +3589,9 @@ export const confirmBookingCashPayment = async (req, res) => {
                 },
                 $push: {
                     statusHistory: {
-                        status: booking.status,
+                        status: 'completed',
                         at: now,
-                        note: `Cash collection confirmed by ${isAdmin ? 'admin' : 'provider'} (${codRef})`,
+                        note: `Cash collection confirmed by ${isAdmin ? 'admin' : 'provider'} (${codRef}) — booking completed`,
                     },
                 },
             },

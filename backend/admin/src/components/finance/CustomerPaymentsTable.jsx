@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronRight, CreditCard, ShieldCheck } from 'lucide-react';
+import { ChevronDown, ChevronRight, CreditCard, ShieldCheck, XCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import api from '../../utils/api';
 import { formatDateTime } from '../../utils/istTime';
@@ -7,6 +7,7 @@ import { formatAdminApiError } from '../../utils/adminErrors';
 import { confirmAction, showToast } from '../DialogProvider';
 import { FieldError } from '../FormField';
 import Button from '../Button';
+import Modal from '../Modal';
 import AdminDataTable, { AdminRowActions } from '../AdminDataTable';
 import StatusBadge from '../StatusBadge';
 import { EmptyState } from '../Feedback';
@@ -25,6 +26,64 @@ const CustomerPaymentsTable = ({
   const [refundReason, setRefundReason] = useState('');
   const [refundError, setRefundError] = useState('');
   const [refundSaving, setRefundSaving] = useState(false);
+
+  const [utrVerifyTarget, setUtrVerifyTarget] = useState(null);
+  const [utrBankConfirmed, setUtrBankConfirmed] = useState(false);
+  const [utrModalError, setUtrModalError] = useState('');
+  const [utrSubmitting, setUtrSubmitting] = useState(false);
+
+  const [utrRejectTarget, setUtrRejectTarget] = useState(null);
+  const [utrRejectReason, setUtrRejectReason] = useState('');
+
+  const handleVerifyUtrSubmit = async (e) => {
+    e.preventDefault();
+    if (!utrVerifyTarget || utrSubmitting) return;
+    if (!utrBankConfirmed) {
+      setUtrModalError('Confirm that you checked the actual bank credit and exact amount.');
+      return;
+    }
+    setUtrSubmitting(true);
+    setUtrModalError('');
+    try {
+      await api.post(`/api/admin/billing/bookings/${utrVerifyTarget.bookingId}/verify-utr`, {
+        bankReceiptConfirmed: true,
+        utrNumber: utrVerifyTarget.utrNumber,
+        verifiedAmountPaise: utrVerifyTarget.grossAmountPaise,
+      });
+      showToast({ message: 'Direct UPI payment verified and marked Paid.', tone: 'success' });
+      setUtrVerifyTarget(null);
+      setUtrBankConfirmed(false);
+      await onRefresh?.();
+    } catch (err) {
+      setUtrModalError(formatAdminApiError(err, 'Could not verify UTR.'));
+    } finally {
+      setUtrSubmitting(false);
+    }
+  };
+
+  const handleRejectUtrSubmit = async (e) => {
+    e.preventDefault();
+    if (!utrRejectTarget || utrSubmitting) return;
+    if (utrRejectReason.trim().length < 5) {
+      setUtrModalError('Provide a rejection reason (min 5 characters).');
+      return;
+    }
+    setUtrSubmitting(true);
+    setUtrModalError('');
+    try {
+      await api.post(`/api/admin/billing/bookings/${utrRejectTarget.bookingId}/reject-utr`, {
+        reason: utrRejectReason.trim(),
+      });
+      showToast({ message: 'UTR rejected. Customer/provider can submit a corrected UTR.', tone: 'success' });
+      setUtrRejectTarget(null);
+      setUtrRejectReason('');
+      await onRefresh?.();
+    } catch (err) {
+      setUtrModalError(formatAdminApiError(err, 'Could not reject UTR.'));
+    } finally {
+      setUtrSubmitting(false);
+    }
+  };
 
   const toggleExpand = (id) => {
     setExpandedId((prev) => (prev === id ? '' : id));
@@ -89,6 +148,7 @@ const CustomerPaymentsTable = ({
 
   const TableShell = compact ? LegacyTableShell : AdminDataTable;
   return (
+    <>
     <TableShell label="Customer payments">
         <thead>
           <tr>
@@ -171,24 +231,59 @@ const CustomerPaymentsTable = ({
                     {row.paymentReference ? formatShortId(row.paymentReference, 14) : '—'}
                   </td>
                   <td data-label="Status">
-                    <StatusBadge
-                      status={row.paymentStatus}
-                      label={row.paymentStatus === 'paid' ? 'Paid' : undefined}
-                    />
+                    <div className="entity-cell__text" style={{ gap: 2 }}>
+                      <StatusBadge
+                        status={row.paymentStatus}
+                        label={
+                          row.paymentStatus === 'paid'
+                            ? 'Paid'
+                            : row.utrStatus === 'PENDING_VERIFICATION'
+                            ? 'Pending Verification'
+                            : undefined
+                        }
+                      />
+                      {row.utrStatus === 'PENDING_VERIFICATION' && row.utrNumber && (
+                        <span className="entity-cell__sub mono" style={{ fontSize: 11 }}>
+                          UTR: {row.utrNumber}
+                        </span>
+                      )}
+                    </div>
                   </td>
                   <td data-label="Date" className="num text-muted">
                     {row.date ? formatDateTime(row.date) : '—'}
                   </td>
                   {!compact && <td className="is-right" onClick={event => event.stopPropagation()}>
-                    <AdminRowActions label="Payment actions" items={[
-                      { label: isOpen ? 'Hide details' : 'View details', onClick: () => toggleExpand(row.bookingId) },
-                      row.canApproveCash && { label: 'Confirm cash paid', icon: <ShieldCheck size={14} />, onClick: () => handleApproveCash(row) },
-                      row.canRefund && { label: 'Record refund', onClick: () => {
-                        setExpandedId(row.bookingId); setRefundTargetId(row.bookingId);
-                        setRefundAmount(((row.grossAmountPaise - row.refundedPaise) / 100).toFixed(2));
-                        setRefundReason(''); setRefundError('');
-                      }},
-                    ]} />
+                    <div className="row-actions" style={{ justifyContent: 'flex-end', alignItems: 'center', gap: 6 }}>
+                      {row.canVerifyUtr && (
+                        <Button
+                          size="sm"
+                          variant="primary"
+                          icon={<ShieldCheck size={13} />}
+                          onClick={() => {
+                            setUtrVerifyTarget(row);
+                            setUtrBankConfirmed(false);
+                            setUtrModalError('');
+                          }}
+                        >
+                          Verify UTR
+                        </Button>
+                      )}
+                      <AdminRowActions label="Payment actions" items={[
+                        { label: isOpen ? 'Hide details' : 'View details', onClick: () => toggleExpand(row.bookingId) },
+                        row.canVerifyUtr && { label: 'Verify UTR', icon: <ShieldCheck size={14} />, onClick: () => {
+                          setUtrVerifyTarget(row); setUtrBankConfirmed(false); setUtrModalError('');
+                        }},
+                        row.canVerifyUtr && { label: 'Reject UTR', icon: <XCircle size={14} />, danger: true, onClick: () => {
+                          setUtrRejectTarget(row); setUtrRejectReason(''); setUtrModalError('');
+                        }},
+                        row.canApproveCash && { label: 'Confirm cash paid', icon: <ShieldCheck size={14} />, onClick: () => handleApproveCash(row) },
+                        row.canRefund && { label: 'Record refund', onClick: () => {
+                          setExpandedId(row.bookingId); setRefundTargetId(row.bookingId);
+                          setRefundAmount(((row.grossAmountPaise - row.refundedPaise) / 100).toFixed(2));
+                          setRefundReason(''); setRefundError('');
+                        }},
+                      ]} />
+                    </div>
                   </td>}
                 </tr>
 
@@ -262,7 +357,19 @@ const CustomerPaymentsTable = ({
                               <dt>Booking ID</dt>
                               <dd className="mono">{row.bookingId}</dd>
                             </div>
-                            {row.paymentReference && (
+                            {row.utrNumber && (
+                              <div>
+                                <dt>UPI UTR</dt>
+                                <dd className="mono">{row.utrNumber}</dd>
+                              </div>
+                            )}
+                            {row.upiVpa && (
+                              <div>
+                                <dt>Payee UPI ID</dt>
+                                <dd className="mono">{row.upiVpa}</dd>
+                              </div>
+                            )}
+                            {row.paymentReference && row.paymentReference !== row.utrNumber && (
                               <div>
                                 <dt>Payment ref</dt>
                                 <dd className="mono">{row.paymentReference}</dd>
@@ -424,6 +531,85 @@ const CustomerPaymentsTable = ({
           })}
         </tbody>
     </TableShell>
+
+    {utrVerifyTarget && (
+      <Modal
+        title="Verify Direct UPI Payment"
+        onClose={() => { if (!utrSubmitting) { setUtrVerifyTarget(null); setUtrModalError(''); } }}
+      >
+        <form onSubmit={handleVerifyUtrSubmit} className="auth-form" noValidate>
+          <dl className="fin-kv-list">
+            <div>
+              <dt>Booking</dt>
+              <dd className="mono">{utrVerifyTarget.serviceOrderId || formatShortId(utrVerifyTarget.bookingId)}</dd>
+            </div>
+            <div>
+              <dt>Submitted UTR</dt>
+              <dd className="mono text-strong">{utrVerifyTarget.utrNumber}</dd>
+            </div>
+            {utrVerifyTarget.upiVpa && (
+              <div>
+                <dt>Payee UPI ID</dt>
+                <dd className="mono">{utrVerifyTarget.upiVpa}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Expected Amount</dt>
+              <dd className="num text-strong">{formatInr(utrVerifyTarget.grossAmountPaise)}</dd>
+            </div>
+          </dl>
+          <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13 }}>
+            <input
+              type="checkbox"
+              checked={utrBankConfirmed}
+              onChange={(e) => { setUtrBankConfirmed(e.target.checked); if (utrModalError) setUtrModalError(''); }}
+            />
+            <span>
+              I confirm that I verified receipt of <strong>{formatInr(utrVerifyTarget.grossAmountPaise)}</strong> for UTR <strong className="mono">{utrVerifyTarget.utrNumber}</strong> in the company bank statement.
+            </span>
+          </label>
+          {utrModalError && <FieldError error={utrModalError} />}
+          <div className="modal-actions">
+            <Button variant="ghost" onClick={() => setUtrVerifyTarget(null)}>Cancel</Button>
+            <Button type="submit" variant="primary" loading={utrSubmitting} disabled={!utrBankConfirmed || utrSubmitting}>
+              Approve &amp; Mark Paid
+            </Button>
+          </div>
+        </form>
+      </Modal>
+    )}
+
+    {utrRejectTarget && (
+      <Modal
+        title="Reject Submitted UTR"
+        onClose={() => { if (!utrSubmitting) { setUtrRejectTarget(null); setUtrModalError(''); } }}
+      >
+        <form onSubmit={handleRejectUtrSubmit} className="auth-form" noValidate>
+          <p className="entity-cell__sub" style={{ margin: 0 }}>
+            Rejecting UTR <strong className="mono">{utrRejectTarget.utrNumber}</strong> keeps the booking pending so the customer or provider can submit a corrected reference.
+          </p>
+          <div className="form-field">
+            <label htmlFor="cp-utr-reject-reason" className="form-label">Rejection reason</label>
+            <input
+              id="cp-utr-reject-reason"
+              type="text"
+              className="input-field"
+              placeholder="e.g. UTR not found in bank statement"
+              value={utrRejectReason}
+              onChange={(e) => { setUtrRejectReason(e.target.value); if (utrModalError) setUtrModalError(''); }}
+            />
+          </div>
+          {utrModalError && <FieldError error={utrModalError} />}
+          <div className="modal-actions">
+            <Button variant="ghost" onClick={() => setUtrRejectTarget(null)}>Cancel</Button>
+            <Button type="submit" variant="danger" loading={utrSubmitting} disabled={utrSubmitting}>
+              Reject UTR
+            </Button>
+          </div>
+        </form>
+      </Modal>
+    )}
+    </>
   );
 };
 

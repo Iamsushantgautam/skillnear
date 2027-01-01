@@ -17,11 +17,6 @@ const BASE_TEST_RULES = buildDefaultFallbackRules({
 });
 import { aggregateLedgerEntries } from '../services/settlementLedgerService.js';
 import {
-    computeHmacSha256Hex,
-    verifyRazorpayPaymentSignature,
-    verifyRazorpayWebhookSignature,
-} from '../services/paymentGatewayService.js';
-import {
     serializeBooking,
     serializeBookingForProviderRequest,
     extractCustomerFeeBreakdown,
@@ -314,30 +309,7 @@ test('ledger aggregator: below-limit, exact-limit, above-limit, partial settleme
     assert.equal(afterRefund.restriction.isBlocked, false);
 });
 
-test('gateway HMAC verification: accepts valid signatures, rejects tampered/missing signatures', () => {
-    const secret = crypto.randomBytes(16).toString('hex');
-    const orderId = 'order_test_123';
-    const paymentId = 'pay_test_456';
-    const validSig = computeHmacSha256Hex(`${orderId}|${paymentId}`, secret);
-
-    assert.equal(
-        verifyRazorpayPaymentSignature({ orderId, paymentId, signature: validSig, secretOverride: secret }),
-        true
-    );
-    assert.equal(
-        verifyRazorpayPaymentSignature({ orderId, paymentId, signature: `${validSig}00`, secretOverride: secret }),
-        false
-    );
-    assert.equal(
-        verifyRazorpayPaymentSignature({ orderId, paymentId: 'pay_tampered', signature: validSig, secretOverride: secret }),
-        false
-    );
-
-    const rawBody = JSON.stringify({ event: 'payment.captured', id: 'evt_1' });
-    const whSig = computeHmacSha256Hex(rawBody, secret);
-    assert.equal(verifyRazorpayWebhookSignature({ rawBody, signature: whSig, secretOverride: secret }), true);
-    assert.equal(verifyRazorpayWebhookSignature({ rawBody: rawBody + ' ', signature: whSig, secretOverride: secret }), false);
-});
+// Razorpay HMAC verification removed along with Razorpay integration.
 
 test('role separation: customers never receive provider earnings; providers never receive customer fees', () => {
     const quote = calculateBillingQuote(

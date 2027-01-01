@@ -113,7 +113,7 @@ test('customers and pending applicants stay inside canonical Customer UI', () =>
     fullDocument: false,
   });
   assert.deepEqual(resolveLegacyDashboardTarget('?tab=favorites', customerUser), {
-    path: CUSTOMER_ROUTES.ACCOUNT_FAVORITES,
+    path: CUSTOMER_ROUTES.ACCOUNT,
     fullDocument: false,
   });
   assert.deepEqual(resolveLegacyDashboardTarget('?tab=notifications', customerUser), {

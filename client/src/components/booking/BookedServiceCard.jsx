@@ -197,7 +197,7 @@ const BookedServiceCard = ({
                 <span className="bs-card__service-id">ID: {publicServiceId}</span>
               )}
               <div className="bs-card__meta-inline">
-                <BookingStatusText status={rawStatus} />
+                <BookingStatusText status={rawStatus} booking={booking} />
                 <span aria-hidden="true" className="bs-dot">·</span>
                 <span className="bs-card__model">
                   {isHourly ? 'Hourly' : 'Fixed Price'}
@@ -279,7 +279,12 @@ const BookedServiceCard = ({
           {timing.completedAt && (
             <span className="bs-card__row">
               <Clock size={13} aria-hidden="true" />
-              <span>Service completed: {formatDateTime(timing.completedAt)}</span>
+              <span>
+                {paymentStatus === 'paid' || paymentStatus === 'refunded'
+                  ? 'Service completed'
+                  : 'Service finished'}
+                : {formatDateTime(timing.completedAt)}
+              </span>
             </span>
           )}
 

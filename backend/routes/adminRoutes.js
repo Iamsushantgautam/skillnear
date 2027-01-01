@@ -112,6 +112,10 @@ import {
     createAdminLedgerAdjustment,
     sendAdminSettlementReminder,
     createAdminBookingRefund,
+    verifyAdminBookingUtr,
+    rejectAdminBookingUtr,
+    verifyAdminSettlementUtr,
+    rejectAdminSettlementUtr,
     listAdminBillingTransactions,
     previewAdminTransactionDeletion,
     deleteAdminNonBookingTransaction,
@@ -222,6 +226,10 @@ router.post('/billing/providers/:providerId/remind', protect, admin, sendAdminSe
 router.get('/billing/settlements', protect, admin, listAdminSettlementOrders);
 router.post('/billing/reconcile', protect, admin, reconcileAdminFinanceLedger);
 router.post('/billing/settlements/:id/reconcile', protect, admin, reconcileAdminSettlement);
+router.post('/billing/settlements/:id/verify-utr', protect, admin, verifyAdminSettlementUtr);
+router.post('/billing/settlements/:id/reject-utr', protect, admin, rejectAdminSettlementUtr);
+router.post('/billing/bookings/:bookingId/verify-utr', protect, admin, verifyAdminBookingUtr);
+router.post('/billing/bookings/:bookingId/reject-utr', protect, admin, rejectAdminBookingUtr);
 router.post('/billing/bookings/:bookingId/refund', protect, admin, createAdminBookingRefund);
 router.get('/billing/transactions', protect, admin, listAdminBillingTransactions);
 router.get('/billing/transactions/:sourceType/:id/deletion-preview', protect, admin, previewAdminTransactionDeletion);

@@ -14,12 +14,11 @@ import {
     recordBillingAudit,
 } from './billingEngineService.js';
 import {
-    assertRazorpayPaymentMatchesOrder,
-    createGatewayOrder,
-    fetchGatewayPayment,
-    getRazorpayConfig,
-    verifyRazorpayPaymentSignature,
-} from './paymentGatewayService.js';
+    assertUtrIsGloballyUnique,
+    buildUpiQrPayload,
+    normalizeUtr,
+    requireUpiConfig,
+} from './upiPaymentService.js';
 import { dispatchNotification } from './pushNotificationService.js';
 import { getIstYear, istLocalToUtcDate } from '../utils/istTime.js';
 
@@ -113,17 +112,10 @@ export const normalizeLedgerMode = (mode) =>
     String(mode || 'LIVE').trim().toUpperCase() === 'TEST' ? 'TEST' : 'LIVE';
 
 /**
- * Authoritative ledger mode resolved strictly from server configuration.
- * Prevents providers from switching environments or mixing TEST entries into LIVE totals.
+ * Authoritative ledger mode is strictly LIVE for all active finances.
+ * Historical TEST records remain preserved in the database for audit history only.
  */
-export const resolveServerLedgerMode = () => {
-    const cfg = getRazorpayConfig();
-    if (cfg.isLiveMode) return 'LIVE';
-    if (cfg.isTestMode) return 'TEST';
-    return String(process.env.NODE_ENV || '').trim().toLowerCase() === 'production'
-        ? 'LIVE'
-        : 'TEST';
-};
+export const resolveServerLedgerMode = () => 'LIVE';
 
 export const buildLedgerDateFilter = ({ startDate = '', endDate = '' } = {}) => {
     const range = {};
@@ -918,6 +910,40 @@ export const getProviderFinanceHistoryFromLedger = async (
     };
 };
 
+// Customer-facing/provider booking history contains verified real payments only.
+// Gateway test mode remains available for isolated test settlement and payout operations.
+export const getProviderVerifiedBookingHistory = (providerId, options = {}) =>
+    getProviderFinanceHistoryFromLedger(providerId, { ...options, ledgerMode: 'LIVE' });
+
+// Provider active booking history contains genuine LIVE completed bookings only.
+// Historical TEST/simulated records remain preserved in MongoDB for audit history only.
+export const getProviderCompletedBookingHistory = async (
+    providerId, { page = 1, limit = 30, skip = 0, ...filters } = {}
+) => {
+    const live = await getProviderFinanceHistoryFromLedger(providerId, {
+        ...filters,
+        page: 1,
+        skip: 0,
+        limit: Number.MAX_SAFE_INTEGER,
+        ledgerMode: 'LIVE',
+    });
+    const sorted = [...live.items].sort((a, b) =>
+        new Date(b.date).getTime() - new Date(a.date).getTime() || String(a._id).localeCompare(String(b._id))
+    );
+    const total = sorted.length;
+    const totalOnline = sorted
+        .filter((row) => row.paymentMethod === 'Online')
+        .reduce((sum, row) => sum + Number(row.collectedPaise || 0), 0);
+    const totalNet = sorted.reduce((sum, row) => sum + Number(row.netEarningsPaise || 0), 0);
+    return {
+        items: sorted.slice(skip, skip + limit),
+        totalOnlineBookingValuePaise: totalOnline,
+        totalJobNetEarningsPaise: totalNet,
+        verifiedJobNetEarningsPaise: totalNet,
+        pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
+    };
+};
+
 /**
  * Full auditable statement for a single provider (Admin View Statement drawer/modal).
  * Links every booking payment, earning credit, company charge, dues offset, settlement,
@@ -1025,7 +1051,12 @@ export const getProviderStatementDetails = async (
         if (e.entryType === 'BOOKING_CASH_COLLECTED' || e.entryType === 'COMPANY_DUE_ACCRUED') {
             method = 'Cash';
         } else if (e.entryType === 'SETTLEMENT_PAYMENT_VERIFIED') {
-            method = s?.gateway === 'SANDBOX_SIGNED' ? 'Legacy Sandbox' : 'Razorpay Settlement';
+            method =
+                s?.gateway === 'SANDBOX_SIGNED'
+                    ? 'Legacy Sandbox (Historical)'
+                    : s?.gateway === 'RAZORPAY'
+                    ? 'Legacy Razorpay (Historical)'
+                    : 'Direct UPI Settlement';
         } else if (['WITHDRAWAL_RESERVED', 'WITHDRAWAL_PAID', 'WITHDRAWAL_REVERSED'].includes(e.entryType)) {
             method = w?.method || 'Payout';
         } else if (b) {
@@ -1352,6 +1383,20 @@ export const recordBookingCompletionLedger = async (
 
         if (!allocation) {
             if (isCash) {
+                // Cash dues can be recovered from already available online funds in this same ledger.
+                const priorEntries = await applySession(
+                    ProviderLedgerEntry.find({
+                        providerId: toObjectId(providerId),
+                        ...ledgerModeFilter(ledgerMode),
+                    }).select('eventId entryType bucket direction amountPaise breakdown metadata'),
+                    session
+                ).lean();
+                const priorSummary = aggregateLedgerEntries(priorEntries, null, { ledgerMode });
+                const cashDueBeforeOffsetPaise = Math.max(0, priorSummary.companyDuesAccruedPaise + companyChargesPaise - priorSummary.companyDuesSettledPaise);
+                // Never retroactively offset an existing cash booking with historical entries.
+                const cashWalletOffsetPaise = existingForBooking.length === 0
+                    ? Math.min(cashDueBeforeOffsetPaise, priorSummary.availableOnlineWithdrawalPaise)
+                    : 0;
                 allocation = {
                     ledgerMode,
                     isCash: true,
@@ -1361,7 +1406,9 @@ export const recordBookingCompletionLedger = async (
                     priorDueBeforePaise: 0,
                     priorDueOffsetPaise: 0,
                     onlinePayoutCreditedPaise: 0,
-                    companyPaidPaise: 0,
+                    cashDueBeforeOffsetPaise,
+                    cashWalletOffsetPaise,
+                    companyPaidPaise: cashWalletOffsetPaise,
                     allocatedAt: new Date().toISOString(),
                 };
             } else {
@@ -1478,6 +1525,29 @@ export const recordBookingCompletionLedger = async (
                         session
                     )
                 );
+            }
+            // Atomic, idempotent three-sided adjustment: reduce wallet, clear dues, record payment.
+            const walletOffset = Math.max(0, Number(allocation.cashWalletOffsetPaise || 0));
+            if (walletOffset > 0) {
+                for (const [suffix, bucket, direction] of [
+                    ['prior_due_offset_wallet', 'ONLINE_PAYOUT', 'DEBIT'],
+                    ['prior_due_offset_dues', 'COMPANY_DUES', 'CREDIT'],
+                    ['prior_due_offset_paid', 'SETTLEMENT_PAID', 'CREDIT'],
+                ]) {
+                    created.push(await insertLedgerEntryIdempotent({
+                        eventId: `${prefix}booking:${bookingId}:${suffix}`,
+                        ledgerMode, providerId, bookingId, serviceId, transactionRef: txRef,
+                        entryType: 'COMPANY_DUE_OFFSET_ONLINE', bucket, direction,
+                        amountPaise: walletOffset, createdBy: actorId,
+                        notes: 'Cash dues recovered from existing online payout balance',
+                        metadata: { ...baseMeta, kind: 'PRIOR_DUE_OFFSET', fundingSource: 'AVAILABLE_ONLINE_PAYOUT' },
+                    }, session));
+                }
+                await cancelOversizedActiveSettlements({
+                    providerId, ledgerMode,
+                    outstandingPaise: Math.max(0, allocation.cashDueBeforeOffsetPaise - walletOffset),
+                    session,
+                });
             }
         } else {
             // Online payment: record full customer payment ONCE, retain current charges, recover prior dues,
@@ -1772,12 +1842,12 @@ export const assertProviderCanAcceptNewBooking = async (providerId) => {
 };
 
 const buildOrderPayloadFromSettlement = (settlement) => ({
-    gateway: settlement.gateway,
-    gatewayOrderId: settlement.gatewayOrderId,
-    keyId:
-        settlement.gateway === 'RAZORPAY'
-            ? String(process.env.RAZORPAY_KEY_ID || '').trim()
-            : 'sandbox_public',
+    gateway: settlement.gateway || 'DIRECT_UPI',
+    gatewayOrderId: settlement.gatewayOrderId || settlement.settlementNumber,
+    upiVpa: settlement.upiVpa || '',
+    imageUrl: settlement.upiQrImageUrl || '',
+    utrNumber: settlement.utrNumber || '',
+    utrStatus: settlement.utrStatus || '',
     amountPaise: settlement.amountPaise,
     currency: settlement.currency || 'INR',
     ledgerMode: settlement.ledgerMode || 'LIVE',
@@ -1807,33 +1877,17 @@ const expireOverdueSettlementOrders = async ({ providerId, ledgerMode, session =
 };
 
 /**
- * Creates or reuses an active settlement order for the same reserved amount.
- * Never reduces dues on creation; never allows total reserved or paid settlements to exceed outstanding dues.
+ * Creates or reuses an active Direct UPI settlement QR request for outstanding LIVE dues.
+ * Fails closed with 503 UPI_NOT_CONFIGURED when `UPI_MERCHANT_VPA` is missing/invalid.
+ * Never reduces dues on creation; never allows overpayments.
  */
 export const createSettlementOrder = async ({
     providerId,
     amountPaise,
     idempotencyKey = '',
-    ledgerMode = 'LIVE',
 }) => {
-    const mode = normalizeLedgerMode(ledgerMode);
-    const rzCfg = getRazorpayConfig();
-    if (mode === 'TEST' && !rzCfg.isTestMode) {
-        const err = new Error(
-            'Official Razorpay Test credentials (rzp_test_*) are required for Test Mode settlements.'
-        );
-        err.statusCode = 503;
-        err.code = 'TEST_GATEWAY_NOT_CONFIGURED';
-        throw err;
-    }
-    if (mode === 'LIVE' && !rzCfg.isLiveMode) {
-        const err = new Error(
-            'Live Razorpay credentials (rzp_live_*) are not configured. Switch to Test Mode to settle using your official Razorpay Test keys.'
-        );
-        err.statusCode = 503;
-        err.code = 'LIVE_GATEWAY_NOT_CONFIGURED';
-        throw err;
-    }
+    const mode = 'LIVE';
+    requireUpiConfig();
 
     await reconcileProviderFinanceLedger(providerId, { ledgerMode: mode });
 
@@ -1964,33 +2018,28 @@ export const createSettlementOrder = async ({
             throw err;
         }
 
-        const settlementNumber = await allocateSequence(mode === 'TEST' ? 'TSTL' : 'STL');
-        const order = await createGatewayOrder({
+        const settlementNumber = await allocateSequence('STL');
+        const qr = await buildUpiQrPayload({
             amountPaise: requestedPaise,
-            currency: 'INR',
-            receipt: settlementNumber,
-            notes: {
-                providerId: String(providerId),
-                settlementNumber,
-                settlementType: isPartial ? 'PARTIAL' : 'FULL',
-                ledgerMode: mode,
-            },
-            ledgerMode: mode,
+            reference: settlementNumber,
+            note: `SkillNear Dues ${settlementNumber}`,
+            ttlSeconds: Math.floor(SETTLEMENT_ORDER_TTL_MS / 1000),
         });
 
-        const expiresAt = new Date(now.getTime() + SETTLEMENT_ORDER_TTL_MS);
         const docPayload = {
             settlementNumber,
             providerId: toObjectId(providerId),
             ledgerMode: mode,
             amountPaise: requestedPaise,
-            currency: order.currency || 'INR',
+            currency: 'INR',
             outstandingBeforePaise: outstanding,
             settlementType: isPartial ? 'PARTIAL' : 'FULL',
             status: 'CREATED',
-            gateway: order.gateway,
-            gatewayOrderId: order.gatewayOrderId,
-            expiresAt,
+            gateway: 'DIRECT_UPI',
+            gatewayOrderId: settlementNumber,
+            upiVpa: qr.upiVpa,
+            upiQrImageUrl: qr.imageUrl,
+            expiresAt: qr.expiresAt,
             ...(cleanKey ? { idempotencyKey: cleanKey } : {}),
         };
 
@@ -2099,6 +2148,9 @@ export const markSettlementFailedOrExpired = async ({ settlementId, status = 'FA
 
 const writeSettlementPaidLedgerEntries = async ({ settlement, receiptNumber, dueCreditPaise, actorId, session = null }) => {
     const mode = normalizeLedgerMode(settlement.ledgerMode);
+    if (mode === 'LIVE' && settlement.gateway === 'SANDBOX_SIGNED') {
+        throw new Error('Legacy sandbox settlement cannot credit the live ledger.');
+    }
     const prefix = eventIdPrefix(mode);
     const txRef = settlement.gatewayPaymentId || settlement.settlementNumber;
 
@@ -2142,26 +2194,197 @@ const writeSettlementPaidLedgerEntries = async ({ settlement, receiptNumber, due
 };
 
 /**
- * Verifies payment signature and atomically marks a settlement PAID exactly once.
- * Duplicate callbacks / webhooks are idempotent and never double-credit the ledger.
+ * Submits a provider's Direct UPI transfer UTR for an open settlement order.
+ * Keeps dues unchanged and status strictly PENDING until an admin verifies the bank receipt.
  */
-export const verifyAndFinalizeSettlement = async ({
-    providerId = null,
-    gatewayOrderId,
-    gatewayPaymentId,
-    gatewaySignature,
-    expectedAmountPaise = null,
-    expectedCurrency = '',
-    secretOverride,
-    skipSignatureCheck = false, // Strictly for audited admin MANUAL_RECONCILED or pre-verified webhook
+export const submitSettlementUtr = async ({
+    providerId,
+    settlementId,
+    utrNumber,
     actorId = null,
     io = null,
 }) => {
-    const query = { gatewayOrderId: String(gatewayOrderId || '').trim() };
-    if (providerId) query.providerId = toObjectId(providerId);
+    const cleanUtr = normalizeUtr(utrNumber);
+
+    const out = await runInFinanceTransaction(`utr:${cleanUtr}`, async (session) => {
+        const settlement = await applySession(ProviderSettlement.findById(settlementId), session);
+        if (!settlement || settlement.isDeleted) {
+            const err = new Error('Settlement order not found.');
+            err.statusCode = 404;
+            err.code = 'SETTLEMENT_NOT_FOUND';
+            throw err;
+        }
+        if (String(settlement.providerId) !== String(providerId)) {
+            const err = new Error('Not authorized to update this settlement order.');
+            err.statusCode = 403;
+            err.code = 'FORBIDDEN_ACTION';
+            throw err;
+        }
+        if (settlement.status === 'PAID') {
+            const err = new Error('This settlement order has already been verified and marked Paid.');
+            err.statusCode = 409;
+            err.code = 'ALREADY_PAID';
+            throw err;
+        }
+        if (['CANCELLED', 'EXPIRED'].includes(settlement.status)) {
+            const err = new Error(`Settlement order is ${settlement.status.toLowerCase()}. Create a new UPI QR request.`);
+            err.statusCode = 409;
+            err.code = `SETTLEMENT_${settlement.status}`;
+            throw err;
+        }
+        if (settlement.utrNumber === cleanUtr && settlement.utrStatus === 'PENDING_VERIFICATION') {
+            return { settlement, alreadySubmitted: true };
+        }
+
+        await assertUtrIsGloballyUnique(cleanUtr, {
+            excludeSettlementId: settlement._id,
+            session,
+        });
+
+        const now = new Date();
+        settlement.status = 'PENDING';
+        settlement.utrNumber = cleanUtr;
+        settlement.utrStatus = 'PENDING_VERIFICATION';
+        settlement.utrSubmittedAt = now;
+        settlement.utrSubmittedBy = actorId || providerId;
+        settlement.utrRejectionReason = '';
+        settlement.utrHistory = [
+            ...(Array.isArray(settlement.utrHistory) ? settlement.utrHistory : []),
+            {
+                utrNumber: cleanUtr,
+                status: 'PENDING_VERIFICATION',
+                submittedAt: now,
+                submittedBy: actorId || providerId,
+            },
+        ];
+
+        try {
+            if (session) {
+                await settlement.save({ session });
+            } else {
+                await settlement.save();
+            }
+        } catch (err) {
+            if (err?.code === 11000) {
+                const dupErr = new Error(
+                    'This UTR / transaction reference has already been submitted or verified for another payment.'
+                );
+                dupErr.statusCode = 409;
+                dupErr.code = 'DUPLICATE_UTR';
+                throw dupErr;
+            }
+            throw err;
+        }
+        return { settlement, alreadySubmitted: false };
+    });
+
+    if (io && !out.alreadySubmitted) {
+        io.to(String(providerId)).emit('settlementUpdated', {
+            providerId: String(providerId),
+            ledgerMode: 'LIVE',
+            settlementId: String(out.settlement._id),
+            utrStatus: 'PENDING_VERIFICATION',
+        });
+    }
+
+    return out;
+};
+
+/**
+ * Admin rejects a provider settlement UTR so the provider can submit a corrected reference.
+ */
+export const adminRejectSettlementUtr = async ({
+    settlementId,
+    actorId,
+    reason = '',
+    io = null,
+}) => {
+    const cleanReason = String(reason || '').trim().slice(0, 300);
+    if (cleanReason.length < 5) {
+        const err = new Error('Provide a rejection reason (minimum 5 characters).');
+        err.statusCode = 400;
+        err.code = 'REASON_REQUIRED';
+        throw err;
+    }
+
+    const settlement = await ProviderSettlement.findById(settlementId);
+    if (!settlement || settlement.isDeleted) {
+        const err = new Error('Settlement order not found.');
+        err.statusCode = 404;
+        err.code = 'SETTLEMENT_NOT_FOUND';
+        throw err;
+    }
+    if (settlement.status === 'PAID') {
+        const err = new Error('Paid settlements cannot be rejected.');
+        err.statusCode = 409;
+        err.code = 'ALREADY_PAID';
+        throw err;
+    }
+
+    const now = new Date();
+    const rejectedUtr = settlement.utrNumber || '';
+    const history = Array.isArray(settlement.utrHistory)
+        ? settlement.utrHistory.map((h) => ({ ...(h.toObject ? h.toObject() : h) }))
+        : [];
+    const lastIdx = [...history].reverse().findIndex((h) => h.utrNumber === rejectedUtr && h.status === 'PENDING_VERIFICATION');
+    if (lastIdx >= 0) {
+        const idx = history.length - 1 - lastIdx;
+        history[idx].status = 'REJECTED';
+        history[idx].reviewedAt = now;
+        history[idx].reviewedBy = actorId || null;
+        history[idx].reason = cleanReason;
+    }
+
+    settlement.status = 'CREATED';
+    settlement.utrHistory = history;
+    settlement.utrNumber = '';
+    settlement.utrStatus = 'REJECTED';
+    settlement.utrRejectionReason = cleanReason;
+    settlement.failureReason = cleanReason;
+    await settlement.save();
+
+    await recordBillingAudit({
+        action: 'SETTLEMENT_UTR_REJECTED',
+        entityType: 'PROVIDER_SETTLEMENT',
+        entityId: String(settlement._id),
+        actorId,
+        actorRole: 'admin',
+        reason: cleanReason,
+        metadata: { rejectedUtr, settlementNumber: settlement.settlementNumber },
+    });
+
+    if (io) {
+        io.to(String(settlement.providerId)).emit('settlementUpdated', {
+            providerId: String(settlement.providerId),
+            ledgerMode: 'LIVE',
+            settlementId: String(settlement._id),
+            utrStatus: 'REJECTED',
+        });
+    }
+
+    return { rejected: true, rejectedUtr, settlement };
+};
+
+/**
+ * Admin verifies a settlement payment (actual bank receipt confirmed via Direct UPI UTR)
+ * and atomically marks it PAID exactly once.
+ * Duplicate verification calls are idempotent and never double-credit the ledger.
+ */
+export const verifyAndFinalizeSettlement = async ({
+    settlementId = null,
+    gatewayOrderId = '',
+    gatewayPaymentId = '',
+    expectedAmountPaise = null,
+    expectedCurrency = '',
+    actorId = null,
+    io = null,
+}) => {
+    const query = settlementId
+        ? { _id: settlementId }
+        : { gatewayOrderId: String(gatewayOrderId || '').trim() };
 
     const existing = await ProviderSettlement.findOne(query);
-    if (!existing) {
+    if (!existing || existing.isDeleted) {
         const err = new Error('Settlement order not found.');
         err.statusCode = 404;
         err.code = 'SETTLEMENT_NOT_FOUND';
@@ -2169,19 +2392,19 @@ export const verifyAndFinalizeSettlement = async ({
     }
 
     const mode = normalizeLedgerMode(existing.ledgerMode);
-    if (existing.gateway === 'SANDBOX_SIGNED' && !skipSignatureCheck) {
-        const err = new Error('Legacy custom demo settlements can no longer be verified interactively. Create a new Razorpay order instead.');
+    if (mode !== 'LIVE' || existing.gateway === 'SANDBOX_SIGNED') {
+        const err = new Error('Historical test/sandbox settlements cannot be verified as live funds.');
         err.statusCode = 410;
-        err.code = 'LEGACY_DEMO_GATEWAY_REMOVED';
+        err.code = 'HISTORICAL_TEST_SETTLEMENT';
         throw err;
     }
 
     if (
         expectedAmountPaise !== null &&
         expectedAmountPaise !== undefined &&
-        Number(expectedAmountPaise) !== Number(existing.amountPaise)
+        Math.round(Number(expectedAmountPaise)) !== Number(existing.amountPaise)
     ) {
-        const err = new Error('Payment amount mismatch.');
+        const err = new Error('Verified bank receipt amount does not match settlement order amount.');
         err.statusCode = 400;
         err.code = 'PAYMENT_MISMATCH';
         throw err;
@@ -2196,32 +2419,12 @@ export const verifyAndFinalizeSettlement = async ({
         throw err;
     }
 
-    if (!skipSignatureCheck) {
-        const ok = verifyRazorpayPaymentSignature({
-            orderId: existing.gatewayOrderId,
-            paymentId: gatewayPaymentId,
-            signature: gatewaySignature,
-            secretOverride,
-        });
-        if (!ok) {
-            await ProviderSettlement.updateOne(
-                { _id: existing._id, status: { $in: ['CREATED', 'PENDING'] } },
-                { $set: { status: 'FAILED', failureReason: 'Invalid payment signature' } }
-            );
-            const err = new Error('Payment signature verification failed. Dues were not updated.');
-            err.statusCode = 400;
-            err.code = 'INVALID_SIGNATURE';
-            throw err;
-        }
-
-        const fetchedPayment = await fetchGatewayPayment(gatewayPaymentId);
-        assertRazorpayPaymentMatchesOrder({
-            payment: fetchedPayment,
-            expectedOrderId: existing.gatewayOrderId,
-            expectedAmountPaise: existing.amountPaise,
-            expectedCurrency: existing.currency || 'INR',
-        });
+    const cleanUtr = normalizeUtr(gatewayPaymentId || existing.utrNumber);
+    if (existing.status !== 'PAID') {
+        await assertUtrIsGloballyUnique(cleanUtr, { excludeSettlementId: existing._id });
     }
+
+    const skipSignatureCheck = true; // Direct UPI settlements are strictly verified by authorized admin bank check
 
     const txResult = await runInFinanceTransaction(`finance:${existing.providerId}:${mode}`, async (session) => {
         const latest = await applySession(ProviderSettlement.findById(existing._id), session);
@@ -2297,14 +2500,29 @@ export const verifyAndFinalizeSettlement = async ({
             ? ['CREATED', 'PENDING', 'FAILED', 'EXPIRED', 'CANCELLED']
             : ['CREATED', 'PENDING', 'FAILED'];
 
+        const updatedHistory = Array.isArray(latest.utrHistory)
+            ? latest.utrHistory.map((h) => ({ ...(h.toObject ? h.toObject() : h) }))
+            : [];
+        const matchIdx = [...updatedHistory].reverse().findIndex((h) => h.utrNumber === cleanUtr);
+        if (matchIdx >= 0) {
+            const idx = updatedHistory.length - 1 - matchIdx;
+            updatedHistory[idx].status = 'VERIFIED';
+            updatedHistory[idx].reviewedAt = now;
+            updatedHistory[idx].reviewedBy = actorId || latest.providerId;
+        }
+
         const updated = await applySession(
             ProviderSettlement.findOneAndUpdate(
                 { _id: latest._id, status: { $in: allowedFrom } },
                 {
                     $set: {
                         status: 'PAID',
-                        gatewayPaymentId: String(gatewayPaymentId || latest.gatewayPaymentId || '').trim(),
-                        gatewaySignature: String(gatewaySignature || ''),
+                        gatewayPaymentId: cleanUtr,
+                        utrNumber: cleanUtr,
+                        utrStatus: 'VERIFIED',
+                        utrRejectionReason: '',
+                        utrHistory: updatedHistory,
+                        gatewaySignature: '',
                         receiptNumber,
                         paidAt: now,
                         verifiedAt: now,
@@ -2497,16 +2715,9 @@ export const createAtomicWithdrawal = async ({
     method,
     details,
     idempotencyKey = '',
-    ledgerMode = 'LIVE',
     io = null,
 }) => {
-    const mode = normalizeLedgerMode(ledgerMode);
-    if (mode === 'TEST' && !getRazorpayConfig().isTestMode) {
-        const err = new Error('Official Razorpay Test credentials (rzp_test_*) are required for Test Mode withdrawals.');
-        err.statusCode = 503;
-        err.code = 'TEST_GATEWAY_NOT_CONFIGURED';
-        throw err;
-    }
+    const mode = 'LIVE';
 
     await reconcileProviderFinanceLedger(providerId, { ledgerMode: mode });
 
@@ -2959,6 +3170,7 @@ export const reconcileProviderFinanceLedger = async (
         const paidSettlements = await ProviderSettlement.find({
             providerId: pid,
             ...ledgerModeFilter(mode),
+            ...(mode === 'LIVE' ? { gateway: { $ne: 'SANDBOX_SIGNED' } } : {}),
             isDeleted: { $ne: true },
             status: 'PAID',
         }).lean();

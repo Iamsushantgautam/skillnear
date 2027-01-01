@@ -8,7 +8,6 @@ import {
   BadgeCheck,
   Wallet,
   Star,
-  Heart,
   Bell,
   MonitorSmartphone,
   HelpCircle,
@@ -63,7 +62,6 @@ import ProfileLoginDevicesSection from '../../components/dashboard/profile/Profi
 import NotificationSettingsPanel from '../../components/notifications/NotificationSettingsPanel';
 import ClearNotificationsButton from '../../components/notifications/ClearNotificationsButton';
 import DesktopReviewsTab from '../../components/dashboard/desktop/DesktopReviewsTab';
-import DesktopFavoritesTab from '../../components/dashboard/desktop/DesktopFavoritesTab';
 import MyShopListingsPanel from '../../components/shops/MyShopListingsPanel';
 import DesktopHelpTab from '../../components/dashboard/desktop/DesktopHelpTab';
 import BookingSupportChat from '../../components/support/BookingSupportChat';
@@ -88,7 +86,6 @@ const VALID_SECTIONS = new Set([
   'addresses',
   'payments',
   'reviews',
-  'favorites',
   'shops',
   'notifications',
   'devices',
@@ -115,7 +112,6 @@ const SECTION_META = {
   addresses: { title: 'Saved Addresses', desc: 'Manage the Lucknow addresses used at checkout.' },
   payments: { title: 'Payment History', desc: 'Completed bookings and recorded payments.' },
   reviews: { title: 'My Reviews', desc: 'Ratings and feedback submitted for completed bookings.' },
-  favorites: { title: 'Saved Services', desc: 'Bookmarked services from the SkillNear catalog.' },
   shops: { title: 'My Shop Listings', desc: 'Submit and track local shop listings for Nearby Shops.' },
   notifications: { title: 'Notifications', desc: 'Updates, alerts, and push preferences.' },
   devices: { title: 'Login Devices', desc: 'Devices signed in to your SkillNear account.' },
@@ -190,9 +186,6 @@ const AccountPage = ({ initialSection = 'overview' }) => {
   const [bookings, setBookings] = useState([]);
   const [bookingCounts, setBookingCounts] = useState(null);
   const [bookingsLoading, setBookingsLoading] = useState(true);
-
-  const [favorites, setFavorites] = useState([]);
-  const [favoritesLoading, setFavoritesLoading] = useState(false);
 
   const [myReviews, setMyReviews] = useState([]);
   const [reviewsLoading, setReviewsLoading] = useState(false);
@@ -362,18 +355,6 @@ const AccountPage = ({ initialSection = 'overview' }) => {
     return () => controller.abort();
   }, [user?.token, isRestrictedProviderView, shouldRedirectProviderToApp, isApprovedProvider, section, loadBookings, fetchNotifications]);
 
-  useEffect(() => {
-    if (!user?.token || isRestrictedProviderView || section !== 'favorites') return undefined;
-    const controller = new AbortController();
-    setFavoritesLoading(true);
-    api
-      .get('/api/users/favorites', { signal: controller.signal })
-      .then(({ data }) => setFavorites(Array.isArray(data) ? data : []))
-      .catch(() => { })
-      .finally(() => setFavoritesLoading(false));
-    return () => controller.abort();
-  }, [user?.token, isRestrictedProviderView, section]);
-
   const loadReviews = useCallback(async () => {
     if (!user?.token || isRestrictedProviderView) return;
     setReviewsLoading(true);
@@ -497,7 +478,6 @@ const AccountPage = ({ initialSection = 'overview' }) => {
     { key: 'addresses', label: 'Saved Addresses', to: CUSTOMER_ROUTES.ACCOUNT_ADDRESSES, icon: MapPin },
     { key: 'payments', label: 'Payment History', to: CUSTOMER_ROUTES.ACCOUNT_PAYMENTS, icon: CreditCard },
     { key: 'reviews', label: 'My Reviews', to: CUSTOMER_ROUTES.ACCOUNT_REVIEWS, icon: Star },
-    { key: 'favorites', label: 'Saved Services', to: CUSTOMER_ROUTES.ACCOUNT_FAVORITES, icon: Heart },
     { key: 'shops', label: 'My Shop Listings', to: CUSTOMER_ROUTES.ACCOUNT_SHOPS, icon: Store },
     {
       key: 'add-shop',
@@ -799,24 +779,6 @@ const AccountPage = ({ initialSection = 'overview' }) => {
               eyebrow="Account"
               title={meta.title}
               subtitle={meta.desc}
-            />
-          </div>
-        );
-
-      case 'favorites':
-        return (
-          <div className="dash-stack">
-            <header className="dash-page-header">
-              <div>
-                <p className="dash-eyebrow">Account</p>
-                <h1 className="dash-title">{meta.title}</h1>
-                <p className="dash-subtitle">{meta.desc}</p>
-              </div>
-            </header>
-            <DesktopFavoritesTab
-              favorites={favorites}
-              favoritesLoading={favoritesLoading}
-              navigate={navigate}
             />
           </div>
         );

@@ -276,6 +276,8 @@ function MainLayout() {
             <Route path="/become-a-provider" element={<ProtectedRoute><BecomeProviderPage /></ProtectedRoute>} />
             <Route path="/bookings" element={<ProtectedRoute><BookingsPage /></ProtectedRoute>} />
             <Route path="/account" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
+            <Route path="/account/favorites" element={<NotFound />} />
+            <Route path="/account/favorites/*" element={<NotFound />} />
             <Route path="/account/:section" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
             <Route path="/account/:section/:itemId" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
             <Route path="/cart" element={<LegacyCartRedirect />} />

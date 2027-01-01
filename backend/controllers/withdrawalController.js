@@ -24,19 +24,11 @@ export const createWithdrawalRequest = async (req, res) => {
         const amount = Number(req.body?.amount);
         const method = String(req.body?.method || req.body?.payoutMethodReference || 'Bank Transfer').trim();
         const details = String(req.body?.details || '').trim();
-        const ledgerMode = resolveServerLedgerMode();
+        const ledgerMode = 'LIVE';
         const idempotencyKey =
             typeof req.body?.idempotencyKey === 'string' && req.body.idempotencyKey.trim()
                 ? req.body.idempotencyKey.trim().slice(0, 128)
                 : '';
-
-        // A request is always created in the server-configured ledger; a client cannot choose it.
-        if (req.body?.expectedLedgerMode && req.body.expectedLedgerMode !== ledgerMode) {
-            return res.status(409).json({
-                code: 'LEDGER_MODE_CHANGED',
-                message: 'Payment environment changed. Refresh your earnings and try again.',
-            });
-        }
 
         const fieldErrors = collectErrors({
             amount: validateInrAmount(req.body?.amount, {
@@ -66,7 +58,6 @@ export const createWithdrawalRequest = async (req, res) => {
             method,
             details,
             idempotencyKey,
-            ledgerMode,
             io: req.io,
         });
 

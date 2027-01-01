@@ -129,8 +129,7 @@ app.use(
         verify: (req, _res, buf) => {
             if (
                 req.originalUrl &&
-                (req.originalUrl.startsWith('/api/billing/webhooks/') ||
-                    req.originalUrl.startsWith('/api/chat/webhooks/'))
+                req.originalUrl.startsWith('/api/chat/webhooks/')
             ) {
                 req.rawBody = buf.toString('utf8');
             }

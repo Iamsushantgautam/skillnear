@@ -12,6 +12,7 @@ const FinanceOverviewPage = () => {
   const { mode } = useFinanceMode();
   const navigate = useNavigate();
   const [overview, setOverview] = useState(null);
+  const [pendingUtrs, setPendingUtrs] = useState(null);
   const [anomalies, setAnomalies] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -24,6 +25,7 @@ const FinanceOverviewPage = () => {
         params: { mode, limit: 1 },
       });
       setOverview(data.overview || null);
+      setPendingUtrs(data.pendingUtrVerifications || null);
       setAnomalies(data.anomaliesSummary || null);
     } catch (err) {
       setError(formatAdminApiError(err, 'Could not load finance overview.'));
@@ -49,6 +51,43 @@ const FinanceOverviewPage = () => {
         <LoadingState label="Loading finance overview…" />
       ) : overview ? (
         <>
+          {(pendingUtrs?.totalCount || 0) > 0 && (
+            <section className="fin-anomalies" aria-label="Pending UPI UTR verifications">
+              <div className="fin-anomaly is-warning" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                <div>
+                  <strong>{pendingUtrs.totalCount} UPI UTR verification request{pendingUtrs.totalCount === 1 ? '' : 's'} awaiting manual review</strong>
+                  {pendingUtrs.bookingsCount > 0 && (
+                    <span> · {pendingUtrs.bookingsCount} booking{pendingUtrs.bookingsCount === 1 ? '' : 's'} ({formatInr(pendingUtrs.bookingsPaise)})</span>
+                  )}
+                  {pendingUtrs.settlementsCount > 0 && (
+                    <span> · {pendingUtrs.settlementsCount} settlement{pendingUtrs.settlementsCount === 1 ? '' : 's'} ({formatInr(pendingUtrs.settlementsPaise)})</span>
+                  )}
+                </div>
+                <div style={{ display: 'flex', gap: 12 }}>
+                  {pendingUtrs.bookingsCount > 0 && (
+                    <button
+                      type="button"
+                      className="fin-inline-link"
+                      style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontWeight: 700 }}
+                      onClick={() => navigate('/finance/payments?status=pending_verification')}
+                    >
+                      Verify booking UTRs →
+                    </button>
+                  )}
+                  {pendingUtrs.settlementsCount > 0 && (
+                    <button
+                      type="button"
+                      className="fin-inline-link"
+                      style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontWeight: 700 }}
+                      onClick={() => navigate('/finance/settlements?tab=orders&status=PENDING_VERIFICATION')}
+                    >
+                      Verify settlement UTRs →
+                    </button>
+                  )}
+                </div>
+              </div>
+            </section>
+          )}
           <section className="section-block" aria-label="Gross customer payment volume">
             <h2 className="fin-group-label">Gross customer payment volume (not company revenue)</h2>
             <FinanceSummaryGrid

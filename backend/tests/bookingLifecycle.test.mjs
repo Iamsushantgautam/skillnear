@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
     classifyBookingFinancialStatus,
     isStatusTransitionAllowed,
+    validateBookingTransition,
     safeDeleteBooking,
     archiveBookingWithAudit,
 } from '../services/bookingLifecycleService.js';
@@ -143,5 +144,41 @@ describe('bookingLifecycleService financial safety & state transitions', () => {
         assert.equal(afterReversal.netEarningsPaise, 0);
         assert.equal(afterReversal.outstandingDuePaise, 0);
         assert.equal(afterReversal.restriction.isBlocked, false);
+    });
+
+    it('keeps unpaid finished bookings in delivered (awaiting payment) until payment is confirmed', () => {
+        const unpaidFinish = validateBookingTransition({
+            fromStatus: 'in_progress',
+            toStatus: 'completed',
+            actorRole: 'provider',
+            hasAssignedProvider: true,
+            otpVerified: true,
+            isAssignedProvider: true,
+            paymentPaid: false,
+        });
+        assert.equal(unpaidFinish.ok, true);
+        assert.equal(unpaidFinish.resolvedStatus, 'delivered');
+
+        const paidPromotion = validateBookingTransition({
+            fromStatus: 'delivered',
+            toStatus: 'completed',
+            actorRole: 'admin',
+            hasAssignedProvider: true,
+            otpVerified: true,
+            paymentPaid: true,
+        });
+        assert.equal(paidPromotion.ok, true);
+        assert.equal(paidPromotion.resolvedStatus, 'completed');
+
+        const adminUnpaidOverride = validateBookingTransition({
+            fromStatus: 'delivered',
+            toStatus: 'completed',
+            actorRole: 'admin',
+            hasAssignedProvider: true,
+            otpVerified: true,
+            paymentPaid: false,
+        });
+        assert.equal(adminUnpaidOverride.ok, true);
+        assert.equal(adminUnpaidOverride.resolvedStatus, 'delivered');
     });
 });

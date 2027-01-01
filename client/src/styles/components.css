@@ -566,6 +566,10 @@
   background-color: var(--surface-primary);
   min-height: 36px;
   overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
 }
 
 .sn-stepper--lg {
@@ -581,6 +585,11 @@
   color: var(--color-accent);
   background-color: var(--surface-primary);
   font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: transform 120ms ease, background-color var(--duration-fast) var(--ease-standard);
 }
 
 .sn-stepper--lg .sn-stepper-btn {
@@ -588,8 +597,15 @@
   height: var(--touch-min);
 }
 
-.sn-stepper-btn:hover:not(:disabled) {
-  background-color: var(--color-accent-soft);
+@media (hover: hover) and (pointer: fine) {
+  .sn-stepper-btn:hover:not(:disabled) {
+    background-color: var(--color-accent-soft);
+  }
+}
+
+.sn-stepper-btn:active:not(:disabled) {
+  background-color: var(--surface-primary);
+  transform: scale(0.9);
 }
 
 .sn-stepper-val {
@@ -1105,7 +1121,12 @@ input.am-input.is-invalid {
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
-  transition: background-color var(--duration-fast) var(--ease-standard),
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: transform 120ms ease,
+    background-color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard);
 }
@@ -1125,13 +1146,15 @@ input.am-input.is-invalid {
   box-shadow: 0 2px 8px rgba(15, 15, 15, 0.14);
 }
 
-.sn-add-btn:hover:not(:disabled) {
-  background-color: var(--color-accent-soft);
-  border-color: var(--color-accent);
+@media (hover: hover) and (pointer: fine) {
+  .sn-add-btn:hover:not(:disabled) {
+    background-color: var(--color-accent-soft);
+    border-color: var(--color-accent);
+  }
 }
 
 .sn-add-btn:active:not(:disabled) {
-  transform: scale(0.94);
+  transform: scale(0.95);
 }
 
 .sn-add-btn:disabled {

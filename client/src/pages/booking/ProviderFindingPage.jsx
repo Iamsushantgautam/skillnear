@@ -307,10 +307,8 @@ const ProviderFindingPage = () => {
   const city = booking?.address?.city || 'Lucknow';
 
   const cancellationReasonText = String(booking?.cancellationReasonDisplay || '').trim();
-  const isDemoSettled =
-    booking?.isDemoPayment === true &&
-    String(booking?.demoPaymentStatus || '').toLowerCase() === 'paid';
   const isRealPaid = String(booking?.paymentStatus || '').toLowerCase() === 'paid';
+  const isUtrPending = String(booking?.utrStatus || '').toUpperCase() === 'PENDING_VERIFICATION' && !isRealPaid;
   const servicesSnapshot = useMemo(
     () => (booking ? buildBookingServicesSnapshot(booking) : null),
     [booking]
@@ -539,10 +537,10 @@ const ProviderFindingPage = () => {
                       <div className="pfind-pay-row__meta">
                         <span className="pfind-pay-row__label">Payment status</span>
                         <span className="pfind-pay-row__val">
-                          {isDemoSettled
-                            ? 'Paid'
-                            : isRealPaid
+                          {isRealPaid
                             ? `Paid${booking.paymentMode ? ` · ${booking.paymentMode}` : ''}`
+                            : isUtrPending
+                            ? `Pending Verification${booking.utrNumber ? ` · UTR ${booking.utrNumber}` : ''}`
                             : 'Payment Pending'}
                         </span>
                       </div>

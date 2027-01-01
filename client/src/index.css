@@ -16,6 +16,7 @@ body {
   overflow-x: clip;
   background-color: var(--bg-app);
   color: var(--text-primary);
+  -webkit-tap-highlight-color: transparent;
 }
 
 a,

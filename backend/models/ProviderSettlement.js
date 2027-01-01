@@ -56,10 +56,59 @@ const providerSettlementSchema = new mongoose.Schema(
             index: true,
         },
         gateway: {
-            // 'SANDBOX_SIGNED' retained strictly as a read-only enum value for historical records
+            // 'RAZORPAY' and 'SANDBOX_SIGNED' retained strictly read-only for historical audit documents
             type: String,
-            enum: ['RAZORPAY', 'SANDBOX_SIGNED', 'MANUAL_ADMIN'],
-            default: 'RAZORPAY',
+            enum: ['DIRECT_UPI', 'RAZORPAY', 'SANDBOX_SIGNED', 'MANUAL_ADMIN'],
+            default: 'DIRECT_UPI',
+        },
+        upiVpa: {
+            type: String,
+            trim: true,
+            default: '',
+        },
+        upiQrImageUrl: {
+            type: String,
+            default: '',
+        },
+        utrNumber: {
+            type: String,
+            trim: true,
+            uppercase: true,
+            default: '',
+        },
+        utrStatus: {
+            type: String,
+            enum: ['', 'PENDING_VERIFICATION', 'VERIFIED', 'REJECTED'],
+            default: '',
+        },
+        utrSubmittedAt: {
+            type: Date,
+            default: null,
+        },
+        utrSubmittedBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            default: null,
+        },
+        utrRejectionReason: {
+            type: String,
+            trim: true,
+            maxlength: 300,
+            default: '',
+        },
+        utrHistory: {
+            type: [
+                {
+                    utrNumber: { type: String, trim: true, uppercase: true, default: '' },
+                    status: { type: String, default: 'PENDING_VERIFICATION' },
+                    submittedAt: { type: Date, default: Date.now },
+                    submittedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+                    reviewedAt: { type: Date, default: null },
+                    reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+                    reason: { type: String, default: '' },
+                },
+            ],
+            default: [],
         },
         gatewayOrderId: {
             type: String,
@@ -188,6 +237,10 @@ providerSettlementSchema.index(
 providerSettlementSchema.index(
     { gatewayPaymentId: 1 },
     { unique: true, partialFilterExpression: { gatewayPaymentId: { $type: 'string' } } }
+);
+providerSettlementSchema.index(
+    { utrNumber: 1 },
+    { unique: true, partialFilterExpression: { utrNumber: { $type: 'string', $gt: '' } } }
 );
 providerSettlementSchema.index(
     { providerId: 1, idempotencyKey: 1 },

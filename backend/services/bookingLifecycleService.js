@@ -21,12 +21,6 @@ import {
     normalizeLedgerMode,
     runInFinanceTransaction,
 } from './settlementLedgerService.js';
-import {
-    closeRazorpayQrCode,
-    fetchGatewayPayment,
-    fetchGatewayPaymentRefunds,
-    refundGatewayPayment,
-} from './paymentGatewayService.js';
 import { revokeBookingChatAccess } from './streamChatService.js';
 
 const HEX_ID_RE = /^[a-f0-9]{24}$/i;
@@ -130,24 +124,34 @@ export const validateBookingTransition = ({
     actorRole = 'customer',
     hasAssignedProvider = false,
     otpVerified = false,
+    paymentPaid = false,
     isOwner = false,
     isAssignedProvider = false,
     viaOtpVerification = false,
 } = {}) => {
     const from = String(fromStatus || 'pending').toLowerCase();
     const rawTo = String(toStatus || '').trim().toLowerCase();
-    const resolvedStatus = rawTo === 'delivered' ? 'completed' : rawTo;
 
     if (!['pending', 'confirmed', 'in_progress', 'revision_requested', 'delivered', 'completed', 'cancelled'].includes(rawTo)) {
         return { ok: false, statusCode: 400, code: 'INVALID_STATUS', message: 'Invalid booking status.' };
     }
 
+    // Never mark a booking "completed" until payment is actually confirmed/paid.
+    // Finishing work while unpaid transitions to "delivered" (awaiting payment).
+    const isFinishTarget = rawTo === 'delivered' || rawTo === 'completed';
+    const resolvedStatus =
+        isFinishTarget && !paymentPaid && from !== 'completed'
+            ? 'delivered'
+            : rawTo === 'delivered' && paymentPaid
+            ? 'completed'
+            : rawTo;
+
     const isAdmin = actorRole === 'admin';
     let authorized = isAdmin;
     if (!authorized && isAssignedProvider) {
-        authorized = ['confirmed', 'in_progress', 'completed', 'cancelled'].includes(resolvedStatus);
+        authorized = ['confirmed', 'in_progress', 'delivered', 'completed', 'cancelled'].includes(resolvedStatus);
     } else if (!authorized && isOwner) {
-        authorized = ['completed', 'cancelled'].includes(resolvedStatus);
+        authorized = ['delivered', 'completed', 'cancelled'].includes(resolvedStatus);
     }
     if (!authorized) {
         return { ok: false, statusCode: 403, code: 'FORBIDDEN_ACTION', message: 'Not authorized to change to this status.' };
@@ -171,7 +175,7 @@ export const validateBookingTransition = ({
         };
     }
 
-    if (['in_progress', 'completed'].includes(resolvedStatus) && !hasAssignedProvider) {
+    if (['in_progress', 'delivered', 'completed'].includes(resolvedStatus) && !hasAssignedProvider) {
         return {
             ok: false,
             statusCode: 409,
@@ -189,7 +193,7 @@ export const validateBookingTransition = ({
         };
     }
 
-    if (resolvedStatus === 'completed' && !otpVerified) {
+    if (['delivered', 'completed'].includes(resolvedStatus) && !otpVerified) {
         return {
             ok: false,
             statusCode: 409,
@@ -455,14 +459,12 @@ const runInTransaction = async (fn) => {
 };
 
 /**
- * Single shared booking deletion & financial reversal workflow for BOTH Razorpay Test Mode
- * (`ledgerMode: 'TEST'`) and Live Mode (`ledgerMode: 'LIVE'`).
+ * Single shared booking deletion & financial reversal workflow.
  *
  * Guarantees:
- * - Blocks new payments & closes unpaid pending Razorpay QR orders where supported.
- * - For captured Razorpay online payments, checks existing refunds first (never refunds twice)
- *   and waits for a verified `processed` gateway refund before finalizing financial reversal.
- *   Pending refunds persist `deletionStatus: 'REFUND_PENDING'` and return HTTP `202`.
+ * - Blocks new payments & marks any pending QR orders expired.
+ * - For paid online bookings, requires an authorized refund reference confirmation
+ *   before finalizing reversal (no external payment gateway auto-refund dependency).
  * - Atomically soft-deletes the booking (`isDeleted: true`, `isArchived: true`, `deletionStatus: 'COMPLETED'`),
  *   deletes exclusive chat/review/notification/match-trace records, voids & hides linked invoices
  *   (`hiddenFromActive: true`), marks original + deterministic reversal `ProviderLedgerEntry` rows
@@ -474,7 +476,7 @@ export const deleteBookingWithFinancialCleanup = async ({
     actorId = null,
     actorRole = 'admin',
     reason = 'Admin booking deletion',
-    initiateRefund = true,
+    refundReference = '',
     verifiedRefundOverride = null,
     io = null,
 }) => {
@@ -542,24 +544,18 @@ export const deleteBookingWithFinancialCleanup = async ({
             );
         }
 
-        // Best-effort close any open unpaid Razorpay UPI QR order
+        // Refund tracking for paid online bookings (no automated payment gateway refunds)
+        let refundId = String(verifiedRefundOverride?.refundId || refundReference || booking.deletionRefundId || '').trim();
+        let refundStatus = String(verifiedRefundOverride?.status || (refundId ? 'processed' : booking.deletionRefundStatus || '')).toLowerCase();
+        let refundAmountPaise = Math.max(
+            0,
+            Math.round(Number(verifiedRefundOverride?.amountPaise || booking.deletionRefundAmountPaise || 0))
+        );
+
         const isPaidReal = String(booking.paymentStatus || '').toLowerCase() === 'paid';
         const isPaidTest = isTest && String(booking.demoPaymentStatus || '').toLowerCase() === 'paid';
-        if (booking.paymentQrOrderId && booking.paymentQrStatus === 'pending' && !isPaidReal && !isPaidTest) {
-            await closeRazorpayQrCode(booking.paymentQrOrderId).catch(() => {});
-        }
-
-        // Refund check strictly for captured Razorpay online payments (Test or Live)
-        let refundId = String(booking.deletionRefundId || '').trim();
-        let refundStatus = String(booking.deletionRefundStatus || '').trim();
-        let refundAmountPaise = Math.max(0, Math.round(Number(booking.deletionRefundAmountPaise || 0)));
-
-        const paymentId = String(booking.paymentGatewayPaymentId || '').trim();
-        const isCapturedRazorpayOnline =
-            !isCash &&
-            booking.paymentGateway === 'RAZORPAY' &&
-            Boolean(paymentId) &&
-            (isTest ? isPaidTest : isPaidReal);
+        const paymentId = String(booking.paymentReference || booking.paymentGatewayPaymentId || '').trim();
+        const isPaidOnline = !isCash && Boolean(paymentId) && (isTest ? isPaidTest : isPaidReal);
 
         const capturedPaise = Math.max(
             0,
@@ -575,276 +571,51 @@ export const deleteBookingWithFinancialCleanup = async ({
         );
         const existingRefundedPaise = Math.max(0, Math.round(Number(booking.refundedPaise || 0)));
 
-        if (verifiedRefundOverride && verifiedRefundOverride.refundId) {
-            refundId = String(verifiedRefundOverride.refundId).trim();
-            refundStatus = String(verifiedRefundOverride.status || 'processed').toLowerCase();
-            refundAmountPaise = Math.max(
-                0,
-                Math.round(Number(verifiedRefundOverride.amountPaise || capturedPaise))
+        if (isPaidOnline && refundStatus === 'failed') {
+            await Booking.updateOne(
+                { _id: booking._id },
+                {
+                    $set: {
+                        deletionStatus: 'REFUND_FAILED',
+                        deletionRefundId: refundId,
+                        deletionRefundStatus: 'failed',
+                        deletionRefundAmountPaise: refundAmountPaise || capturedPaise,
+                    },
+                }
             );
-            if (refundStatus === 'failed') {
-                await Booking.updateOne(
-                    { _id: booking._id },
-                    {
-                        $set: {
-                            deletionStatus: 'REFUND_FAILED',
-                            deletionRefundId: refundId,
-                            deletionRefundStatus: 'failed',
-                            deletionRefundAmountPaise: refundAmountPaise,
-                        },
-                    }
-                );
-                const err = new Error('Razorpay refund failed. Booking financial reversal was not finalized.');
-                err.statusCode = 502;
-                err.code = 'REFUND_FAILED';
-                throw err;
-            }
-            if (refundStatus !== 'processed') {
-                await Booking.updateOne(
-                    { _id: booking._id },
-                    {
-                        $set: {
-                            deletionStatus: 'REFUND_PENDING',
-                            deletionRefundId: refundId,
-                            deletionRefundStatus: refundStatus || 'pending',
-                            deletionRefundAmountPaise: refundAmountPaise,
-                        },
-                    }
-                );
-                return {
-                    completed: false,
-                    deleted: false,
-                    statusCode: 202,
-                    deletionStatus: 'REFUND_PENDING',
-                    bookingId: idStr,
-                    ledgerMode,
-                    refundId,
-                    refundStatus: refundStatus || 'pending',
-                    refundAmountPaise,
-                    message: 'Refund is pending verification from Razorpay. Deletion will finalize automatically once processed.',
-                };
-            }
-        } else if (isCapturedRazorpayOnline) {
-            if (
-                (existingRefundedPaise >= capturedPaise && capturedPaise > 0) ||
-                (!isTest && String(booking.paymentStatus || '').toLowerCase() === 'refunded') ||
-                (isTest && String(booking.demoPaymentStatus || '').toLowerCase() === 'refunded')
-            ) {
-                // Already refunded: NEVER refund twice!
-                refundStatus = 'processed';
-                refundAmountPaise = existingRefundedPaise || capturedPaise;
-            } else if (initiateRefund) {
-                let existingRefunds = [];
-                try {
-                    existingRefunds = await fetchGatewayPaymentRefunds(paymentId);
-                } catch (gwErr) {
-                    await Booking.updateOne(
-                        { _id: booking._id },
-                        {
-                            $set: {
-                                deletionStatus: 'REFUND_FAILED',
-                                deletionRefundStatus: 'verification_failed',
-                            },
-                        }
-                    );
-                    const err = new Error(
-                        gwErr?.message || 'Unable to verify existing refunds with Razorpay. Deletion paused safely.'
-                    );
-                    err.statusCode = 502;
-                    err.code = 'REFUND_VERIFICATION_FAILED';
-                    throw err;
-                }
-
-                const processedRefunds = existingRefunds.filter(
-                    (r) => String(r?.status || '').toLowerCase() === 'processed'
-                );
-                const pendingRefund =
-                    existingRefunds.find(
-                        (r) =>
-                            booking.deletionRefundId &&
-                            String(r?.id) === String(booking.deletionRefundId) &&
-                            String(r?.status || '').toLowerCase() === 'pending'
-                    ) ||
-                    existingRefunds.find(
-                        (r) => String(r?.status || '').toLowerCase() === 'pending'
-                    );
-                const processedSumPaise = processedRefunds.reduce(
-                    (acc, r) => acc + Math.max(0, Math.round(Number(r?.amount || 0))),
-                    0
-                );
-
-                if (pendingRefund) {
-                    const pId = String(pendingRefund.id || '');
-                    const pAmt = Math.max(0, Math.round(Number(pendingRefund.amount || capturedPaise)));
-                    await Booking.updateOne(
-                        { _id: booking._id },
-                        {
-                            $set: {
-                                deletionStatus: 'REFUND_PENDING',
-                                deletionRefundId: pId,
-                                deletionRefundStatus: 'pending',
-                                deletionRefundAmountPaise: pAmt,
-                                deletionReason: cleanReason,
-                                deletedBy: actorId,
-                            },
-                        }
-                    );
-                    await emitBookingSyncEvents({
-                        io,
-                        booking,
-                        eventName: 'bookingUpdate',
-                        extraPayload: { deletionStatus: 'REFUND_PENDING', deletionRefundId: pId },
-                    });
-                    return {
-                        completed: false,
-                        deleted: false,
-                        statusCode: 202,
+            const err = new Error('Refund verification failed. Booking financial reversal was not finalized.');
+            err.statusCode = 502;
+            err.code = 'REFUND_FAILED';
+            throw err;
+        }
+        if (isPaidOnline && refundStatus && refundStatus !== 'processed') {
+            await Booking.updateOne(
+                { _id: booking._id },
+                {
+                    $set: {
                         deletionStatus: 'REFUND_PENDING',
-                        bookingId: idStr,
-                        ledgerMode,
-                        refundId: pId,
-                        refundStatus: 'pending',
-                        refundAmountPaise: pAmt,
-                        message: 'Refund is pending verification from Razorpay. Deletion will finalize automatically once processed.',
-                    };
+                        deletionRefundId: refundId,
+                        deletionRefundStatus: refundStatus,
+                        deletionRefundAmountPaise: refundAmountPaise || capturedPaise,
+                    },
                 }
-
-                if (processedSumPaise >= capturedPaise && capturedPaise > 0) {
-                    const primary = processedRefunds[processedRefunds.length - 1];
-                    refundId = String(primary?.id || refundId || '');
-                    refundStatus = 'processed';
-                    refundAmountPaise = processedSumPaise;
-                } else {
-                    const remainingPaise = Math.max(0, capturedPaise - processedSumPaise);
-                    let fetchedPayment;
-                    try {
-                        fetchedPayment = await fetchGatewayPayment(paymentId);
-                    } catch (gwErr) {
-                        await Booking.updateOne(
-                            { _id: booking._id },
-                            {
-                                $set: {
-                                    deletionStatus: 'REFUND_FAILED',
-                                    deletionRefundStatus: 'fetch_failed',
-                                },
-                            }
-                        );
-                        const err = new Error(
-                            gwErr?.message || 'Could not verify payment status with Razorpay before refunding.'
-                        );
-                        err.statusCode = 502;
-                        err.code = 'REFUND_VERIFICATION_FAILED';
-                        throw err;
-                    }
-
-                    const livePayStatus = String(fetchedPayment?.status || '').toLowerCase();
-                    if (livePayStatus === 'refunded') {
-                        refundStatus = 'processed';
-                        refundAmountPaise =
-                            Math.max(0, Math.round(Number(fetchedPayment?.amount_refunded || 0))) ||
-                            processedSumPaise ||
-                            capturedPaise;
-                    } else if (livePayStatus === 'captured' && remainingPaise > 0) {
-                        let createdRefund;
-                        try {
-                            createdRefund = await refundGatewayPayment({
-                                paymentId,
-                                amountPaise: remainingPaise,
-                                receipt: `del-${idStr.slice(-16)}`,
-                                notes: {
-                                    bookingId: idStr,
-                                    serviceOrderId: String(booking.serviceOrderId || ''),
-                                    reason: 'admin_booking_deletion',
-                                    ledgerMode,
-                                },
-                            });
-                        } catch (rfErr) {
-                            await Booking.updateOne(
-                                { _id: booking._id },
-                                {
-                                    $set: {
-                                        deletionStatus: 'REFUND_FAILED',
-                                        deletionRefundStatus: 'failed',
-                                        deletionReason: cleanReason,
-                                        deletedBy: actorId,
-                                    },
-                                }
-                            );
-                            const err = new Error(
-                                rfErr?.message || 'Razorpay refund failed. Booking was NOT deleted.'
-                            );
-                            err.statusCode = rfErr?.statusCode || 502;
-                            err.code = rfErr?.code || 'REFUND_FAILED';
-                            throw err;
-                        }
-
-                        const createdStatus = String(createdRefund?.status || 'pending').toLowerCase();
-                        const createdId = String(createdRefund?.refundId || createdRefund?.id || '');
-                        const createdAmt = Math.max(
-                            0,
-                            Math.round(Number(createdRefund?.amountPaise ?? createdRefund?.amount ?? remainingPaise))
-                        );
-
-                        if (createdStatus === 'failed') {
-                            await Booking.updateOne(
-                                { _id: booking._id },
-                                {
-                                    $set: {
-                                        deletionStatus: 'REFUND_FAILED',
-                                        deletionRefundId: createdId,
-                                        deletionRefundStatus: 'failed',
-                                        deletionRefundAmountPaise: createdAmt,
-                                        deletionReason: cleanReason,
-                                        deletedBy: actorId,
-                                    },
-                                }
-                            );
-                            const err = new Error('Razorpay reported refund failure. Booking was NOT deleted.');
-                            err.statusCode = 502;
-                            err.code = 'REFUND_FAILED';
-                            throw err;
-                        }
-
-                        if (createdStatus !== 'processed') {
-                            await Booking.updateOne(
-                                { _id: booking._id },
-                                {
-                                    $set: {
-                                        deletionStatus: 'REFUND_PENDING',
-                                        deletionRefundId: createdId,
-                                        deletionRefundStatus: createdStatus,
-                                        deletionRefundAmountPaise: createdAmt,
-                                        deletionReason: cleanReason,
-                                        deletedBy: actorId,
-                                    },
-                                }
-                            );
-                            await emitBookingSyncEvents({
-                                io,
-                                booking,
-                                eventName: 'bookingUpdate',
-                                extraPayload: { deletionStatus: 'REFUND_PENDING', deletionRefundId: createdId },
-                            });
-                            return {
-                                completed: false,
-                                deleted: false,
-                                statusCode: 202,
-                                deletionStatus: 'REFUND_PENDING',
-                                bookingId: idStr,
-                                ledgerMode,
-                                refundId: createdId,
-                                refundStatus: createdStatus,
-                                refundAmountPaise: createdAmt,
-                                message: 'Refund initiated and pending verification from Razorpay. Deletion will finalize automatically once processed.',
-                            };
-                        }
-
-                        refundId = createdId;
-                        refundStatus = 'processed';
-                        refundAmountPaise = processedSumPaise + createdAmt;
-                    }
-                }
-            }
+            );
+            return {
+                completed: false,
+                deleted: false,
+                statusCode: 202,
+                deletionStatus: 'REFUND_PENDING',
+                bookingId: idStr,
+                ledgerMode,
+                refundId,
+                refundStatus,
+                refundAmountPaise: refundAmountPaise || capturedPaise,
+                message: 'Refund is pending verification. Deletion can be finalized once confirmed.',
+            };
+        }
+        if (isPaidOnline && (existingRefundedPaise >= capturedPaise || refundId)) {
+            refundStatus = 'processed';
+            refundAmountPaise = refundAmountPaise || existingRefundedPaise || capturedPaise;
         }
 
         // Atomic financial cleanup & reversal (serialized per provider + ledgerMode)

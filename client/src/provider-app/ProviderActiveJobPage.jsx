@@ -113,7 +113,7 @@ const ProviderActiveJobPage = ({
       await api.put(`/api/bookings/${booking._id}/status`, {
         status: 'completed',
       });
-      toast.success('Service completed. Collect payment below to settle.');
+      toast.success('Service finished. Collect payment below to complete this booking.');
       setShowEndSheet(false);
       await loadBooking();
       onChanged?.();
@@ -275,7 +275,7 @@ const ProviderActiveJobPage = ({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Complete service"
+          aria-label="Finish service and collect payment"
           style={{
             position: 'fixed',
             inset: 0,
@@ -288,9 +288,9 @@ const ProviderActiveJobPage = ({
           }}
         >
           <div className="pa-card" style={{ width: '100%', maxWidth: 460 }}>
-            <h3 style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>Complete this service?</h3>
+            <h3 style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>Finish service &amp; collect payment?</h3>
             <p style={{ margin: 0, fontSize: 13, color: '#545454' }}>
-              After completing the job, you can collect payment via Cash or Online UPI QR.
+              After finishing the job, collect payment via Cash or Online UPI QR. The booking will be marked Completed once payment is confirmed.
             </p>
             <button
               type="button"
@@ -298,7 +298,7 @@ const ProviderActiveJobPage = ({
               disabled={busyAction || !networkOnline}
               onClick={handleEndService}
             >
-              {busyAction ? 'Completing…' : 'Mark Service Completed'}
+              {busyAction ? 'Finishing…' : 'Finish & Collect Payment'}
             </button>
             <button
               type="button"

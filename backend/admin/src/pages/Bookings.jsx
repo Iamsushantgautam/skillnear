@@ -4,12 +4,15 @@ import { formatAdminApiError } from '../utils/adminErrors';
 import { formatBookingDate, formatDateTime, computeDisplayDuration } from '../utils/istTime';
 import { resolveItemLeafName, resolveItemCategory } from '../../../utils/itemName';
 import useAuthStore from '../store/useAuthStore';
-import { Search, Calendar, Trash2, Edit, Save, MessageSquare, Archive, AlertTriangle } from 'lucide-react';
+import { Search, Calendar, Trash2, Edit, Save, MessageSquare, Archive, AlertTriangle, ShieldCheck } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import Button from '../components/Button';
 import Dropdown from '../components/Dropdown';
 import Avatar from '../components/Avatar';
-import StatusBadge from '../components/StatusBadge';
+import StatusBadge, {
+  getBookingStatusBadge,
+  isBookingPaymentConfirmed,
+} from '../components/StatusBadge';
 import Modal from '../components/Modal';
 import { LoadingState, EmptyState, ErrorBanner } from '../components/Feedback';
 import { LoadingBoundary, SkeletonTableRows } from '../components/Skeleton';
@@ -19,7 +22,7 @@ const STATUS_TABS = [
   { key: 'pending', label: 'Pending' },
   { key: 'confirmed', label: 'Confirmed' },
   { key: 'in_progress', label: 'In progress' },
-  { key: 'delivered', label: 'Delivered' },
+  { key: 'delivered', label: 'Awaiting payment' },
   { key: 'completed', label: 'Completed' },
   { key: 'cancelled', label: 'Cancelled' },
   { key: 'archived', label: 'Archived' },
@@ -73,6 +76,62 @@ const Bookings = () => {
   const [bulkReason, setBulkReason] = useState('');
   const [bulkSubmitting, setBulkSubmitting] = useState(false);
   const [bulkSummary, setBulkSummary] = useState(null);
+  const [utrModal, setUtrModal] = useState(null);
+  const [utrBankConfirmed, setUtrBankConfirmed] = useState(false);
+  const [utrRejectReason, setUtrRejectReason] = useState('');
+  const [utrBusy, setUtrBusy] = useState(false);
+  const [utrError, setUtrError] = useState('');
+
+  const handleVerifyBookingUtr = async () => {
+    if (!utrModal || utrBusy) return;
+    if (!utrBankConfirmed) {
+      setUtrError('Confirm that you checked the actual bank credit and exact amount.');
+      return;
+    }
+    setUtrBusy(true);
+    setUtrError('');
+    try {
+      const amountPaise = Number(utrModal.totalPricePaise) > 0
+        ? Math.round(Number(utrModal.totalPricePaise))
+        : Math.round(Number(utrModal.totalPrice || 0) * 100);
+      await api.post(`/api/admin/billing/bookings/${utrModal._id}/verify-utr`, {
+        bankReceiptConfirmed: true,
+        utrNumber: utrModal.utrNumber,
+        verifiedAmountPaise: amountPaise,
+      });
+      setActionNotice(`Direct UPI payment verified for UTR ${utrModal.utrNumber} and marked Paid.`);
+      setUtrModal(null);
+      setUtrBankConfirmed(false);
+      await fetchBookings();
+    } catch (err) {
+      setUtrError(formatAdminApiError(err, 'Could not verify UTR.'));
+    } finally {
+      setUtrBusy(false);
+    }
+  };
+
+  const handleRejectBookingUtr = async () => {
+    if (!utrModal || utrBusy) return;
+    if (utrRejectReason.trim().length < 5) {
+      setUtrError('Enter a rejection reason (min 5 characters).');
+      return;
+    }
+    setUtrBusy(true);
+    setUtrError('');
+    try {
+      await api.post(`/api/admin/billing/bookings/${utrModal._id}/reject-utr`, {
+        reason: utrRejectReason.trim(),
+      });
+      setActionNotice(`UTR ${utrModal.utrNumber} rejected. Customer/provider can submit a corrected reference.`);
+      setUtrModal(null);
+      setUtrRejectReason('');
+      await fetchBookings();
+    } catch (err) {
+      setUtrError(formatAdminApiError(err, 'Could not reject UTR.'));
+    } finally {
+      setUtrBusy(false);
+    }
+  };
   const [editForm, setEditForm] = useState({
     date: '',
     timeSlot: '',
@@ -133,7 +192,7 @@ const Bookings = () => {
       if (status === 202 || data?.deletionStatus === 'REFUND_PENDING') {
         setActionNotice(
           data?.message ||
-            'Refund pending verification — deletion will finalize automatically once Razorpay processes the refund.'
+            'Refund pending verification — deletion will finalize automatically once confirmed.'
         );
       } else {
         setActionNotice(data?.message || 'Booking deleted and linked financial effects reversed.');
@@ -219,6 +278,16 @@ const Bookings = () => {
         ? archivedBookings
         : activeTab === 'all'
         ? activeBookings
+        : activeTab === 'delivered'
+        ? activeBookings.filter(
+            (b) =>
+              b.status === 'delivered' ||
+              (b.status === 'completed' && !isBookingPaymentConfirmed(b))
+          )
+        : activeTab === 'completed'
+        ? activeBookings.filter(
+            (b) => b.status === 'completed' && isBookingPaymentConfirmed(b)
+          )
         : activeBookings.filter((b) => b.status === activeTab);
     if (searchTerm.trim()) {
       const q = searchTerm.toLowerCase();
@@ -409,7 +478,11 @@ const Bookings = () => {
         <div className="metric-item">
           <span className="metric-item__label">Completed</span>
           <span className="metric-item__value metric-item__value--success">
-            {loading ? '—' : activeBookings.filter((b) => b.status === 'completed').length}
+            {loading
+              ? '—'
+              : activeBookings.filter(
+                  (b) => b.status === 'completed' && isBookingPaymentConfirmed(b)
+                ).length}
           </span>
         </div>
       </section>
@@ -632,7 +705,9 @@ const Bookings = () => {
                           return (
                             <span className="entity-cell__sub">
                               Started {formatDateTime(startAt)}
-                              {endAt ? ` · Completed ${formatDateTime(endAt)}` : ''}
+                              {endAt
+                                ? ` · ${isBookingPaymentConfirmed(b) ? 'Completed' : 'Finished'} ${formatDateTime(endAt)}`
+                                : ''}
                               {dur ? ` · ${dur.label}` : ''}
                             </span>
                           );
@@ -644,16 +719,18 @@ const Bookings = () => {
                         <span className="num text-strong">₹{(b.totalPrice || 0).toLocaleString('en-IN')}</span>
                         <span className="entity-cell__sub">
                           {b.isDemoPayment && b.demoPaymentStatus === 'paid'
-                            ? 'Demo Verified (Test)'
+                            ? 'Historical Test'
                             : b.paymentStatus === 'paid'
                             ? `Paid · ${b.paymentMode || b.paymentMethod || 'Recorded'}`
+                            : b.utrStatus === 'PENDING_VERIFICATION'
+                            ? `Pending Verification${b.utrNumber ? ` · UTR ${b.utrNumber}` : ''}`
                             : 'Payment Pending'}
                         </span>
                       </div>
                     </td>
                     <td data-label="Status">
                       <div className="entity-cell__text" style={{ gap: 4 }}>
-                        <StatusBadge status={b.status} />
+                        <StatusBadge {...getBookingStatusBadge(b)} />
                         {b.deletionStatus === 'REFUND_PENDING' && (
                           <span style={{ fontSize: 11, fontWeight: 600, color: '#92400e' }}>
                             Refund Pending
@@ -668,6 +745,22 @@ const Bookings = () => {
                     </td>
                     <td data-label="Actions" className="is-right">
                       <div className="row-actions">
+                        {!b.isArchived && b.paymentStatus !== 'paid' && b.utrStatus === 'PENDING_VERIFICATION' && b.utrNumber && (
+                          <Button
+                            size="sm"
+                            variant="primary"
+                            title="Verify or reject submitted UPI UTR"
+                            onClick={() => {
+                              setUtrModal(b);
+                              setUtrBankConfirmed(false);
+                              setUtrRejectReason('');
+                              setUtrError('');
+                            }}
+                            icon={<ShieldCheck size={14} strokeWidth={1.6} />}
+                          >
+                            Verify UTR
+                          </Button>
+                        )}
                         <Button
                           variant="icon"
                           title="View order chat"
@@ -822,7 +915,7 @@ const Bookings = () => {
                     { value: 'pending', label: 'Pending' },
                     { value: 'confirmed', label: 'Confirmed' },
                     { value: 'in_progress', label: 'In progress' },
-                    { value: 'delivered', label: 'Delivered' },
+                    { value: 'delivered', label: 'Awaiting payment' },
                     { value: 'completed', label: 'Completed' },
                     { value: 'cancelled', label: 'Cancelled' },
                     { value: 'revision_requested', label: 'Revision requested' },
@@ -1003,7 +1096,7 @@ const Bookings = () => {
               <p style={{ margin: 0, color: '#333333' }}>
                 {actionModal.deps.canHardDelete
                   ? 'Deleting removes this booking from active views along with its exclusive messages, reviews, and notifications, and writes an audit record.'
-                  : 'Delete & Reverse initiates/verifies a Razorpay refund for captured online payments (never double-refunds), hides linked ledger/invoice entries from active views, and reverses only this booking’s earnings and dues. Pending refunds remain visible until verified.'}
+                  : 'Delete & Reverse hides linked ledger/invoice entries from active views and reverses only this booking’s earnings and dues. Pending refunds remain visible until verified.'}
               </p>
 
               <div
@@ -1115,10 +1208,9 @@ const Bookings = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, fontSize: 13 }}>
             <p style={{ margin: 0, color: '#333333' }}>
               Each selected booking will go through the unified Delete &amp; Reverse workflow:
-              unpaid QR orders are closed, captured Razorpay payments trigger/verify a refund
-              (never double-refunding), linked invoices and ledger entries are hidden from active
-              views, and financial effects are reversed atomically. Bookings with pending refunds
-              remain visible until Razorpay confirms completion.
+              pending QR orders are expired, linked invoices and ledger entries are hidden from
+              active views, and financial effects are reversed atomically. Bookings with pending
+              refunds remain visible until confirmed.
             </p>
 
             <div className="form-field">
@@ -1156,6 +1248,75 @@ const Bookings = () => {
               >
                 Delete {selectedIds.size} booking{selectedIds.size === 1 ? '' : 's'}
               </Button>
+            </div>
+          </div>
+        </Modal>
+      )}
+      {utrModal && (
+        <Modal
+          title="Verify Direct UPI Payment"
+          size="md"
+          onClose={() => !utrBusy && setUtrModal(null)}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, fontSize: 13 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, padding: 12, borderRadius: 8, border: '1px solid var(--color-rule)', background: '#f7f7f7' }}>
+              <div>
+                <div className="entity-cell__sub">Booking / Order</div>
+                <strong className="mono">{utrModal.serviceOrderId || String(utrModal._id).slice(-8).toUpperCase()}</strong>
+              </div>
+              <div>
+                <div className="entity-cell__sub">Expected Amount</div>
+                <strong className="num">₹{(Number(utrModal.totalPrice || 0)).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
+              </div>
+              <div>
+                <div className="entity-cell__sub">Submitted UTR</div>
+                <strong className="mono">{utrModal.utrNumber}</strong>
+              </div>
+              <div>
+                <div className="entity-cell__sub">Payee UPI ID</div>
+                <strong className="mono">{utrModal.upiVpa || '—'}</strong>
+              </div>
+            </div>
+
+            <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13 }}>
+              <input
+                type="checkbox"
+                checked={utrBankConfirmed}
+                onChange={(e) => { setUtrBankConfirmed(e.target.checked); if (utrError) setUtrError(''); }}
+              />
+              <span>
+                I confirm that I verified receipt of{' '}
+                <strong>₹{(Number(utrModal.totalPrice || 0)).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>{' '}
+                for UTR <strong className="mono">{utrModal.utrNumber}</strong> in the company bank statement.
+              </span>
+            </label>
+
+            <div className="form-field">
+              <label htmlFor="bk-utr-reject-reason" className="form-label">Rejection reason (only if rejecting)</label>
+              <input
+                id="bk-utr-reject-reason"
+                type="text"
+                className="input-field"
+                placeholder="e.g. UTR not found in bank statement"
+                value={utrRejectReason}
+                onChange={(e) => { setUtrRejectReason(e.target.value); if (utrError) setUtrError(''); }}
+              />
+            </div>
+
+            {utrError && <ErrorBanner message={utrError} />}
+
+            <div className="modal-actions" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
+              <Button variant="danger" loading={utrBusy} disabled={utrBusy} onClick={handleRejectBookingUtr}>
+                Reject UTR
+              </Button>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <Button variant="ghost" disabled={utrBusy} onClick={() => setUtrModal(null)}>
+                  Cancel
+                </Button>
+                <Button variant="primary" loading={utrBusy} disabled={utrBusy || !utrBankConfirmed} onClick={handleVerifyBookingUtr}>
+                  Approve &amp; Mark Paid
+                </Button>
+              </div>
             </div>
           </div>
         </Modal>

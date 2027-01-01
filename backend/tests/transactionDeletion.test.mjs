@@ -10,7 +10,6 @@ import BillingAuditLog from '../models/BillingAuditLog.js';
 import Booking from '../models/Booking.js';
 import Notification from '../models/Notification.js';
 import PushSubscription from '../models/PushSubscription.js';
-import { setRazorpayClientOverride } from '../services/paymentGatewayService.js';
 import {
     getProviderFinancialSummary,
     reconcileProviderFinanceLedger,
@@ -169,7 +168,6 @@ const withStore = async (fn) => {
 
         await fn(stores);
     } finally {
-        setRazorpayClientOverride(null);
         for (const [, [model, name, orig]] of origs) model[name] = orig;
     }
 };
@@ -256,11 +254,11 @@ describe('Admin non-booking transaction deletion & linked financial cleanup', ()
         });
     });
 
-    test('Razorpay PAID settlement with initiateRefund handles pending/failed safely and reverses on processed refund', async () => {
+    test('PAID settlement deletion requires verified bank refund reference and reverses ledger atomically', async () => {
         await withStore(async (stores) => {
             const adminId = makeId();
             const providerId = makeId();
-            const s = { _id: makeId(), settlementNumber: 'STL-RZP-1', providerId, ledgerMode: 'LIVE', amountPaise: 20000, status: 'PAID', gateway: 'RAZORPAY', gatewayPaymentId: 'pay_rzp_1', isDeleted: false };
+            const s = { _id: makeId(), settlementNumber: 'STL-UPI-1', providerId, ledgerMode: 'LIVE', amountPaise: 20000, status: 'PAID', gateway: 'DIRECT_UPI', gatewayPaymentId: '412345678901', isDeleted: false };
             stores.settlements.push(s);
             stores.ledger.push(
                 { _id: makeId(), eventId: 'b:due', ledgerMode: 'LIVE', providerId, entryType: 'COMPANY_DUE_ACCRUED', bucket: 'COMPANY_DUES', direction: 'DEBIT', amountPaise: 20000 },
@@ -268,28 +266,14 @@ describe('Admin non-booking transaction deletion & linked financial cleanup', ()
                 { _id: makeId(), eventId: `settlement:${s._id}:paid_bucket`, ledgerMode: 'LIVE', providerId, settlementId: s._id, entryType: 'SETTLEMENT_PAYMENT_VERIFIED', bucket: 'SETTLEMENT_PAID', direction: 'CREDIT', amountPaise: 20000 }
             );
 
-            // Pending refund MUST abort reversal with 202
-            setRazorpayClientOverride({
-                payments: {
-                    fetchMultipleRefund: async () => ({ items: [] }),
-                    refund: async () => ({ id: 'rfnd_pend', status: 'pending', amount: 20000 }),
-                },
-            });
             await assert.rejects(
-                () => deleteNonBookingTransaction({ sourceType: 'SETTLEMENT', id: s._id, actorId: adminId, confirmationMode: 'VERIFIED_REFUND', initiateRefund: true, reason: 'Duplicate Razorpay payment' }),
-                (err) => err.code === 'REFUND_PENDING' && err.statusCode === 202
+                () => deleteNonBookingTransaction({ sourceType: 'SETTLEMENT', id: s._id, actorId: adminId, confirmationMode: 'VERIFIED_REFUND', reason: 'Duplicate UPI settlement transfer' }),
+                (err) => err.code === 'REFUND_REFERENCE_REQUIRED' && err.statusCode === 400
             );
             assert.equal(s.isDeleted, false);
 
-            // Processed refund reverses atomically
-            setRazorpayClientOverride({
-                payments: {
-                    fetchMultipleRefund: async () => ({ items: [{ id: 'rfnd_ok', status: 'processed', amount: 20000 }] }),
-                    refund: async () => { throw new Error('Should not refund twice'); },
-                },
-            });
-            const ok = await deleteNonBookingTransaction({ sourceType: 'SETTLEMENT', id: s._id, actorId: adminId, confirmationMode: 'VERIFIED_REFUND', initiateRefund: true, reason: 'Verified processed Razorpay refund' });
-            assert.equal(ok.gatewayRefundId, 'rfnd_ok');
+            const ok = await deleteNonBookingTransaction({ sourceType: 'SETTLEMENT', id: s._id, actorId: adminId, confirmationMode: 'VERIFIED_REFUND', externalReference: '499988887777', reason: 'Verified bank refund of duplicate UPI transfer' });
+            assert.equal(ok.deleted, true);
             assert.equal(ok.summary.outstandingDuePaise, 20000);
             assert.equal(ok.summary.companyAmountReceivedPaise, 0);
         });

@@ -341,8 +341,8 @@ const BillingRulesSettingsPage = () => {
           <h2 className="section-heading__title">Default rates &amp; settlement limits</h2>
           <span className="section-heading__meta">
             {gatewayStatus?.configured
-              ? `Gateway: Razorpay ${gatewayStatus.mode}${gatewayStatus.webhookConfigured ? ' (webhook ready)' : ' (webhook secret missing)'}`
-              : 'Gateway not configured'}
+              ? `Direct UPI configured: ${gatewayStatus.merchantVpa}`
+              : 'Direct UPI not configured (set UPI_MERCHANT_VPA)'}
           </span>
         </div>
         {!settings.isRateConfigComplete && (

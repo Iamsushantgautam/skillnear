@@ -8,7 +8,7 @@ import useAuthStore from '../store/useAuthStore';
 import PageHeader from '../components/PageHeader';
 import Button from '../components/Button';
 import Avatar from '../components/Avatar';
-import StatusBadge from '../components/StatusBadge';
+import StatusBadge, { getBookingStatusBadge } from '../components/StatusBadge';
 import { EmptyState, ErrorBanner } from '../components/Feedback';
 import { LoadingBoundary, SkeletonMetricStrip, SkeletonTableRows } from '../components/Skeleton';
 
@@ -256,7 +256,7 @@ const Dashboard = () => {
                           {formatDateTime(b.createdAt)}
                         </td>
                         <td data-label="Status" className="is-right">
-                          <StatusBadge status={b.status} />
+                          <StatusBadge {...getBookingStatusBadge(b)} />
                         </td>
                       </tr>
                     ))}

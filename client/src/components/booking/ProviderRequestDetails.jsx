@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Calendar, Clock, MapPin, Phone, MessageSquare, Navigation, User } from 'lucide-react';
 import Button from '../ui/Button';
 import { BookingStatusText } from './BookingStatusText';
 import { formatMoney } from '../../utils/serviceOptions';
-import { resolveProviderJobDetailAmounts } from '../../utils/bookingStatus';
+import {
+  resolveBookingCategoryImage,
+  resolveProviderJobDetailAmounts,
+} from '../../utils/bookingStatus';
 import { resolveItemLeafName } from '../../utils/itemName';
-import { getBookingItemImageSource } from '../../utils/serviceImages';
-import ServiceItemImage from '../ui/ServiceItemImage';
 import { formatBookingDate, formatHoursMinutes } from '../../utils/bookingTime';
 import { getServiceOrderId } from '../../utils/bookingIds';
 import { openExternalUrl } from '../../utils/url';
@@ -30,6 +31,8 @@ const ProviderRequestDetails = ({
   chatUnreadCount = 0,
   footer = null,
 }) => {
+  const [failedCatImg, setFailedCatImg] = useState('');
+
   if (!booking) return null;
 
   const rawStatus = String(booking.status || 'pending').toLowerCase();
@@ -50,7 +53,9 @@ const ProviderRequestDetails = ({
     booking.serviceTitleSnapshot ||
     'Service Request';
   const items = Array.isArray(booking.items) ? booking.items : [];
-  const imageSource = getBookingItemImageSource(booking);
+  const rawCategoryImage = resolveBookingCategoryImage(booking);
+  const categoryImage =
+    rawCategoryImage && rawCategoryImage !== failedCatImg ? rawCategoryImage : '';
 
   const publicServiceId = booking.serviceId || getServiceOrderId(booking);
 
@@ -116,13 +121,16 @@ const ProviderRequestDetails = ({
       {/* Header: Category, Unique 16-digit ID, Status, Mode */}
       <header className="bs-prov-head">
         <div className="bs-prov-head__left">
-          <ServiceItemImage
-            item={imageSource}
-            alt={categoryName}
-            width={48}
-            height={48}
-            className="bs-prov-img"
-          />
+          {categoryImage && (
+            <img
+              src={categoryImage}
+              alt={categoryName}
+              width={48}
+              height={48}
+              className="bs-prov-img"
+              onError={() => setFailedCatImg(categoryImage)}
+            />
+          )}
           <div style={{ minWidth: 0 }}>
             <h1 className="bs-prov-title">{categoryName}</h1>
             {publicServiceId && (
@@ -131,7 +139,7 @@ const ProviderRequestDetails = ({
               </div>
             )}
             <div className="bs-prov-meta">
-              <BookingStatusText status={status} />
+              <BookingStatusText status={status} booking={booking} />
               <span className="bs-dot" aria-hidden="true">·</span>
               <span>{isHourly ? 'Hourly' : 'Fixed Price'}</span>
             </div>

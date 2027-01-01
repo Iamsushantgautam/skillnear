@@ -19,6 +19,8 @@ import {
     decomposeBookingBillingBreakdown,
     getProviderFinancialSummary,
     getProviderFinanceHistoryFromLedger,
+    getProviderVerifiedBookingHistory,
+    getProviderCompletedBookingHistory,
     recordBookingCompletionLedger,
     recordRefundLedgerAdjustment,
     reconcileProviderFinanceLedger,
@@ -667,61 +669,74 @@ describe('Accurate payment, company earnings, reconciliation, and settlement rep
         assert.equal(sum.otherChargesOutsideCompanyDuePaise, 0);
     });
 
-    test('test withdrawal request reserves only TEST funds and never LIVE funds', async () => {
-        const prevKey = process.env.RAZORPAY_KEY_ID;
-        const prevSec = process.env.RAZORPAY_KEY_SECRET;
-        try {
-            process.env.RAZORPAY_KEY_ID = 'rzp_test_unit';
-            process.env.RAZORPAY_KEY_SECRET = 'secret_unit';
-            assert.equal(resolveServerLedgerMode(), 'TEST');
-
-            await withInMemoryDb(async (stores) => {
-                const providerId = makeId();
-                stores.ledger.push({
-                    _id: makeId(),
-                    eventId: 'test:b:1:op',
-                    ledgerMode: 'TEST',
-                    providerId,
-                    entryType: 'ONLINE_PAYOUT_CREDITED',
-                    bucket: 'ONLINE_PAYOUT',
-                    direction: 'CREDIT',
-                    amountPaise: 50000,
-                    transactionRef: 'SIM-999',
-                    metadata: { source: 'DEMO_SIMULATED' },
-                });
-
-                let statusCode = 200;
-                let body = null;
-                const req = {
-                    user: { _id: providerId },
-                    body: { amount: 100, method: 'UPI', details: 'p@upi', mode: 'LIVE' },
-                    query: { mode: 'LIVE' },
-                };
-                const res = {
-                    status(c) { statusCode = c; return res; },
-                    json(b) { body = b; return res; },
-                };
-                await createWithdrawalRequest(req, res);
-                assert.equal(statusCode, 201);
-                assert.equal(body.ledgerMode, 'TEST');
-                assert.equal(body.status, 'pending');
-                assert.equal((await getProviderFinancialSummary(providerId, { ledgerMode: 'TEST' })).availableOnlineWithdrawalPaise, 40000);
-                assert.equal((await getProviderFinancialSummary(providerId, { ledgerMode: 'LIVE' })).availableOnlineWithdrawalPaise, 0);
-                assert.equal(stores.withdrawals.length, 1);
-                req.body.expectedLedgerMode = 'LIVE';
-                await createWithdrawalRequest(req, res);
-                assert.equal(statusCode, 409);
-                assert.equal(body.code, 'LEDGER_MODE_CHANGED');
-                assert.equal(stores.withdrawals.length, 1);
+    test('withdrawal request strictly uses LIVE funds even if client sends mode TEST', async () => {
+        assert.equal(resolveServerLedgerMode(), 'LIVE');
+        await withInMemoryDb(async (stores) => {
+            const providerId = makeId();
+            stores.ledger.push({
+                _id: makeId(),
+                eventId: 'test:b:1:op',
+                ledgerMode: 'TEST',
+                providerId,
+                entryType: 'ONLINE_PAYOUT_CREDITED',
+                bucket: 'ONLINE_PAYOUT',
+                direction: 'CREDIT',
+                amountPaise: 50000,
+                transactionRef: 'SIM-999',
+                metadata: { source: 'DEMO_SIMULATED' },
             });
 
-            process.env.RAZORPAY_KEY_ID = 'rzp_live_unit';
-            assert.equal(resolveServerLedgerMode(), 'LIVE');
-        } finally {
-            if (prevKey === undefined) delete process.env.RAZORPAY_KEY_ID;
-            else process.env.RAZORPAY_KEY_ID = prevKey;
-            if (prevSec === undefined) delete process.env.RAZORPAY_KEY_SECRET;
-            else process.env.RAZORPAY_KEY_SECRET = prevSec;
-        }
+            let statusCode = 200;
+            let body = null;
+            const req = {
+                user: { _id: providerId },
+                body: { amount: 100, method: 'UPI', details: 'p@upi', mode: 'TEST' },
+                query: { mode: 'TEST' },
+            };
+            const res = {
+                status(c) { statusCode = c; return res; },
+                json(b) { body = b; return res; },
+            };
+            await createWithdrawalRequest(req, res);
+            assert.equal(statusCode, 400);
+            assert.equal(body.code, 'INSUFFICIENT_BALANCE');
+            assert.equal((await getProviderFinancialSummary(providerId, { ledgerMode: 'LIVE' })).availableOnlineWithdrawalPaise, 0);
+            assert.equal(stores.withdrawals.length, 0);
+        });
+    });
+});
+
+test('verified provider history includes real cash and excludes simulated entries even in TEST mode', async () => {
+    await withInMemoryDb(async (stores) => {
+        const providerId = makeId();
+        const liveBooking = makeId();
+        const testBooking = makeId();
+        const otherProvider = makeId();
+        const date = new Date();
+        stores.ledger.push(
+            { providerId, bookingId: liveBooking, serviceId: 'CASH-224', ledgerMode: 'LIVE', entryType: 'BOOKING_CASH_COLLECTED', bucket: 'CASH_COLLECTED', direction: 'CREDIT', amountPaise: 29880, createdAt: date },
+            { providerId, bookingId: liveBooking, serviceId: 'CASH-224', ledgerMode: 'LIVE', entryType: 'PROVIDER_NET_EARNING_CREDITED', bucket: 'NET_EARNINGS', direction: 'CREDIT', amountPaise: 22410, createdAt: date },
+            { providerId, bookingId: liveBooking, serviceId: 'CASH-224', ledgerMode: 'LIVE', entryType: 'COMPANY_DUE_ACCRUED', bucket: 'COMPANY_DUES', direction: 'DEBIT', amountPaise: 7470, createdAt: date },
+            { providerId, bookingId: testBooking, serviceId: 'SIM-ONLINE', ledgerMode: 'TEST', entryType: 'BOOKING_ONLINE_COLLECTED', bucket: 'ONLINE_COLLECTED', direction: 'CREDIT', amountPaise: 355080, createdAt: date },
+            { otherProvider, providerId: otherProvider, bookingId: makeId(), ledgerMode: 'LIVE', entryType: 'BOOKING_CASH_COLLECTED', bucket: 'CASH_COLLECTED', direction: 'CREDIT', amountPaise: 99900, createdAt: date }
+        );
+        const history = await getProviderVerifiedBookingHistory(providerId, { ledgerMode: 'TEST' });
+        assert.equal(history.items.length, 1);
+        assert.equal(history.items[0].serviceId, 'CASH-224');
+        assert.equal(history.items[0].paymentMethod, 'Cash');
+        assert.equal(history.items[0].collectedPaise, 29880);
+        assert.equal(history.items[0].netEarningsPaise, 22410);
+        assert.equal(history.items[0].companyDuePaise, 7470);
+        const activeOnly = await getProviderCompletedBookingHistory(providerId);
+        assert.equal(activeOnly.pagination.total, 1);
+        assert.equal(activeOnly.totalOnlineBookingValuePaise, 0);
+        assert.equal(activeOnly.items[0].serviceId, 'CASH-224');
+        assert.equal(activeOnly.items[0].collectedPaise, 29880);
+        const live = await getProviderFinancialSummary(providerId, { ledgerMode: 'LIVE' });
+        const sandbox = await getProviderFinancialSummary(providerId, { ledgerMode: 'TEST' });
+        assert.equal(live.cashCollectedPaise, 29880);
+        assert.equal(live.availableOnlineWithdrawalPaise, 0);
+        assert.equal(sandbox.cashCollectedPaise, 0);
+        assert.equal(sandbox.onlineCollectedPaise, 355080);
     });
 });
