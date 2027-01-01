@@ -16,7 +16,7 @@
 .order-user-info {
     font-size: 13px;
     font-weight: 800;
-    color: #003d9b;
+    color: #000000;
 }
 
 .status-badge {
@@ -78,7 +78,7 @@
 
 .price-value {
     font-size: 20px;
-    color: #003d9b;
+    color: #000000;
     font-weight: 900;
 }
 
@@ -141,8 +141,8 @@
 }
 
 .direction-btn {
-    background: #f0f9ff;
-    color: #0ea5e9;
+    background: #e9eaed;
+    color: #000000;
     border: none;
     padding: 8px 16px;
     border-radius: 12px;

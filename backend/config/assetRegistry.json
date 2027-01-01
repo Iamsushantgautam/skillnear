@@ -1,0 +1,3522 @@
+{
+  "generatedAt": "2026-12-31T17:52:24.183Z",
+  "version": 1,
+  "assets": [
+    {
+      "assetId": "ast_0c3fc9cffe35",
+      "sourceType": "public",
+      "currentRelPath": "about-story.png",
+      "url": "/about-story.png",
+      "sha256": "8619c905ad3a30d5db465e17ce40763265c0d7c0fb9f346068fe16a368bc3c99",
+      "version": "8619c905",
+      "sizeBytes": 888959,
+      "filename": "about-story.png",
+      "folderPath": "public",
+      "folderSegments": [
+        "public"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T14:40:51.028Z"
+    },
+    {
+      "assetId": "ast_b30dd85621ba",
+      "sourceType": "public",
+      "currentRelPath": "logo.png",
+      "url": "/logo.png",
+      "sha256": "00d34ae9f0f6be1744f068f0099a7947c7641f82b9edd4c2607a564222523db0",
+      "version": "00d34ae9",
+      "sizeBytes": 95909,
+      "filename": "logo.png",
+      "folderPath": "public",
+      "folderSegments": [
+        "public"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T14:40:51.028Z"
+    },
+    {
+      "assetId": "ast_3aa30ce96bc3",
+      "sourceType": "public",
+      "currentRelPath": "logo.svg",
+      "url": "/logo.svg",
+      "sha256": "da45039ea8ab6d2cc4c52d59e037d702fe30476c83303b5d99bf4734d5240dcc",
+      "version": "da45039e",
+      "sizeBytes": 850659,
+      "filename": "logo.svg",
+      "folderPath": "public",
+      "folderSegments": [
+        "public"
+      ],
+      "extension": "svg",
+      "status": "active",
+      "candidates": [],
+      "aliases": [],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T14:40:51.028Z"
+    },
+    {
+      "assetId": "ast_3d2221216b6e",
+      "sourceType": "public",
+      "currentRelPath": "icons/badge-customer-96.png",
+      "url": "/icons/badge-customer-96.png",
+      "sha256": "d449cb61600c0d74d001de303952e190c525cd0d082ac035ea7895ca30490350",
+      "version": "d449cb61",
+      "sizeBytes": 1360,
+      "filename": "badge-customer-96.png",
+      "folderPath": "public/icons",
+      "folderSegments": [
+        "public",
+        "icons"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T14:40:51.028Z"
+    },
+    {
+      "assetId": "ast_9b4188b66499",
+      "sourceType": "public",
+      "currentRelPath": "icons/badge-provider-96.png",
+      "url": "/icons/badge-provider-96.png",
+      "sha256": "d449cb61600c0d74d001de303952e190c525cd0d082ac035ea7895ca30490350",
+      "version": "d449cb61",
+      "sizeBytes": 1360,
+      "filename": "badge-provider-96.png",
+      "folderPath": "public/icons",
+      "folderSegments": [
+        "public",
+        "icons"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T14:40:51.028Z"
+    },
+    {
+      "assetId": "ast_cb0305acf970",
+      "sourceType": "public",
+      "currentRelPath": "icons/icon-customer-192.png",
+      "url": "/icons/icon-customer-192.png",
+      "sha256": "af9adf4da5198585a15bb5c8b9180777356fe2d11e0266f8fddf82095f999eeb",
+      "version": "af9adf4d",
+      "sizeBytes": 12838,
+      "filename": "icon-customer-192.png",
+      "folderPath": "public/icons",
+      "folderSegments": [
+        "public",
+        "icons"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T14:40:51.028Z"
+    },
+    {
+      "assetId": "ast_8592433e465c",
+      "sourceType": "public",
+      "currentRelPath": "icons/icon-customer-512.png",
+      "url": "/icons/icon-customer-512.png",
+      "sha256": "6163a90ac06c72d0d2d4a9c33f4402d8b3268899a66a2df36ad9a3d681aadea1",
+      "version": "6163a90a",
+      "sizeBytes": 69784,
+      "filename": "icon-customer-512.png",
+      "folderPath": "public/icons",
+      "folderSegments": [
+        "public",
+        "icons"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T14:40:51.028Z"
+    },
+    {
+      "assetId": "ast_30beea6094e3",
+      "sourceType": "public",
+      "currentRelPath": "icons/icon-customer-maskable-512.png",
+      "url": "/icons/icon-customer-maskable-512.png",
+      "sha256": "41ac9cdffeeab733980184b122f5c6dcf464e9b74766b2bab1a15a96a7dce372",
+      "version": "41ac9cdf",
+      "sizeBytes": 47560,
+      "filename": "icon-customer-maskable-512.png",
+      "folderPath": "public/icons",
+      "folderSegments": [
+        "public",
+        "icons"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T14:40:51.028Z"
+    },
+    {
+      "assetId": "ast_3ba0c1936f49",
+      "sourceType": "public",
+      "currentRelPath": "icons/icon-provider-192.png",
+      "url": "/icons/icon-provider-192.png",
+      "sha256": "af9adf4da5198585a15bb5c8b9180777356fe2d11e0266f8fddf82095f999eeb",
+      "version": "af9adf4d",
+      "sizeBytes": 12838,
+      "filename": "icon-provider-192.png",
+      "folderPath": "public/icons",
+      "folderSegments": [
+        "public",
+        "icons"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T14:40:51.028Z"
+    },
+    {
+      "assetId": "ast_e06f62949e2b",
+      "sourceType": "public",
+      "currentRelPath": "icons/icon-provider-512.png",
+      "url": "/icons/icon-provider-512.png",
+      "sha256": "6163a90ac06c72d0d2d4a9c33f4402d8b3268899a66a2df36ad9a3d681aadea1",
+      "version": "6163a90a",
+      "sizeBytes": 69784,
+      "filename": "icon-provider-512.png",
+      "folderPath": "public/icons",
+      "folderSegments": [
+        "public",
+        "icons"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T14:40:51.028Z"
+    },
+    {
+      "assetId": "ast_ec178d589420",
+      "sourceType": "public",
+      "currentRelPath": "icons/icon-provider-maskable-512.png",
+      "url": "/icons/icon-provider-maskable-512.png",
+      "sha256": "41ac9cdffeeab733980184b122f5c6dcf464e9b74766b2bab1a15a96a7dce372",
+      "version": "41ac9cdf",
+      "sizeBytes": 47560,
+      "filename": "icon-provider-maskable-512.png",
+      "folderPath": "public/icons",
+      "folderSegments": [
+        "public",
+        "icons"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T14:40:51.028Z"
+    },
+    {
+      "assetId": "ast_519eb7a78811",
+      "sourceType": "public",
+      "currentRelPath": "icons/splash-mark-256.png",
+      "url": "/icons/splash-mark-256.png",
+      "sha256": "c4cfd200550b2c04cfaf40e504db70afc3d35713e99b1d504b094a4f4104171f",
+      "version": "c4cfd200",
+      "sizeBytes": 25667,
+      "filename": "splash-mark-256.png",
+      "folderPath": "public/icons",
+      "folderSegments": [
+        "public",
+        "icons"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T14:40:51.028Z"
+    },
+    {
+      "assetId": "ast_19c29ebe6b93",
+      "sourceType": "src_asset",
+      "currentRelPath": "Book-a-Consultation-Branded.webp",
+      "url": "/project-assets/Book-a-Consultation-Branded.webp",
+      "sha256": "e93615da7ba8f378305504b3c9526726fdefe3c79fe7cdbc57b1ee5a6af6f8b8",
+      "version": "e93615da",
+      "sizeBytes": 44828,
+      "filename": "Book-a-Consultation-Branded.webp",
+      "folderPath": "src/assets",
+      "folderSegments": [
+        "src/assets"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Book-a-Consultation-Branded.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_bdb644a8f853",
+      "sourceType": "src_asset",
+      "currentRelPath": "Book-a-Consultation.webp",
+      "url": "/project-assets/Book-a-Consultation.webp",
+      "sha256": "26f279a5adf9a2897677ecfc803f652fbd38e51df9dd6236b6c573b1d7f26d23",
+      "version": "26f279a5",
+      "sizeBytes": 41716,
+      "filename": "Book-a-Consultation.webp",
+      "folderPath": "src/assets",
+      "folderSegments": [
+        "src/assets"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/",
+        "src/assets/Book-a-Consultation.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_3e518d55c93b",
+      "sourceType": "src_asset",
+      "currentRelPath": "success_stories_hero.png",
+      "url": "/project-assets/success_stories_hero.png",
+      "sha256": "0a12833be4e31a1ba3438704a4fa214c460e9561a2dd2e3d6d160dcbfc9a0c52",
+      "version": "0a12833b",
+      "sizeBytes": 776244,
+      "filename": "success_stories_hero.png",
+      "folderPath": "src/assets",
+      "folderSegments": [
+        "src/assets"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/success_stories_hero.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_61e4b5f893f5",
+      "sourceType": "src_asset",
+      "currentRelPath": "AC Service and Repair/ac-cleaning.png",
+      "url": "/project-assets/AC%20Service%20and%20Repair/ac-cleaning.png",
+      "sha256": "58f816a81c145b2bd4678ea09638b4aaa29b3643881f403ce302ccb4da229706",
+      "version": "58f816a8",
+      "sizeBytes": 2484365,
+      "filename": "ac-cleaning.png",
+      "folderPath": "src/assets/AC Service and Repair",
+      "folderSegments": [
+        "src/assets",
+        "AC Service and Repair"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/AC Service and Repair/ac-cleaning.png",
+        "/project-assets/AC Service and Repair/ac-cleaning.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_b83994722f38",
+      "sourceType": "src_asset",
+      "currentRelPath": "AC Service and Repair/ac-gas-refill.png",
+      "url": "/project-assets/AC%20Service%20and%20Repair/ac-gas-refill.png",
+      "sha256": "4f816e1b075ef5dfd8671b7d083d2b63c9a87258bea93378fbaeab2cb5a06d1d",
+      "version": "4f816e1b",
+      "sizeBytes": 2495340,
+      "filename": "ac-gas-refill.png",
+      "folderPath": "src/assets/AC Service and Repair",
+      "folderSegments": [
+        "src/assets",
+        "AC Service and Repair"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/AC Service and Repair/ac-gas-refill.png",
+        "/project-assets/AC Service and Repair/ac-gas-refill.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_5d5a4b6cc464",
+      "sourceType": "src_asset",
+      "currentRelPath": "AC Service and Repair/ac-installation.png",
+      "url": "/project-assets/AC%20Service%20and%20Repair/ac-installation.png",
+      "sha256": "bb599da087cb93874356613e4eb3ac124b8ff0b1ed710d510f1d3fb989babdee",
+      "version": "bb599da0",
+      "sizeBytes": 1903181,
+      "filename": "ac-installation.png",
+      "folderPath": "src/assets/AC Service and Repair",
+      "folderSegments": [
+        "src/assets",
+        "AC Service and Repair"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/AC Service and Repair/ac-installation.png",
+        "/project-assets/AC Service and Repair/ac-installation.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_5a0cb7e63285",
+      "sourceType": "src_asset",
+      "currentRelPath": "AC Service and Repair/ac-repair-gas-refill.webp",
+      "url": "/project-assets/AC%20Service%20and%20Repair/ac-repair-gas-refill.webp",
+      "sha256": "9bf74910f7d198cb0039f7f0af9f45f055d7efaa8d6560a9882b004c83410208",
+      "version": "9bf74910",
+      "sizeBytes": 63802,
+      "filename": "ac-repair-gas-refill.webp",
+      "folderPath": "src/assets/AC Service and Repair",
+      "folderSegments": [
+        "src/assets",
+        "AC Service and Repair"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/AC Service and Repair/ac-repair-gas-refill.webp",
+        "/project-assets/AC Service and Repair/ac-repair-gas-refill.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_e178e20c80a2",
+      "sourceType": "src_asset",
+      "currentRelPath": "AC Service and Repair/ac-repair.png",
+      "url": "/project-assets/AC%20Service%20and%20Repair/ac-repair.png",
+      "sha256": "476e0ce0feb374331058356e802edf6bd25e7a82ba950f3aa5bfeb4979203e9a",
+      "version": "476e0ce0",
+      "sizeBytes": 2177900,
+      "filename": "ac-repair.png",
+      "folderPath": "src/assets/AC Service and Repair",
+      "folderSegments": [
+        "src/assets",
+        "AC Service and Repair"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/AC Service and Repair/ac-repair.png",
+        "/project-assets/AC Service and Repair/ac-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_d36d1a84d002",
+      "sourceType": "src_asset",
+      "currentRelPath": "AC Service and Repair/ac-service-and-repair.png",
+      "url": "/project-assets/AC%20Service%20and%20Repair/ac-service-and-repair.png",
+      "sha256": "b6ba7ae3163a9c25e705f9ff9e900623e68eb13a5ad6f3abc12789e1f78d2ab7",
+      "version": "b6ba7ae3",
+      "sizeBytes": 71653,
+      "filename": "ac-service-and-repair.png",
+      "folderPath": "src/assets/AC Service and Repair",
+      "folderSegments": [
+        "src/assets",
+        "AC Service and Repair"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/AC Service and Repair/ac-service-and-repair.png",
+        "/project-assets/AC Service and Repair/ac-service-and-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/ac-service-and-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/ac-service-and-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/ac-service-and-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/ac-service-and-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_57d094ca4749",
+      "sourceType": "src_asset",
+      "currentRelPath": "AC Service and Repair/ac-uninstallation.png",
+      "url": "/project-assets/AC%20Service%20and%20Repair/ac-uninstallation.png",
+      "sha256": "2c19f9f5b84e749bf7eb1671b0514310f2f6237e4e3c8dbf5d0da9937ea84ee6",
+      "version": "2c19f9f5",
+      "sizeBytes": 2189057,
+      "filename": "ac-uninstallation.png",
+      "folderPath": "src/assets/AC Service and Repair",
+      "folderSegments": [
+        "src/assets",
+        "AC Service and Repair"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/AC Service and Repair/ac-uninstallation.png",
+        "/project-assets/AC Service and Repair/ac-uninstallation.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_44c40b604eb3",
+      "sourceType": "src_asset",
+      "currentRelPath": "AC Service and Repair/air-conditioner.webp",
+      "url": "/project-assets/AC%20Service%20and%20Repair/air-conditioner.webp",
+      "sha256": "997c89450670b514adf6dabfe3e980e42335b1de7d4b769494eaff0fdc58a2b7",
+      "version": "997c8945",
+      "sizeBytes": 16182,
+      "filename": "air-conditioner.webp",
+      "folderPath": "src/assets/AC Service and Repair",
+      "folderSegments": [
+        "src/assets",
+        "AC Service and Repair"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/AC Service and Repair/air-conditioner.webp",
+        "/project-assets/AC Service and Repair/air-conditioner.webp",
+        "/project-assets/SkillNear-Service-Icons/WebP/air-conditioner.webp",
+        "SkillNear-Service-Icons/WebP/air-conditioner.webp",
+        "src/assets/SkillNear-Service-Icons/WebP/air-conditioner.webp",
+        "/project-assets/SkillNear-Service-Icons/air-conditioner.webp",
+        "SkillNear-Service-Icons/air-conditioner.webp",
+        "src/assets/SkillNear-Service-Icons/air-conditioner.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_36bce2d8b06e",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/appliance-repair-category.webp",
+      "url": "/project-assets/Appliance%20Repair/appliance-repair-category.webp",
+      "sha256": "22520ee73fd05f12b1e93cdfd4463f0409a215362d6cff8443ce0ec5c6c09a94",
+      "version": "22520ee7",
+      "sizeBytes": 37748,
+      "filename": "appliance-repair-category.webp",
+      "folderPath": "src/assets/Appliance Repair",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Appliance Repair/appliance-repair-category.webp",
+        "/project-assets/Appliance Repair/appliance-repair-category.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_2d2f4d2e2dbc",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Chimney Repair/chimney-repair.png",
+      "url": "/project-assets/Appliance%20Repair/Chimney%20Repair/chimney-repair.png",
+      "sha256": "5c7d103304a0f6a44877ae4d63f8dacf61c86d4ce4250dfc2c26cc7ef47c13dd",
+      "version": "5c7d1033",
+      "sizeBytes": 124997,
+      "filename": "chimney-repair.png",
+      "folderPath": "src/assets/Appliance Repair/Chimney Repair",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Chimney Repair"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Appliance Repair/Chimney Repair/chimney-repair.png",
+        "/project-assets/Appliance Repair/Chimney Repair/chimney-repair.png",
+        "/project-assets/Appliance Repair/chimney-repair.png",
+        "src/assets/Appliance Repair/chimney-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/chimney-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/chimney-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/chimney-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/chimney-repair.png",
+        "Appliance Repair/chimney-repair.png",
+        "/project-assets/Appliance%20Repair/chimney-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_cb82817e7d4a",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Chimney Repair/chimney-repair.png",
+      "url": "/project-assets/Appliance%20Repair/Chimney%20Repair/chimney-repair.png",
+      "sha256": "5c7d103304a0f6a44877ae4d63f8dacf61c86d4ce4250dfc2c26cc7ef47c13dd",
+      "version": "5c7d1033",
+      "sizeBytes": 124997,
+      "filename": "chimney-repair.png",
+      "folderPath": "src/assets/Appliance Repair/Chimney Repair",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Chimney Repair"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Chimney Repair/chimney-repair.png",
+        "/project-assets/Chimney%20Repair/chimney-repair.png",
+        "src/assets/Appliance Repair/Chimney Repair/chimney-repair.png",
+        "/project-assets/Appliance Repair/Chimney Repair/chimney-repair.png",
+        "/project-assets/Appliance Repair/chimney-repair.png",
+        "src/assets/Appliance Repair/chimney-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/chimney-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/chimney-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/chimney-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/chimney-repair.png",
+        "Appliance Repair/chimney-repair.png",
+        "/project-assets/Appliance%20Repair/chimney-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_5cc6c21be393",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Chimney Repair/deep-chimney-service.webp",
+      "url": "/project-assets/Appliance%20Repair/Chimney%20Repair/deep-chimney-service.webp",
+      "sha256": "fada85d604e5b35b94ed0782e73050965923831ac9f20bd8d825260a1e9bdf60",
+      "version": "fada85d6",
+      "sizeBytes": 32900,
+      "filename": "deep-chimney-service.webp",
+      "folderPath": "src/assets/Appliance Repair/Chimney Repair",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Chimney Repair"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/deep-chimney-service.webp",
+        "/project-assets/Appliance%20Repair/deep-chimney-service.webp",
+        "src/assets/Appliance Repair/Chimney Repair/deep-chimney-service.webp",
+        "/project-assets/Appliance Repair/Chimney Repair/deep-chimney-service.webp",
+        "/project-assets/SkillNear-Appliance-Repair-Images/png/deep-chimney-service.png",
+        "SkillNear-Appliance-Repair-Images/png/deep-chimney-service.png",
+        "src/assets/SkillNear-Appliance-Repair-Images/png/deep-chimney-service.png",
+        "/project-assets/SkillNear-Appliance-Repair-Images/webp/deep-chimney-service.webp",
+        "SkillNear-Appliance-Repair-Images/webp/deep-chimney-service.webp",
+        "src/assets/SkillNear-Appliance-Repair-Images/webp/deep-chimney-service.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_b191b8b56943",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Chimney Repair/deep-chimney-service.webp",
+      "url": "/project-assets/Appliance%20Repair/Chimney%20Repair/deep-chimney-service.webp",
+      "sha256": "fada85d604e5b35b94ed0782e73050965923831ac9f20bd8d825260a1e9bdf60",
+      "version": "fada85d6",
+      "sizeBytes": 32900,
+      "filename": "deep-chimney-service.webp",
+      "folderPath": "src/assets/Appliance Repair/Chimney Repair",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Chimney Repair"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Chimney Repair/deep-chimney-service.webp",
+        "/project-assets/Chimney%20Repair/deep-chimney-service.webp",
+        "src/assets/Appliance Repair/Chimney Repair/deep-chimney-service.webp",
+        "/project-assets/Appliance Repair/Chimney Repair/deep-chimney-service.webp",
+        "/project-assets/SkillNear-Appliance-Repair-Images/png/deep-chimney-service.png",
+        "SkillNear-Appliance-Repair-Images/png/deep-chimney-service.png",
+        "src/assets/SkillNear-Appliance-Repair-Images/png/deep-chimney-service.png",
+        "/project-assets/SkillNear-Appliance-Repair-Images/webp/deep-chimney-service.webp",
+        "SkillNear-Appliance-Repair-Images/webp/deep-chimney-service.webp",
+        "src/assets/SkillNear-Appliance-Repair-Images/webp/deep-chimney-service.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_6bc0d00ec947",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Cooler/air-cooler-service-and-repair.png",
+      "url": "/project-assets/Appliance%20Repair/Cooler/air-cooler-service-and-repair.png",
+      "sha256": "8837dc9869b7eeaaf958a166517bbbc6e938dc2d1ee350b8ca2d9aae52b689f0",
+      "version": "8837dc98",
+      "sizeBytes": 150942,
+      "filename": "air-cooler-service-and-repair.png",
+      "folderPath": "src/assets/Appliance Repair/Cooler",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Cooler"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/air-cooler-service-and-repair.png",
+        "/project-assets/Appliance%20Repair/air-cooler-service-and-repair.png",
+        "src/assets/Appliance Repair/Cooler/air-cooler-service-and-repair.png",
+        "/project-assets/Appliance Repair/Cooler/air-cooler-service-and-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/air-cooler-service-and-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/air-cooler-service-and-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/air-cooler-service-and-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/air-cooler-service-and-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_8485d92131fa",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Cooler/air-cooler-service-and-repair.png",
+      "url": "/project-assets/Appliance%20Repair/Cooler/air-cooler-service-and-repair.png",
+      "sha256": "8837dc9869b7eeaaf958a166517bbbc6e938dc2d1ee350b8ca2d9aae52b689f0",
+      "version": "8837dc98",
+      "sizeBytes": 150942,
+      "filename": "air-cooler-service-and-repair.png",
+      "folderPath": "src/assets/Appliance Repair/Cooler",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Cooler"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Cooler/air-cooler-service-and-repair.png",
+        "/project-assets/Cooler/air-cooler-service-and-repair.png",
+        "src/assets/Appliance Repair/Cooler/air-cooler-service-and-repair.png",
+        "/project-assets/Appliance Repair/Cooler/air-cooler-service-and-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/air-cooler-service-and-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/air-cooler-service-and-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/air-cooler-service-and-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/air-cooler-service-and-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_347c397e3ed9",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Geyser/geyser-service-and-repair.png",
+      "url": "/project-assets/Appliance%20Repair/Geyser/geyser-service-and-repair.png",
+      "sha256": "6205526098e7ac917c4844996acaf7205e0fd4b2306a3bfbc335416e45da608a",
+      "version": "62055260",
+      "sizeBytes": 110518,
+      "filename": "geyser-service-and-repair.png",
+      "folderPath": "src/assets/Appliance Repair/Geyser",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Geyser"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Geyser/geyser-service-and-repair.png",
+        "/project-assets/Geyser/geyser-service-and-repair.png",
+        "src/assets/Appliance Repair/Geyser/geyser-service-and-repair.png",
+        "/project-assets/Appliance Repair/Geyser/geyser-service-and-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/geyser-service-and-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/geyser-service-and-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/geyser-service-and-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/geyser-service-and-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_aca24dc2e002",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Geyser/geyser-service-and-repair.png",
+      "url": "/project-assets/Appliance%20Repair/Geyser/geyser-service-and-repair.png",
+      "sha256": "6205526098e7ac917c4844996acaf7205e0fd4b2306a3bfbc335416e45da608a",
+      "version": "62055260",
+      "sizeBytes": 110518,
+      "filename": "geyser-service-and-repair.png",
+      "folderPath": "src/assets/Appliance Repair/Geyser",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Geyser"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/geyser-service-and-repair.png",
+        "/project-assets/Appliance%20Repair/geyser-service-and-repair.png",
+        "src/assets/Appliance Repair/Geyser/geyser-service-and-repair.png",
+        "/project-assets/Appliance Repair/Geyser/geyser-service-and-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/geyser-service-and-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/geyser-service-and-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/geyser-service-and-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/geyser-service-and-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_851dd8fc0c53",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Geyser/geyser-service.webp",
+      "url": "/project-assets/Appliance%20Repair/Geyser/geyser-service.webp",
+      "sha256": "a6fb9da7a968120f1aa13b19f34c7a31ca7f76ec48ab8d19eb2d0ed246c9e1e6",
+      "version": "a6fb9da7",
+      "sizeBytes": 25536,
+      "filename": "geyser-service.webp",
+      "folderPath": "src/assets/Appliance Repair/Geyser",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Geyser"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Geyser/geyser-service.webp",
+        "/project-assets/Geyser/geyser-service.webp",
+        "src/assets/Appliance Repair/Geyser/geyser-service.webp",
+        "/project-assets/Appliance Repair/Geyser/geyser-service.webp",
+        "/project-assets/SkillNear-Appliance-Repair-Images/png/geyser-service.png",
+        "SkillNear-Appliance-Repair-Images/png/geyser-service.png",
+        "src/assets/SkillNear-Appliance-Repair-Images/png/geyser-service.png",
+        "/project-assets/SkillNear-Appliance-Repair-Images/webp/geyser-service.webp",
+        "SkillNear-Appliance-Repair-Images/webp/geyser-service.webp",
+        "src/assets/SkillNear-Appliance-Repair-Images/webp/geyser-service.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_c672151486a4",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Geyser/geyser-service.webp",
+      "url": "/project-assets/Appliance%20Repair/Geyser/geyser-service.webp",
+      "sha256": "a6fb9da7a968120f1aa13b19f34c7a31ca7f76ec48ab8d19eb2d0ed246c9e1e6",
+      "version": "a6fb9da7",
+      "sizeBytes": 25536,
+      "filename": "geyser-service.webp",
+      "folderPath": "src/assets/Appliance Repair/Geyser",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Geyser"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/geyser-service.webp",
+        "/project-assets/Appliance%20Repair/geyser-service.webp",
+        "src/assets/Appliance Repair/Geyser/geyser-service.webp",
+        "/project-assets/Appliance Repair/Geyser/geyser-service.webp",
+        "/project-assets/SkillNear-Appliance-Repair-Images/png/geyser-service.png",
+        "SkillNear-Appliance-Repair-Images/png/geyser-service.png",
+        "src/assets/SkillNear-Appliance-Repair-Images/png/geyser-service.png",
+        "/project-assets/SkillNear-Appliance-Repair-Images/webp/geyser-service.webp",
+        "SkillNear-Appliance-Repair-Images/webp/geyser-service.webp",
+        "src/assets/SkillNear-Appliance-Repair-Images/webp/geyser-service.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_0f963af3d855",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Microwave/microwave-repair.png",
+      "url": "/project-assets/Appliance%20Repair/Microwave/microwave-repair.png",
+      "sha256": "331d776b8e79f147cc929104a590c6b8be80a15d0e192375a78ba9adeefb0673",
+      "version": "331d776b",
+      "sizeBytes": 125881,
+      "filename": "microwave-repair.png",
+      "folderPath": "src/assets/Appliance Repair/Microwave",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Microwave"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/microwave-repair.png",
+        "/project-assets/Appliance%20Repair/microwave-repair.png",
+        "src/assets/Appliance Repair/Microwave/microwave-repair.png",
+        "/project-assets/Appliance Repair/Microwave/microwave-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/microwave-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/microwave-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/microwave-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/microwave-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_8d13de80b526",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Microwave/microwave-repair.png",
+      "url": "/project-assets/Appliance%20Repair/Microwave/microwave-repair.png",
+      "sha256": "331d776b8e79f147cc929104a590c6b8be80a15d0e192375a78ba9adeefb0673",
+      "version": "331d776b",
+      "sizeBytes": 125881,
+      "filename": "microwave-repair.png",
+      "folderPath": "src/assets/Appliance Repair/Microwave",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Microwave"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Microwave/microwave-repair.png",
+        "/project-assets/Microwave/microwave-repair.png",
+        "src/assets/Appliance Repair/Microwave/microwave-repair.png",
+        "/project-assets/Appliance Repair/Microwave/microwave-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/microwave-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/microwave-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/microwave-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/microwave-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_970d1772aa4d",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Refrigerator/refrigerator-checkup.webp",
+      "url": "/project-assets/Appliance%20Repair/Refrigerator/refrigerator-checkup.webp",
+      "sha256": "bc4a565896c9685747713bfd1d167001f9ab40735760d857032c8bf67ba6b9c8",
+      "version": "bc4a5658",
+      "sizeBytes": 36760,
+      "filename": "refrigerator-checkup.webp",
+      "folderPath": "src/assets/Appliance Repair/Refrigerator",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Refrigerator"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Refrigerator/refrigerator-checkup.webp",
+        "/project-assets/Refrigerator/refrigerator-checkup.webp",
+        "src/assets/Appliance Repair/Refrigerator/refrigerator-checkup.webp",
+        "/project-assets/Appliance Repair/Refrigerator/refrigerator-checkup.webp",
+        "/project-assets/SkillNear-Appliance-Repair-Images/png/refrigerator-checkup.png",
+        "SkillNear-Appliance-Repair-Images/png/refrigerator-checkup.png",
+        "src/assets/SkillNear-Appliance-Repair-Images/png/refrigerator-checkup.png",
+        "/project-assets/SkillNear-Appliance-Repair-Images/webp/refrigerator-checkup.webp",
+        "SkillNear-Appliance-Repair-Images/webp/refrigerator-checkup.webp",
+        "src/assets/SkillNear-Appliance-Repair-Images/webp/refrigerator-checkup.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_a1d3ae52a1ef",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Refrigerator/refrigerator-checkup.webp",
+      "url": "/project-assets/Appliance%20Repair/Refrigerator/refrigerator-checkup.webp",
+      "sha256": "bc4a565896c9685747713bfd1d167001f9ab40735760d857032c8bf67ba6b9c8",
+      "version": "bc4a5658",
+      "sizeBytes": 36760,
+      "filename": "refrigerator-checkup.webp",
+      "folderPath": "src/assets/Appliance Repair/Refrigerator",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Refrigerator"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/refrigerator-checkup.webp",
+        "/project-assets/Appliance%20Repair/refrigerator-checkup.webp",
+        "src/assets/Appliance Repair/Refrigerator/refrigerator-checkup.webp",
+        "/project-assets/Appliance Repair/Refrigerator/refrigerator-checkup.webp",
+        "/project-assets/SkillNear-Appliance-Repair-Images/png/refrigerator-checkup.png",
+        "SkillNear-Appliance-Repair-Images/png/refrigerator-checkup.png",
+        "src/assets/SkillNear-Appliance-Repair-Images/png/refrigerator-checkup.png",
+        "/project-assets/SkillNear-Appliance-Repair-Images/webp/refrigerator-checkup.webp",
+        "SkillNear-Appliance-Repair-Images/webp/refrigerator-checkup.webp",
+        "src/assets/SkillNear-Appliance-Repair-Images/webp/refrigerator-checkup.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_56bff1a45ec4",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Refrigerator/refrigerator-repair.png",
+      "url": "/project-assets/Appliance%20Repair/Refrigerator/refrigerator-repair.png",
+      "sha256": "9d3a7ae214dbabe0b51957be9c7f7f171e4091c17f0d00e77ef554f860ea18e0",
+      "version": "9d3a7ae2",
+      "sizeBytes": 92279,
+      "filename": "refrigerator-repair.png",
+      "folderPath": "src/assets/Appliance Repair/Refrigerator",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Refrigerator"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/refrigerator-repair.png",
+        "/project-assets/Appliance%20Repair/refrigerator-repair.png",
+        "src/assets/Appliance Repair/Refrigerator/refrigerator-repair.png",
+        "/project-assets/Appliance Repair/Refrigerator/refrigerator-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/refrigerator-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/refrigerator-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/refrigerator-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/refrigerator-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_c926a675a769",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Refrigerator/refrigerator-repair.png",
+      "url": "/project-assets/Appliance%20Repair/Refrigerator/refrigerator-repair.png",
+      "sha256": "9d3a7ae214dbabe0b51957be9c7f7f171e4091c17f0d00e77ef554f860ea18e0",
+      "version": "9d3a7ae2",
+      "sizeBytes": 92279,
+      "filename": "refrigerator-repair.png",
+      "folderPath": "src/assets/Appliance Repair/Refrigerator",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Refrigerator"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Refrigerator/refrigerator-repair.png",
+        "/project-assets/Refrigerator/refrigerator-repair.png",
+        "src/assets/Appliance Repair/Refrigerator/refrigerator-repair.png",
+        "/project-assets/Appliance Repair/Refrigerator/refrigerator-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/refrigerator-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/refrigerator-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/refrigerator-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/refrigerator-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_a0c18fd55a69",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Washing Machine/washing-machine-checkup.webp",
+      "url": "/project-assets/Appliance%20Repair/Washing%20Machine/washing-machine-checkup.webp",
+      "sha256": "e4b87ee056e8d2cb97cf6653a6565bcd73caa6ad85b704de30a339a7fb4232c6",
+      "version": "e4b87ee0",
+      "sizeBytes": 48002,
+      "filename": "washing-machine-checkup.webp",
+      "folderPath": "src/assets/Appliance Repair/Washing Machine",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Washing Machine"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Washing Machine/washing-machine-checkup.webp",
+        "/project-assets/Washing%20Machine/washing-machine-checkup.webp",
+        "src/assets/Appliance Repair/Washing Machine/washing-machine-checkup.webp",
+        "/project-assets/Appliance Repair/Washing Machine/washing-machine-checkup.webp",
+        "/project-assets/SkillNear-Appliance-Repair-Images/png/washing-machine-checkup.png",
+        "SkillNear-Appliance-Repair-Images/png/washing-machine-checkup.png",
+        "src/assets/SkillNear-Appliance-Repair-Images/png/washing-machine-checkup.png",
+        "/project-assets/SkillNear-Appliance-Repair-Images/webp/washing-machine-checkup.webp",
+        "SkillNear-Appliance-Repair-Images/webp/washing-machine-checkup.webp",
+        "src/assets/SkillNear-Appliance-Repair-Images/webp/washing-machine-checkup.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_fc0acf6bbd72",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Washing Machine/washing-machine-checkup.webp",
+      "url": "/project-assets/Appliance%20Repair/Washing%20Machine/washing-machine-checkup.webp",
+      "sha256": "e4b87ee056e8d2cb97cf6653a6565bcd73caa6ad85b704de30a339a7fb4232c6",
+      "version": "e4b87ee0",
+      "sizeBytes": 48002,
+      "filename": "washing-machine-checkup.webp",
+      "folderPath": "src/assets/Appliance Repair/Washing Machine",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Washing Machine"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/washing-machine-checkup.webp",
+        "/project-assets/Appliance%20Repair/washing-machine-checkup.webp",
+        "src/assets/Appliance Repair/Washing Machine/washing-machine-checkup.webp",
+        "/project-assets/Appliance Repair/Washing Machine/washing-machine-checkup.webp",
+        "/project-assets/SkillNear-Appliance-Repair-Images/png/washing-machine-checkup.png",
+        "SkillNear-Appliance-Repair-Images/png/washing-machine-checkup.png",
+        "src/assets/SkillNear-Appliance-Repair-Images/png/washing-machine-checkup.png",
+        "/project-assets/SkillNear-Appliance-Repair-Images/webp/washing-machine-checkup.webp",
+        "SkillNear-Appliance-Repair-Images/webp/washing-machine-checkup.webp",
+        "src/assets/SkillNear-Appliance-Repair-Images/webp/washing-machine-checkup.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_b2e0ba6d54c7",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Washing Machine/washing-machine-repair.png",
+      "url": "/project-assets/Appliance%20Repair/Washing%20Machine/washing-machine-repair.png",
+      "sha256": "455cf49a67becb11704a95a276cb39105d4dd2842d2b5ce6742761986543e00d",
+      "version": "455cf49a",
+      "sizeBytes": 176045,
+      "filename": "washing-machine-repair.png",
+      "folderPath": "src/assets/Appliance Repair/Washing Machine",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Washing Machine"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Washing Machine/washing-machine-repair.png",
+        "/project-assets/Washing%20Machine/washing-machine-repair.png",
+        "src/assets/Appliance Repair/Washing Machine/washing-machine-repair.png",
+        "/project-assets/Appliance Repair/Washing Machine/washing-machine-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/washing-machine-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/washing-machine-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/washing-machine-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/washing-machine-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_f52572fa5653",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Washing Machine/washing-machine-repair.png",
+      "url": "/project-assets/Appliance%20Repair/Washing%20Machine/washing-machine-repair.png",
+      "sha256": "455cf49a67becb11704a95a276cb39105d4dd2842d2b5ce6742761986543e00d",
+      "version": "455cf49a",
+      "sizeBytes": 176045,
+      "filename": "washing-machine-repair.png",
+      "folderPath": "src/assets/Appliance Repair/Washing Machine",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Washing Machine"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/washing-machine-repair.png",
+        "/project-assets/Appliance%20Repair/washing-machine-repair.png",
+        "src/assets/Appliance Repair/Washing Machine/washing-machine-repair.png",
+        "/project-assets/Appliance Repair/Washing Machine/washing-machine-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/washing-machine-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/washing-machine-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/washing-machine-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/washing-machine-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_6f5bce3fbe79",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Water Purifier/water-purifier-service-and-installation.png",
+      "url": "/project-assets/Appliance%20Repair/Water%20Purifier/water-purifier-service-and-installation.png",
+      "sha256": "5d57a9f02717a9fb10f695de01e911c81c9f704ec573945d7660e80f89ae1743",
+      "version": "5d57a9f0",
+      "sizeBytes": 152601,
+      "filename": "water-purifier-service-and-installation.png",
+      "folderPath": "src/assets/Appliance Repair/Water Purifier",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Water Purifier"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/water-purifier-service-and-installation.png",
+        "/project-assets/Appliance%20Repair/water-purifier-service-and-installation.png",
+        "src/assets/Appliance Repair/Water Purifier/water-purifier-service-and-installation.png",
+        "/project-assets/Appliance Repair/Water Purifier/water-purifier-service-and-installation.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/water-purifier-service-and-installation.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/water-purifier-service-and-installation.png",
+        "SkillNear-Service-Icons/Appliance Repair/water-purifier-service-and-installation.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/water-purifier-service-and-installation.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_8ce7e614cc05",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Water Purifier/water-purifier-service-and-installation.png",
+      "url": "/project-assets/Appliance%20Repair/Water%20Purifier/water-purifier-service-and-installation.png",
+      "sha256": "5d57a9f02717a9fb10f695de01e911c81c9f704ec573945d7660e80f89ae1743",
+      "version": "5d57a9f0",
+      "sizeBytes": 152601,
+      "filename": "water-purifier-service-and-installation.png",
+      "folderPath": "src/assets/Appliance Repair/Water Purifier",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Water Purifier"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Water Purifier/water-purifier-service-and-installation.png",
+        "/project-assets/Water%20Purifier/water-purifier-service-and-installation.png",
+        "src/assets/Appliance Repair/Water Purifier/water-purifier-service-and-installation.png",
+        "/project-assets/Appliance Repair/Water Purifier/water-purifier-service-and-installation.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/water-purifier-service-and-installation.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/water-purifier-service-and-installation.png",
+        "SkillNear-Service-Icons/Appliance Repair/water-purifier-service-and-installation.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/water-purifier-service-and-installation.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_63cbb990ffc4",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Water Purifier/water-purifier-service-installation.webp",
+      "url": "/project-assets/Appliance%20Repair/Water%20Purifier/water-purifier-service-installation.webp",
+      "sha256": "4d66d61bb88d037af301347ca46b53e72632513c2fb66069cfaa21e9080f1c44",
+      "version": "4d66d61b",
+      "sizeBytes": 34652,
+      "filename": "water-purifier-service-installation.webp",
+      "folderPath": "src/assets/Appliance Repair/Water Purifier",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Water Purifier"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/water-purifier-service-installation.webp",
+        "/project-assets/Appliance%20Repair/water-purifier-service-installation.webp",
+        "src/assets/Appliance Repair/Water Purifier/water-purifier-service-installation.webp",
+        "/project-assets/Appliance Repair/Water Purifier/water-purifier-service-installation.webp",
+        "/project-assets/SkillNear-Appliance-Repair-Images/png/water-purifier-service-installation.png",
+        "SkillNear-Appliance-Repair-Images/png/water-purifier-service-installation.png",
+        "src/assets/SkillNear-Appliance-Repair-Images/png/water-purifier-service-installation.png",
+        "/project-assets/SkillNear-Appliance-Repair-Images/webp/water-purifier-service-installation.webp",
+        "SkillNear-Appliance-Repair-Images/webp/water-purifier-service-installation.webp",
+        "src/assets/SkillNear-Appliance-Repair-Images/webp/water-purifier-service-installation.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_78bab49d3dc9",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Water Purifier/water-purifier-service-installation.webp",
+      "url": "/project-assets/Appliance%20Repair/Water%20Purifier/water-purifier-service-installation.webp",
+      "sha256": "4d66d61bb88d037af301347ca46b53e72632513c2fb66069cfaa21e9080f1c44",
+      "version": "4d66d61b",
+      "sizeBytes": 34652,
+      "filename": "water-purifier-service-installation.webp",
+      "folderPath": "src/assets/Appliance Repair/Water Purifier",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Water Purifier"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Water Purifier/water-purifier-service-installation.webp",
+        "/project-assets/Water%20Purifier/water-purifier-service-installation.webp",
+        "src/assets/Appliance Repair/Water Purifier/water-purifier-service-installation.webp",
+        "/project-assets/Appliance Repair/Water Purifier/water-purifier-service-installation.webp",
+        "/project-assets/SkillNear-Appliance-Repair-Images/png/water-purifier-service-installation.png",
+        "SkillNear-Appliance-Repair-Images/png/water-purifier-service-installation.png",
+        "src/assets/SkillNear-Appliance-Repair-Images/png/water-purifier-service-installation.png",
+        "/project-assets/SkillNear-Appliance-Repair-Images/webp/water-purifier-service-installation.webp",
+        "SkillNear-Appliance-Repair-Images/webp/water-purifier-service-installation.webp",
+        "src/assets/SkillNear-Appliance-Repair-Images/webp/water-purifier-service-installation.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_624b2f732f65",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Water Purifier/water-purifier.webp",
+      "url": "/project-assets/Appliance%20Repair/Water%20Purifier/water-purifier.webp",
+      "sha256": "bb0c4f0f811b4591da6be5f7fd9f6c8f873dbf6929782202de1dcba110637648",
+      "version": "bb0c4f0f",
+      "sizeBytes": 9494,
+      "filename": "water-purifier.webp",
+      "folderPath": "src/assets/Appliance Repair/Water Purifier",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Water Purifier"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "SkillNear-Service-Icons/water-purifier.webp",
+        "/project-assets/SkillNear-Service-Icons/water-purifier.webp",
+        "src/assets/Appliance Repair/Water Purifier/water-purifier.webp",
+        "/project-assets/Appliance Repair/Water Purifier/water-purifier.webp",
+        "/project-assets/SkillNear-Service-Icons/WebP/water-purifier.webp",
+        "SkillNear-Service-Icons/WebP/water-purifier.webp",
+        "src/assets/SkillNear-Service-Icons/WebP/water-purifier.webp",
+        "src/assets/SkillNear-Service-Icons/water-purifier.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_b04c2190a8bb",
+      "sourceType": "src_asset",
+      "currentRelPath": "Appliance Repair/Water Purifier/water-purifier.webp",
+      "url": "/project-assets/Appliance%20Repair/Water%20Purifier/water-purifier.webp",
+      "sha256": "bb0c4f0f811b4591da6be5f7fd9f6c8f873dbf6929782202de1dcba110637648",
+      "version": "bb0c4f0f",
+      "sizeBytes": 9494,
+      "filename": "water-purifier.webp",
+      "folderPath": "src/assets/Appliance Repair/Water Purifier",
+      "folderSegments": [
+        "src/assets",
+        "Appliance Repair",
+        "Water Purifier"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Water Purifier/water-purifier.webp",
+        "/project-assets/Water%20Purifier/water-purifier.webp",
+        "src/assets/Appliance Repair/Water Purifier/water-purifier.webp",
+        "/project-assets/Appliance Repair/Water Purifier/water-purifier.webp",
+        "/project-assets/SkillNear-Service-Icons/WebP/water-purifier.webp",
+        "SkillNear-Service-Icons/WebP/water-purifier.webp",
+        "src/assets/SkillNear-Service-Icons/WebP/water-purifier.webp",
+        "/project-assets/SkillNear-Service-Icons/water-purifier.webp",
+        "SkillNear-Service-Icons/water-purifier.webp",
+        "src/assets/SkillNear-Service-Icons/water-purifier.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_87d87f76a082",
+      "sourceType": "src_asset",
+      "currentRelPath": "Carpenter/bed.png",
+      "url": "/project-assets/Carpenter/bed.png",
+      "sha256": "4dde4d070887f0fc5f4fd8646e34985c2d5567c422f5c468739809c12181e10a",
+      "version": "4dde4d07",
+      "sizeBytes": 140162,
+      "filename": "bed.png",
+      "folderPath": "src/assets/Carpenter",
+      "folderSegments": [
+        "src/assets",
+        "Carpenter"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Carpenter/bed.png",
+        "/project-assets/SkillNear-Service-Icons/Carpenter/bed.png",
+        "SkillNear-Service-Icons/Carpenter/bed.png",
+        "src/assets/SkillNear-Service-Icons/Carpenter/bed.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_2d2a5dcd513d",
+      "sourceType": "src_asset",
+      "currentRelPath": "Carpenter/book-a-consultation.png",
+      "url": "/project-assets/Carpenter/book-a-consultation.png",
+      "sha256": "abecb70ee55a8470c5158b556cdc8a5ab211638e283854a6f0604e5d09886ddd",
+      "version": "abecb70e",
+      "sizeBytes": 148352,
+      "filename": "book-a-consultation.png",
+      "folderPath": "src/assets/Carpenter",
+      "folderSegments": [
+        "src/assets",
+        "Carpenter"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Carpenter/book-a-consultation.png",
+        "/project-assets/SkillNear-Service-Icons/Carpenter/book-a-consultation.png",
+        "SkillNear-Service-Icons/Carpenter/book-a-consultation.png",
+        "src/assets/SkillNear-Service-Icons/Carpenter/book-a-consultation.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_91900dd46391",
+      "sourceType": "src_asset",
+      "currentRelPath": "Carpenter/clothes-hanger.png",
+      "url": "/project-assets/Carpenter/clothes-hanger.png",
+      "sha256": "967e7ad9893a65f368d42737bedc6b75a444885d53dc3bd57917432c2bb160ba",
+      "version": "967e7ad9",
+      "sizeBytes": 146649,
+      "filename": "clothes-hanger.png",
+      "folderPath": "src/assets/Carpenter",
+      "folderSegments": [
+        "src/assets",
+        "Carpenter"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Carpenter/clothes-hanger.png",
+        "/project-assets/SkillNear-Service-Icons/Carpenter/clothes-hanger.png",
+        "SkillNear-Service-Icons/Carpenter/clothes-hanger.png",
+        "src/assets/SkillNear-Service-Icons/Carpenter/clothes-hanger.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_ccb6952ab828",
+      "sourceType": "src_asset",
+      "currentRelPath": "Carpenter/cupboard-and-drawer.png",
+      "url": "/project-assets/Carpenter/cupboard-and-drawer.png",
+      "sha256": "ac0e0c9f2372377a4c546f7d8186f217fd91456952915bf7ab2274d1def376c1",
+      "version": "ac0e0c9f",
+      "sizeBytes": 139141,
+      "filename": "cupboard-and-drawer.png",
+      "folderPath": "src/assets/Carpenter",
+      "folderSegments": [
+        "src/assets",
+        "Carpenter"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Carpenter/cupboard-and-drawer.png",
+        "/project-assets/SkillNear-Service-Icons/Carpenter/cupboard-and-drawer.png",
+        "SkillNear-Service-Icons/Carpenter/cupboard-and-drawer.png",
+        "src/assets/SkillNear-Service-Icons/Carpenter/cupboard-and-drawer.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_00b752f26349",
+      "sourceType": "src_asset",
+      "currentRelPath": "Carpenter/door.png",
+      "url": "/project-assets/Carpenter/door.png",
+      "sha256": "eeee7d87985740daca33469630529e26c1aca72ca3db862de45ca5b2d84dcfb4",
+      "version": "eeee7d87",
+      "sizeBytes": 133398,
+      "filename": "door.png",
+      "folderPath": "src/assets/Carpenter",
+      "folderSegments": [
+        "src/assets",
+        "Carpenter"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Carpenter/door.png",
+        "/project-assets/SkillNear-Service-Icons/Carpenter/door.png",
+        "SkillNear-Service-Icons/Carpenter/door.png",
+        "src/assets/SkillNear-Service-Icons/Carpenter/door.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_3faa539226b2",
+      "sourceType": "src_asset",
+      "currentRelPath": "Carpenter/drill-and-hang.png",
+      "url": "/project-assets/Carpenter/drill-and-hang.png",
+      "sha256": "4c475c789ecda4608b0cb4fa55322effa54419febb2e18ed3df4fee02fc3ed5b",
+      "version": "4c475c78",
+      "sizeBytes": 144668,
+      "filename": "drill-and-hang.png",
+      "folderPath": "src/assets/Carpenter",
+      "folderSegments": [
+        "src/assets",
+        "Carpenter"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Carpenter/drill-and-hang.png",
+        "/project-assets/SkillNear-Service-Icons/Carpenter/drill-and-hang.png",
+        "SkillNear-Service-Icons/Carpenter/drill-and-hang.png",
+        "src/assets/SkillNear-Service-Icons/Carpenter/drill-and-hang.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_a61125d0a4f0",
+      "sourceType": "src_asset",
+      "currentRelPath": "Carpenter/furniture-repair.png",
+      "url": "/project-assets/Carpenter/furniture-repair.png",
+      "sha256": "18d9e884b537b99bfa3dd6b2026380a8a22d23ad76be4d2d8ff9096bb7cfc87a",
+      "version": "18d9e884",
+      "sizeBytes": 152649,
+      "filename": "furniture-repair.png",
+      "folderPath": "src/assets/Carpenter",
+      "folderSegments": [
+        "src/assets",
+        "Carpenter"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Carpenter/furniture-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Carpenter/furniture-repair.png",
+        "SkillNear-Service-Icons/Carpenter/furniture-repair.png",
+        "src/assets/SkillNear-Service-Icons/Carpenter/furniture-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_b3575e46a316",
+      "sourceType": "src_asset",
+      "currentRelPath": "Carpenter/window-and-curtain.png",
+      "url": "/project-assets/Carpenter/window-and-curtain.png",
+      "sha256": "ca76257736ba838ac3a1deecbab25f29e744d1d58f6ef769be797211829c3617",
+      "version": "ca762577",
+      "sizeBytes": 184808,
+      "filename": "window-and-curtain.png",
+      "folderPath": "src/assets/Carpenter",
+      "folderSegments": [
+        "src/assets",
+        "Carpenter"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Carpenter/window-and-curtain.png",
+        "/project-assets/SkillNear-Service-Icons/Carpenter/window-and-curtain.png",
+        "SkillNear-Service-Icons/Carpenter/window-and-curtain.png",
+        "src/assets/SkillNear-Service-Icons/Carpenter/window-and-curtain.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_cb825e03a8d1",
+      "sourceType": "src_asset",
+      "currentRelPath": "categories/ac_repair.png",
+      "url": "/project-assets/categories/ac_repair.png",
+      "sha256": "712b459476819d2d9486b741b0bf754dd128f41afc5695ed70c9e126914222d2",
+      "version": "712b4594",
+      "sizeBytes": 707376,
+      "filename": "ac_repair.png",
+      "folderPath": "src/assets/categories",
+      "folderSegments": [
+        "src/assets",
+        "categories"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "/images/categories/ac_repair.png",
+        "images/categories/ac_repair.png",
+        "src/assets/categories/ac_repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_51f94756459c",
+      "sourceType": "src_asset",
+      "currentRelPath": "categories/carpenters.png",
+      "url": "/project-assets/categories/carpenters.png",
+      "sha256": "d2d18176bba7d29bd0084b4df7aa95b5510d6027226c77688fc3fdbb1984e313",
+      "version": "d2d18176",
+      "sizeBytes": 742002,
+      "filename": "carpenters.png",
+      "folderPath": "src/assets/categories",
+      "folderSegments": [
+        "src/assets",
+        "categories"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "/images/categories/carpenters.png",
+        "images/categories/carpenters.png",
+        "src/assets/categories/carpenters.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_0d63f254b375",
+      "sourceType": "src_asset",
+      "currentRelPath": "categories/cleaning.png",
+      "url": "/project-assets/categories/cleaning.png",
+      "sha256": "4b871ae38351170f2cf3deca9b10d375872226e0a47d93284d2e9f8be8c08e7f",
+      "version": "4b871ae3",
+      "sizeBytes": 691651,
+      "filename": "cleaning.png",
+      "folderPath": "src/assets/categories",
+      "folderSegments": [
+        "src/assets",
+        "categories"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "/images/categories/cleaning.png",
+        "images/categories/cleaning.png",
+        "src/assets/categories/cleaning.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_0a3e2e5439a8",
+      "sourceType": "src_asset",
+      "currentRelPath": "categories/electricians.png",
+      "url": "/project-assets/categories/electricians.png",
+      "sha256": "74457463b2f9384c0f8d31af28ee4712a70fe95158242c2832d8fa9dd4024a2a",
+      "version": "74457463",
+      "sizeBytes": 744633,
+      "filename": "electricians.png",
+      "folderPath": "src/assets/categories",
+      "folderSegments": [
+        "src/assets",
+        "categories"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "/images/categories/electricians.png",
+        "images/categories/electricians.png",
+        "src/assets/categories/electricians.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_17c20c2008dd",
+      "sourceType": "src_asset",
+      "currentRelPath": "categories/painters.png",
+      "url": "/project-assets/categories/painters.png",
+      "sha256": "ab6e0c50f62321f709f540d907707f9575da966b127e9471860a6cbd965f032d",
+      "version": "ab6e0c50",
+      "sizeBytes": 694670,
+      "filename": "painters.png",
+      "folderPath": "src/assets/categories",
+      "folderSegments": [
+        "src/assets",
+        "categories"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "/images/categories/painters.png",
+        "images/categories/painters.png",
+        "src/assets/categories/painters.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_63a8a7030252",
+      "sourceType": "src_asset",
+      "currentRelPath": "categories/plumbers.png",
+      "url": "/project-assets/categories/plumbers.png",
+      "sha256": "adda4c2b97a5b6de2853552fd06dc79942238920c1a7e97b2f4d6ed005b786f4",
+      "version": "adda4c2b",
+      "sizeBytes": 681913,
+      "filename": "plumbers.png",
+      "folderPath": "src/assets/categories",
+      "folderSegments": [
+        "src/assets",
+        "categories"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "/images/categories/plumbers.png",
+        "images/categories/plumbers.png",
+        "src/assets/categories/plumbers.png"
+      ],
+      "replacedFromHash": "77af778b51abd4a3c51c5ddd97204a9c3ae614ebccb75a606c3b6865aed6744e",
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_998ec0e571ab",
+      "sourceType": "src_asset",
+      "currentRelPath": "categories/salon.png",
+      "url": "/project-assets/categories/salon.png",
+      "sha256": "8834cbb27478a8ca2f57d083738615684d836ac94dfe2817a9f4234c1cc9091e",
+      "version": "8834cbb2",
+      "sizeBytes": 787211,
+      "filename": "salon.png",
+      "folderPath": "src/assets/categories",
+      "folderSegments": [
+        "src/assets",
+        "categories"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "/images/categories/salon.png",
+        "images/categories/salon.png",
+        "src/assets/categories/salon.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_ebead164420c",
+      "sourceType": "src_asset",
+      "currentRelPath": "categories/shops.png",
+      "url": "/project-assets/categories/shops.png",
+      "sha256": "e45d1e3423feae0ab3bf658cee8e7d824d9ddb4da9191b6f918c5b7ac8538299",
+      "version": "e45d1e34",
+      "sizeBytes": 957815,
+      "filename": "shops.png",
+      "folderPath": "src/assets/categories",
+      "folderSegments": [
+        "src/assets",
+        "categories"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "/images/categories/shops.png",
+        "images/categories/shops.png",
+        "src/assets/categories/shops.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_84785956d4c2",
+      "sourceType": "src_asset",
+      "currentRelPath": "categories/technical.png",
+      "url": "/project-assets/categories/technical.png",
+      "sha256": "ff8e5d1d9f1fcf80886a1754f916b01f0186beff8b8b4e6e0a57087121545157",
+      "version": "ff8e5d1d",
+      "sizeBytes": 734430,
+      "filename": "technical.png",
+      "folderPath": "src/assets/categories",
+      "folderSegments": [
+        "src/assets",
+        "categories"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "/images/categories/technical.png",
+        "images/categories/technical.png",
+        "src/assets/categories/technical.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_efd048ccab9c",
+      "sourceType": "src_asset",
+      "currentRelPath": "categories/tutors.png",
+      "url": "/project-assets/categories/tutors.png",
+      "sha256": "7d1ebd1d282e436f005000279b60898af79b5c85ade8621b8e1e35eca613ede3",
+      "version": "7d1ebd1d",
+      "sizeBytes": 678914,
+      "filename": "tutors.png",
+      "folderPath": "src/assets/categories",
+      "folderSegments": [
+        "src/assets",
+        "categories"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "/images/categories/tutors.png",
+        "images/categories/tutors.png",
+        "src/assets/categories/tutors.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_409ba80c77c2",
+      "sourceType": "src_asset",
+      "currentRelPath": "catg/acRepair.png",
+      "url": "/project-assets/catg/acRepair.png",
+      "sha256": "63ccf3a9c34c617f368e094dfce5a5357625ca48794df2ee5aa09cacec656308",
+      "version": "63ccf3a9",
+      "sizeBytes": 914065,
+      "filename": "acRepair.png",
+      "folderPath": "src/assets/catg",
+      "folderSegments": [
+        "src/assets",
+        "catg"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/catg/acRepair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_048652c2e2fb",
+      "sourceType": "src_asset",
+      "currentRelPath": "catg/allCategoryLineup.png",
+      "url": "/project-assets/catg/allCategoryLineup.png",
+      "sha256": "8a84f71f2ce9fb296d50033b9ebd1f2e13f07e22bef986774d7e26cd01633ae6",
+      "version": "8a84f71f",
+      "sizeBytes": 621335,
+      "filename": "allCategoryLineup.png",
+      "folderPath": "src/assets/catg",
+      "folderSegments": [
+        "src/assets",
+        "catg"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/catg/allCategoryLineup.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_c1a43eca7a3d",
+      "sourceType": "src_asset",
+      "currentRelPath": "catg/carpenter.png",
+      "url": "/project-assets/catg/carpenter.png",
+      "sha256": "e4819f3452724c36bace046c8dda300524514ecbd215d292903d86823456c624",
+      "version": "e4819f34",
+      "sizeBytes": 1009605,
+      "filename": "carpenter.png",
+      "folderPath": "src/assets/catg",
+      "folderSegments": [
+        "src/assets",
+        "catg"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/catg/carpenter.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_55efc2110260",
+      "sourceType": "src_asset",
+      "currentRelPath": "catg/cleaning.png",
+      "url": "/project-assets/catg/cleaning.png",
+      "sha256": "086c733bb95725d46177626d399cf246084c18c9df28e95d6a608a7082968301",
+      "version": "086c733b",
+      "sizeBytes": 860057,
+      "filename": "cleaning.png",
+      "folderPath": "src/assets/catg",
+      "folderSegments": [
+        "src/assets",
+        "catg"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/catg/cleaning.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_2fc3c17f466c",
+      "sourceType": "src_asset",
+      "currentRelPath": "catg/homeRepair.png",
+      "url": "/project-assets/catg/homeRepair.png",
+      "sha256": "e69e22896dc89984c7ab2b58c22f1e7cce8252f9a2d636d984f44febef01fcc2",
+      "version": "e69e2289",
+      "sizeBytes": 1343931,
+      "filename": "homeRepair.png",
+      "folderPath": "src/assets/catg",
+      "folderSegments": [
+        "src/assets",
+        "catg"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/catg/homeRepair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_4b53260cd6f5",
+      "sourceType": "src_asset",
+      "currentRelPath": "catg/menSalon.png",
+      "url": "/project-assets/catg/menSalon.png",
+      "sha256": "b0594a624458b993d8d0b428cb3ea77bcad625ecfce1ec851cc713442e31708e",
+      "version": "b0594a62",
+      "sizeBytes": 1368111,
+      "filename": "menSalon.png",
+      "folderPath": "src/assets/catg",
+      "folderSegments": [
+        "src/assets",
+        "catg"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/catg/menSalon.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_f676a9ddfe4e",
+      "sourceType": "src_asset",
+      "currentRelPath": "catg/painters.png",
+      "url": "/project-assets/catg/painters.png",
+      "sha256": "5e5a27988a72193704e1a73e1f8437bdfa1015bea31329d8c63cd4c652a35740",
+      "version": "5e5a2798",
+      "sizeBytes": 958254,
+      "filename": "painters.png",
+      "folderPath": "src/assets/catg",
+      "folderSegments": [
+        "src/assets",
+        "catg"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/catg/painters.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_135a6971ac10",
+      "sourceType": "src_asset",
+      "currentRelPath": "catg/plumbing.png",
+      "url": "/project-assets/catg/plumbing.png",
+      "sha256": "60c693eed566eab25a996113ef386c0927910067bbc4ae215d84063168e31ede",
+      "version": "60c693ee",
+      "sizeBytes": 895969,
+      "filename": "plumbing.png",
+      "folderPath": "src/assets/catg",
+      "folderSegments": [
+        "src/assets",
+        "catg"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/catg/plumbing.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_bcf55ed48f3e",
+      "sourceType": "src_asset",
+      "currentRelPath": "catg/tutors.png",
+      "url": "/project-assets/catg/tutors.png",
+      "sha256": "423dc3fd06b7bdb78147ce6d62fe734a261c1dc71bc029757375ec8c06b3682d",
+      "version": "423dc3fd",
+      "sizeBytes": 1032852,
+      "filename": "tutors.png",
+      "folderPath": "src/assets/catg",
+      "folderSegments": [
+        "src/assets",
+        "catg"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/catg/tutors.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_78b86fb09628",
+      "sourceType": "src_asset",
+      "currentRelPath": "catg/womenSolon.png",
+      "url": "/project-assets/catg/womenSolon.png",
+      "sha256": "7c3083bfb692077b38108492f438bdcdc6af5cf1d5c00e74ae83e19b3233ff4b",
+      "version": "7c3083bf",
+      "sizeBytes": 798450,
+      "filename": "womenSolon.png",
+      "folderPath": "src/assets/catg",
+      "folderSegments": [
+        "src/assets",
+        "catg"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/catg/womenSolon.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_306429b10225",
+      "sourceType": "src_asset",
+      "currentRelPath": "Cleaning/bathroom-and-kitchen-cleaning.png",
+      "url": "/project-assets/Cleaning/bathroom-and-kitchen-cleaning.png",
+      "sha256": "fd10f13f64a2b81da72a50619b0a2d8a310e70e91ddf7339784e60e682c66196",
+      "version": "fd10f13f",
+      "sizeBytes": 208081,
+      "filename": "bathroom-and-kitchen-cleaning.png",
+      "folderPath": "src/assets/Cleaning",
+      "folderSegments": [
+        "src/assets",
+        "Cleaning"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Cleaning/bathroom-and-kitchen-cleaning.png",
+        "/project-assets/SkillNear-Service-Icons/Cleaning/bathroom-and-kitchen-cleaning.png",
+        "SkillNear-Service-Icons/Cleaning/bathroom-and-kitchen-cleaning.png",
+        "src/assets/SkillNear-Service-Icons/Cleaning/bathroom-and-kitchen-cleaning.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_cfd5a05948fc",
+      "sourceType": "src_asset",
+      "currentRelPath": "Cleaning/cleaning.webp",
+      "url": "/project-assets/Cleaning/cleaning.webp",
+      "sha256": "59d04d1d3e753b1c8dbc33c40468d5183a93e818db5faba9616b88f9466184fa",
+      "version": "59d04d1d",
+      "sizeBytes": 14912,
+      "filename": "cleaning.webp",
+      "folderPath": "src/assets/Cleaning",
+      "folderSegments": [
+        "src/assets",
+        "Cleaning"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Cleaning/cleaning.webp",
+        "/project-assets/SkillNear-Service-Icons/WebP/cleaning.webp",
+        "SkillNear-Service-Icons/WebP/cleaning.webp",
+        "src/assets/SkillNear-Service-Icons/WebP/cleaning.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_3c08c0238289",
+      "sourceType": "src_asset",
+      "currentRelPath": "Cleaning/full-home-book-by-room-cleaning.png",
+      "url": "/project-assets/Cleaning/full-home-book-by-room-cleaning.png",
+      "sha256": "f44fb654f816419252635d4a46782a05fae2578045394ec35a6089062f8baa97",
+      "version": "f44fb654",
+      "sizeBytes": 243030,
+      "filename": "full-home-book-by-room-cleaning.png",
+      "folderPath": "src/assets/Cleaning",
+      "folderSegments": [
+        "src/assets",
+        "Cleaning"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Cleaning/full-home-book-by-room-cleaning.png",
+        "/project-assets/SkillNear-Service-Icons/Cleaning/full-home-book-by-room-cleaning.png",
+        "SkillNear-Service-Icons/Cleaning/full-home-book-by-room-cleaning.png",
+        "src/assets/SkillNear-Service-Icons/Cleaning/full-home-book-by-room-cleaning.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_fa1c4da1858d",
+      "sourceType": "src_asset",
+      "currentRelPath": "Cleaning/sofa-and-carpet-cleaning.png",
+      "url": "/project-assets/Cleaning/sofa-and-carpet-cleaning.png",
+      "sha256": "6dd99850a83cb5acf004228236e89cfb41de8724b1b9bde89421945eb83a0ccd",
+      "version": "6dd99850",
+      "sizeBytes": 307670,
+      "filename": "sofa-and-carpet-cleaning.png",
+      "folderPath": "src/assets/Cleaning",
+      "folderSegments": [
+        "src/assets",
+        "Cleaning"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Cleaning/sofa-and-carpet-cleaning.png",
+        "/project-assets/SkillNear-Service-Icons/Cleaning/sofa-and-carpet-cleaning.png",
+        "SkillNear-Service-Icons/Cleaning/sofa-and-carpet-cleaning.png",
+        "src/assets/SkillNear-Service-Icons/Cleaning/sofa-and-carpet-cleaning.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_dbd741f67f74",
+      "sourceType": "src_asset",
+      "currentRelPath": "Cleaning/weekly-bi-monthly-bathroom-cleaning.png",
+      "url": "/project-assets/Cleaning/weekly-bi-monthly-bathroom-cleaning.png",
+      "sha256": "94e0757afdf32298f193620fefb632f122c03e13e5725bebb63c4dfa0b81272a",
+      "version": "94e0757a",
+      "sizeBytes": 210021,
+      "filename": "weekly-bi-monthly-bathroom-cleaning.png",
+      "folderPath": "src/assets/Cleaning",
+      "folderSegments": [
+        "src/assets",
+        "Cleaning"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Cleaning/weekly-bi-monthly-bathroom-cleaning.png",
+        "/project-assets/SkillNear-Service-Icons/Cleaning/weekly-bi-monthly-bathroom-cleaning.png",
+        "SkillNear-Service-Icons/Cleaning/weekly-bi-monthly-bathroom-cleaning.png",
+        "src/assets/SkillNear-Service-Icons/Cleaning/weekly-bi-monthly-bathroom-cleaning.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_c3463944dc70",
+      "sourceType": "src_asset",
+      "currentRelPath": "Electrician/appliance.png",
+      "url": "/project-assets/Electrician/appliance.png",
+      "sha256": "7e6382a540a31fda39a3fa7a48a8393f1d4e50f02cd13c8ccdf70484c4d27a74",
+      "version": "7e6382a5",
+      "sizeBytes": 145585,
+      "filename": "appliance.png",
+      "folderPath": "src/assets/Electrician",
+      "folderSegments": [
+        "src/assets",
+        "Electrician"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Electrician/appliance.png",
+        "/project-assets/SkillNear-Service-Icons/Electrician/appliance.png",
+        "SkillNear-Service-Icons/Electrician/appliance.png",
+        "src/assets/SkillNear-Service-Icons/Electrician/appliance.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_ce8c10561fd7",
+      "sourceType": "src_asset",
+      "currentRelPath": "Electrician/book-a-consultation.png",
+      "url": "/project-assets/Electrician/book-a-consultation.png",
+      "sha256": "e77592c4778396836500b34a04169eadcd063581a3c2d7a681b6e7ca8590dea5",
+      "version": "e77592c4",
+      "sizeBytes": 147970,
+      "filename": "book-a-consultation.png",
+      "folderPath": "src/assets/Electrician",
+      "folderSegments": [
+        "src/assets",
+        "Electrician"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Electrician/book-a-consultation.png",
+        "/project-assets/SkillNear-Service-Icons/Electrician/book-a-consultation.png",
+        "SkillNear-Service-Icons/Electrician/book-a-consultation.png",
+        "src/assets/SkillNear-Service-Icons/Electrician/book-a-consultation.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_631ed45a4d89",
+      "sourceType": "src_asset",
+      "currentRelPath": "Electrician/doorbell.png",
+      "url": "/project-assets/Electrician/doorbell.png",
+      "sha256": "526d9fb55e0842a1014f7db88909481a5c86b27f8c3eb6128ff04a197617098e",
+      "version": "526d9fb5",
+      "sizeBytes": 84111,
+      "filename": "doorbell.png",
+      "folderPath": "src/assets/Electrician",
+      "folderSegments": [
+        "src/assets",
+        "Electrician"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Electrician/doorbell.png",
+        "/project-assets/SkillNear-Service-Icons/Electrician/doorbell.png",
+        "SkillNear-Service-Icons/Electrician/doorbell.png",
+        "src/assets/SkillNear-Service-Icons/Electrician/doorbell.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_a804c74b2e1b",
+      "sourceType": "src_asset",
+      "currentRelPath": "Electrician/fan.png",
+      "url": "/project-assets/Electrician/fan.png",
+      "sha256": "ee72190e1e4c8176615e91b5d778b65bf527ae309f103e52be86dec6b14dfe74",
+      "version": "ee72190e",
+      "sizeBytes": 75163,
+      "filename": "fan.png",
+      "folderPath": "src/assets/Electrician",
+      "folderSegments": [
+        "src/assets",
+        "Electrician"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Electrician/fan.png",
+        "/project-assets/SkillNear-Service-Icons/Electrician/fan.png",
+        "SkillNear-Service-Icons/Electrician/fan.png",
+        "src/assets/SkillNear-Service-Icons/Electrician/fan.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_d0adc1b8b905",
+      "sourceType": "src_asset",
+      "currentRelPath": "Electrician/inverter-and-stabiliser.png",
+      "url": "/project-assets/Electrician/inverter-and-stabiliser.png",
+      "sha256": "5d453f9a5a819ee183eadc00e09d4a636eb74a52941ef2690498520d044f0fc3",
+      "version": "5d453f9a",
+      "sizeBytes": 122530,
+      "filename": "inverter-and-stabiliser.png",
+      "folderPath": "src/assets/Electrician",
+      "folderSegments": [
+        "src/assets",
+        "Electrician"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Electrician/inverter-and-stabiliser.png",
+        "/project-assets/SkillNear-Service-Icons/Electrician/inverter-and-stabiliser.png",
+        "SkillNear-Service-Icons/Electrician/inverter-and-stabiliser.png",
+        "src/assets/SkillNear-Service-Icons/Electrician/inverter-and-stabiliser.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_fe271750f347",
+      "sourceType": "src_asset",
+      "currentRelPath": "Electrician/mcb-and-submeter.png",
+      "url": "/project-assets/Electrician/mcb-and-submeter.png",
+      "sha256": "2cbbfde917503f788213a5ca3b1e4451b938c4df9ca13e7b279b3dd692d113fa",
+      "version": "2cbbfde9",
+      "sizeBytes": 144410,
+      "filename": "mcb-and-submeter.png",
+      "folderPath": "src/assets/Electrician",
+      "folderSegments": [
+        "src/assets",
+        "Electrician"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Electrician/mcb-and-submeter.png",
+        "/project-assets/SkillNear-Service-Icons/Electrician/mcb-and-submeter.png",
+        "SkillNear-Service-Icons/Electrician/mcb-and-submeter.png",
+        "src/assets/SkillNear-Service-Icons/Electrician/mcb-and-submeter.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_00df1326d5a3",
+      "sourceType": "src_asset",
+      "currentRelPath": "Electrician/switch-and-socket.png",
+      "url": "/project-assets/Electrician/switch-and-socket.png",
+      "sha256": "19c5c1270890bf342ee8709f9facec3ea114ce9298ca70ebefbc91fbd9ff1f0a",
+      "version": "19c5c127",
+      "sizeBytes": 96260,
+      "filename": "switch-and-socket.png",
+      "folderPath": "src/assets/Electrician",
+      "folderSegments": [
+        "src/assets",
+        "Electrician"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Electrician/switch-and-socket.png",
+        "/project-assets/SkillNear-Service-Icons/Electrician/switch-and-socket.png",
+        "SkillNear-Service-Icons/Electrician/switch-and-socket.png",
+        "src/assets/SkillNear-Service-Icons/Electrician/switch-and-socket.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_a008b306d342",
+      "sourceType": "src_asset",
+      "currentRelPath": "Electrician/wall-and-ceiling-light.png",
+      "url": "/project-assets/Electrician/wall-and-ceiling-light.png",
+      "sha256": "b11c109dfda7ac7dfffd629bcc022fb85b4f19d6125ee0ff38f9fa90b2cc7212",
+      "version": "b11c109d",
+      "sizeBytes": 78777,
+      "filename": "wall-and-ceiling-light.png",
+      "folderPath": "src/assets/Electrician",
+      "folderSegments": [
+        "src/assets",
+        "Electrician"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Electrician/wall-and-ceiling-light.png",
+        "/project-assets/SkillNear-Service-Icons/Electrician/wall-and-ceiling-light.png",
+        "SkillNear-Service-Icons/Electrician/wall-and-ceiling-light.png",
+        "src/assets/SkillNear-Service-Icons/Electrician/wall-and-ceiling-light.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_ccb8c0cf912e",
+      "sourceType": "src_asset",
+      "currentRelPath": "Electrician/wiring.png",
+      "url": "/project-assets/Electrician/wiring.png",
+      "sha256": "65bc2648205c499bb8dd38390f378b388668bca514460f6200726161f42e5abc",
+      "version": "65bc2648",
+      "sizeBytes": 98559,
+      "filename": "wiring.png",
+      "folderPath": "src/assets/Electrician",
+      "folderSegments": [
+        "src/assets",
+        "Electrician"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Electrician/wiring.png",
+        "/project-assets/SkillNear-Service-Icons/Electrician/wiring.png",
+        "SkillNear-Service-Icons/Electrician/wiring.png",
+        "src/assets/SkillNear-Service-Icons/Electrician/wiring.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_0a8511975d31",
+      "sourceType": "src_asset",
+      "currentRelPath": "Home-Repairs-and-Upgrades-Images/decorative-lights-installation.webp",
+      "url": "/project-assets/Home-Repairs-and-Upgrades-Images/decorative-lights-installation.webp",
+      "sha256": "d34107786b1973049052c6660d4dfb41aa765eab887b82d3ad04eaee3a24c93d",
+      "version": "d3410778",
+      "sizeBytes": 44612,
+      "filename": "decorative-lights-installation.webp",
+      "folderPath": "src/assets/Home-Repairs-and-Upgrades-Images",
+      "folderSegments": [
+        "src/assets",
+        "Home-Repairs-and-Upgrades-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Home-Repairs-and-Upgrades-Images/decorative-lights-installation.webp",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/decorative-lights-installation.webp",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/decorative-lights-installation.webp",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/decorative-lights-installation.webp",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/png/decorative-lights-installation.png",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/png/decorative-lights-installation.png",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/png/decorative-lights-installation.png",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/webp/decorative-lights-installation.webp",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/webp/decorative-lights-installation.webp",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/webp/decorative-lights-installation.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_86dc323a3a15",
+      "sourceType": "src_asset",
+      "currentRelPath": "Home-Repairs-and-Upgrades-Images/drill-and-hang-wall-decor.webp",
+      "url": "/project-assets/Home-Repairs-and-Upgrades-Images/drill-and-hang-wall-decor.webp",
+      "sha256": "f6d0ec2c5e5f75ea33a33a272f95bfb74e51ceeace821b159f6ae8540481fe0d",
+      "version": "f6d0ec2c",
+      "sizeBytes": 29488,
+      "filename": "drill-and-hang-wall-decor.webp",
+      "folderPath": "src/assets/Home-Repairs-and-Upgrades-Images",
+      "folderSegments": [
+        "src/assets",
+        "Home-Repairs-and-Upgrades-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Home-Repairs-and-Upgrades-Images/drill-and-hang-wall-decor.webp",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/drill-and-hang-wall-decor.webp",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/drill-and-hang-wall-decor.webp",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/drill-and-hang-wall-decor.webp",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/png/drill-and-hang-wall-decor.png",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/png/drill-and-hang-wall-decor.png",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/png/drill-and-hang-wall-decor.png",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/webp/drill-and-hang-wall-decor.webp",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/webp/drill-and-hang-wall-decor.webp",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/webp/drill-and-hang-wall-decor.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_0d33f2ccc6e5",
+      "sourceType": "src_asset",
+      "currentRelPath": "Home-Repairs-and-Upgrades-Images/external-pvc-flush-tank-repair.webp",
+      "url": "/project-assets/Home-Repairs-and-Upgrades-Images/external-pvc-flush-tank-repair.webp",
+      "sha256": "364d0a1ec83dc60d1544223ac7459d9eef4ab67b2614cdd50ebed370672d060d",
+      "version": "364d0a1e",
+      "sizeBytes": 27528,
+      "filename": "external-pvc-flush-tank-repair.webp",
+      "folderPath": "src/assets/Home-Repairs-and-Upgrades-Images",
+      "folderSegments": [
+        "src/assets",
+        "Home-Repairs-and-Upgrades-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Home-Repairs-and-Upgrades-Images/external-pvc-flush-tank-repair.webp",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/external-pvc-flush-tank-repair.webp",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/external-pvc-flush-tank-repair.webp",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/external-pvc-flush-tank-repair.webp",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/png/external-pvc-flush-tank-repair.png",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/png/external-pvc-flush-tank-repair.png",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/png/external-pvc-flush-tank-repair.png",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/webp/external-pvc-flush-tank-repair.webp",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/webp/external-pvc-flush-tank-repair.webp",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/webp/external-pvc-flush-tank-repair.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_cda14ed73c0d",
+      "sourceType": "src_asset",
+      "currentRelPath": "Home-Repairs-and-Upgrades-Images/minor-wooden-door-repair.webp",
+      "url": "/project-assets/Home-Repairs-and-Upgrades-Images/minor-wooden-door-repair.webp",
+      "sha256": "dd762017a967d88f44c13ffe5d29430b02774fc734573c9c7cf8238db38f1f23",
+      "version": "dd762017",
+      "sizeBytes": 39154,
+      "filename": "minor-wooden-door-repair.webp",
+      "folderPath": "src/assets/Home-Repairs-and-Upgrades-Images",
+      "folderSegments": [
+        "src/assets",
+        "Home-Repairs-and-Upgrades-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Home-Repairs-and-Upgrades-Images/minor-wooden-door-repair.webp",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/minor-wooden-door-repair.webp",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/minor-wooden-door-repair.webp",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/minor-wooden-door-repair.webp",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/png/minor-wooden-door-repair.png",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/png/minor-wooden-door-repair.png",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/png/minor-wooden-door-repair.png",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/webp/minor-wooden-door-repair.webp",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/webp/minor-wooden-door-repair.webp",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/webp/minor-wooden-door-repair.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_91014c4cda09",
+      "sourceType": "src_asset",
+      "currentRelPath": "Home-Repairs-and-Upgrades-Images/switchboard-switchbox-repair.webp",
+      "url": "/project-assets/Home-Repairs-and-Upgrades-Images/switchboard-switchbox-repair.webp",
+      "sha256": "ada86ab3eb1e382c965069f3498d87667fffb4a47b19b02b218c3d6fcbb3d668",
+      "version": "ada86ab3",
+      "sizeBytes": 31720,
+      "filename": "switchboard-switchbox-repair.webp",
+      "folderPath": "src/assets/Home-Repairs-and-Upgrades-Images",
+      "folderSegments": [
+        "src/assets",
+        "Home-Repairs-and-Upgrades-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Home-Repairs-and-Upgrades-Images/switchboard-switchbox-repair.webp",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/png/switchboard-switchbox-repair.png",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/png/switchboard-switchbox-repair.png",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/png/switchboard-switchbox-repair.png",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/switchboard-switchbox-repair.webp",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/switchboard-switchbox-repair.webp",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/switchboard-switchbox-repair.webp",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/webp/switchboard-switchbox-repair.webp",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/webp/switchboard-switchbox-repair.webp",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/webp/switchboard-switchbox-repair.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_341ec36cfc4e",
+      "sourceType": "src_asset",
+      "currentRelPath": "Home-Repairs-and-Upgrades-Images/tap-repair.webp",
+      "url": "/project-assets/Home-Repairs-and-Upgrades-Images/tap-repair.webp",
+      "sha256": "7582dbdbe145e0556e8d883c8769a3fb27359583fe7b480c700c1a582d4dcbf5",
+      "version": "7582dbdb",
+      "sizeBytes": 41500,
+      "filename": "tap-repair.webp",
+      "folderPath": "src/assets/Home-Repairs-and-Upgrades-Images",
+      "folderSegments": [
+        "src/assets",
+        "Home-Repairs-and-Upgrades-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Home-Repairs-and-Upgrades-Images/tap-repair.webp",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/png/tap-repair.png",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/png/tap-repair.png",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/png/tap-repair.png",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/tap-repair.webp",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/tap-repair.webp",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/tap-repair.webp",
+        "/project-assets/SkillNear-Home-Repairs-and-Upgrades-Images/webp/tap-repair.webp",
+        "SkillNear-Home-Repairs-and-Upgrades-Images/webp/tap-repair.webp",
+        "src/assets/SkillNear-Home-Repairs-and-Upgrades-Images/webp/tap-repair.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_f9453361a856",
+      "sourceType": "src_asset",
+      "currentRelPath": "Painting and Waterproofing/few-rooms-and-walls-painting.png",
+      "url": "/project-assets/Painting%20and%20Waterproofing/few-rooms-and-walls-painting.png",
+      "sha256": "7ed58cb8e56ea0a01049b3b8413dbfe5d5f8def975b67643a6c7f18b83320493",
+      "version": "7ed58cb8",
+      "sizeBytes": 128620,
+      "filename": "few-rooms-and-walls-painting.png",
+      "folderPath": "src/assets/Painting and Waterproofing",
+      "folderSegments": [
+        "src/assets",
+        "Painting and Waterproofing"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Painting & Waterproofing/few-rooms-and-walls-painting.png",
+        "/project-assets/SkillNear-Service-Icons/Painting & Waterproofing/few-rooms-and-walls-painting.png",
+        "src/assets/SkillNear-Service-Icons/Painting & Waterproofing/few-rooms-and-walls-painting.png",
+        "SkillNear-Service-Icons/Painting & Waterproofing/few-rooms-and-walls-painting.png",
+        "/project-assets/SkillNear-Service-Icons/Painting%20%26%20Waterproofing/few-rooms-and-walls-painting.png",
+        "Painting & Waterproofing/few-rooms-and-walls-painting.png",
+        "/project-assets/Painting%20%26%20Waterproofing/few-rooms-and-walls-painting.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:52:24.178Z"
+    },
+    {
+      "assetId": "ast_57319b6e9a18",
+      "sourceType": "src_asset",
+      "currentRelPath": "Painting and Waterproofing/full-home-painting.png",
+      "url": "/project-assets/Painting%20and%20Waterproofing/full-home-painting.png",
+      "sha256": "86a83edfbac87b8f1a5325e95ce6e35c5e01b59973409dae60789f25877417dc",
+      "version": "86a83edf",
+      "sizeBytes": 199329,
+      "filename": "full-home-painting.png",
+      "folderPath": "src/assets/Painting and Waterproofing",
+      "folderSegments": [
+        "src/assets",
+        "Painting and Waterproofing"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Painting & Waterproofing/full-home-painting.png",
+        "/project-assets/SkillNear-Service-Icons/Painting & Waterproofing/full-home-painting.png",
+        "src/assets/SkillNear-Service-Icons/Painting & Waterproofing/full-home-painting.png",
+        "SkillNear-Service-Icons/Painting & Waterproofing/full-home-painting.png",
+        "/project-assets/SkillNear-Service-Icons/Painting%20%26%20Waterproofing/full-home-painting.png",
+        "Painting & Waterproofing/full-home-painting.png",
+        "/project-assets/Painting%20%26%20Waterproofing/full-home-painting.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:52:24.178Z"
+    },
+    {
+      "assetId": "ast_4585357300c9",
+      "sourceType": "src_asset",
+      "currentRelPath": "Salon-at-Home-Images/candle-spa-pedicure.webp",
+      "url": "/project-assets/Salon-at-Home-Images/candle-spa-pedicure.webp",
+      "sha256": "f9f368fde684a8ba63157833e99915b57c853fb4cbf08f138925f896f48abcc8",
+      "version": "f9f368fd",
+      "sizeBytes": 23416,
+      "filename": "candle-spa-pedicure.webp",
+      "folderPath": "src/assets/Salon-at-Home-Images",
+      "folderSegments": [
+        "src/assets",
+        "Salon-at-Home-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Salon-at-Home-Images/candle-spa-pedicure.webp",
+        "/project-assets/SkillNear-Salon-at-Home-Images/PNG/candle-spa-pedicure.png",
+        "SkillNear-Salon-at-Home-Images/PNG/candle-spa-pedicure.png",
+        "src/assets/SkillNear-Salon-at-Home-Images/PNG/candle-spa-pedicure.png",
+        "/project-assets/SkillNear-Salon-at-Home-Images/WebP/candle-spa-pedicure.webp",
+        "SkillNear-Salon-at-Home-Images/WebP/candle-spa-pedicure.webp",
+        "src/assets/SkillNear-Salon-at-Home-Images/WebP/candle-spa-pedicure.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_e62b3faf946a",
+      "sourceType": "src_asset",
+      "currentRelPath": "Salon-at-Home-Images/cherry-blossom-glow-ritual.webp",
+      "url": "/project-assets/Salon-at-Home-Images/cherry-blossom-glow-ritual.webp",
+      "sha256": "d94b4d212dfa09dac286555305703ee2782626dba78b3e6d91a74ca5d6d88d77",
+      "version": "d94b4d21",
+      "sizeBytes": 34308,
+      "filename": "cherry-blossom-glow-ritual.webp",
+      "folderPath": "src/assets/Salon-at-Home-Images",
+      "folderSegments": [
+        "src/assets",
+        "Salon-at-Home-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Salon-at-Home-Images/cherry-blossom-glow-ritual.webp",
+        "/project-assets/SkillNear-Salon-at-Home-Images/PNG/cherry-blossom-glow-ritual.png",
+        "SkillNear-Salon-at-Home-Images/PNG/cherry-blossom-glow-ritual.png",
+        "src/assets/SkillNear-Salon-at-Home-Images/PNG/cherry-blossom-glow-ritual.png",
+        "/project-assets/SkillNear-Salon-at-Home-Images/WebP/cherry-blossom-glow-ritual.webp",
+        "SkillNear-Salon-at-Home-Images/WebP/cherry-blossom-glow-ritual.webp",
+        "src/assets/SkillNear-Salon-at-Home-Images/WebP/cherry-blossom-glow-ritual.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_2932c5ff654d",
+      "sourceType": "src_asset",
+      "currentRelPath": "Salon-at-Home-Images/foot-massage.webp",
+      "url": "/project-assets/Salon-at-Home-Images/foot-massage.webp",
+      "sha256": "396a85a7fd33ef4ca5d148b320dbb6bd2fc7e1e51e166fb1002ec4dfe7a0d947",
+      "version": "396a85a7",
+      "sizeBytes": 21598,
+      "filename": "foot-massage.webp",
+      "folderPath": "src/assets/Salon-at-Home-Images",
+      "folderSegments": [
+        "src/assets",
+        "Salon-at-Home-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Salon-at-Home-Images/foot-massage.webp",
+        "/project-assets/SkillNear-Salon-at-Home-Images/PNG/foot-massage.png",
+        "SkillNear-Salon-at-Home-Images/PNG/foot-massage.png",
+        "src/assets/SkillNear-Salon-at-Home-Images/PNG/foot-massage.png",
+        "/project-assets/SkillNear-Salon-at-Home-Images/WebP/foot-massage.webp",
+        "SkillNear-Salon-at-Home-Images/WebP/foot-massage.webp",
+        "src/assets/SkillNear-Salon-at-Home-Images/WebP/foot-massage.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_8e3da5001768",
+      "sourceType": "src_asset",
+      "currentRelPath": "Salon-at-Home-Images/fruit-cleanup.webp",
+      "url": "/project-assets/Salon-at-Home-Images/fruit-cleanup.webp",
+      "sha256": "e0e247148a8b9b53caca5661952c96266d5041622a0559d0a49637aad4849a6f",
+      "version": "e0e24714",
+      "sizeBytes": 31290,
+      "filename": "fruit-cleanup.webp",
+      "folderPath": "src/assets/Salon-at-Home-Images",
+      "folderSegments": [
+        "src/assets",
+        "Salon-at-Home-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Salon-at-Home-Images/fruit-cleanup.webp",
+        "/project-assets/SkillNear-Salon-at-Home-Images/PNG/fruit-cleanup.png",
+        "SkillNear-Salon-at-Home-Images/PNG/fruit-cleanup.png",
+        "src/assets/SkillNear-Salon-at-Home-Images/PNG/fruit-cleanup.png",
+        "/project-assets/SkillNear-Salon-at-Home-Images/WebP/fruit-cleanup.webp",
+        "SkillNear-Salon-at-Home-Images/WebP/fruit-cleanup.webp",
+        "src/assets/SkillNear-Salon-at-Home-Images/WebP/fruit-cleanup.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_37f46c9b27cb",
+      "sourceType": "src_asset",
+      "currentRelPath": "Salon-at-Home-Images/head-massage.webp",
+      "url": "/project-assets/Salon-at-Home-Images/head-massage.webp",
+      "sha256": "3f4c95b92e61248779a27a37a78a441ae597793fffa614ddcf4706040d14329d",
+      "version": "3f4c95b9",
+      "sizeBytes": 33474,
+      "filename": "head-massage.webp",
+      "folderPath": "src/assets/Salon-at-Home-Images",
+      "folderSegments": [
+        "src/assets",
+        "Salon-at-Home-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Salon-at-Home-Images/head-massage.webp",
+        "/project-assets/SkillNear-Salon-at-Home-Images/PNG/head-massage.png",
+        "SkillNear-Salon-at-Home-Images/PNG/head-massage.png",
+        "src/assets/SkillNear-Salon-at-Home-Images/PNG/head-massage.png",
+        "/project-assets/SkillNear-Salon-at-Home-Images/WebP/head-massage.webp",
+        "SkillNear-Salon-at-Home-Images/WebP/head-massage.webp",
+        "src/assets/SkillNear-Salon-at-Home-Images/WebP/head-massage.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_5860ba27c4d6",
+      "sourceType": "src_asset",
+      "currentRelPath": "Salon-at-Home-Images/korean-glass-hydration-facial.webp",
+      "url": "/project-assets/Salon-at-Home-Images/korean-glass-hydration-facial.webp",
+      "sha256": "67d88ff6a1955df1cd412ede8d7a00025715ccb2f20f6d753a1f48bcabba1846",
+      "version": "67d88ff6",
+      "sizeBytes": 33034,
+      "filename": "korean-glass-hydration-facial.webp",
+      "folderPath": "src/assets/Salon-at-Home-Images",
+      "folderSegments": [
+        "src/assets",
+        "Salon-at-Home-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Salon-at-Home-Images/korean-glass-hydration-facial.webp",
+        "/project-assets/SkillNear-Salon-at-Home-Images/PNG/korean-glass-hydration-facial.png",
+        "SkillNear-Salon-at-Home-Images/PNG/korean-glass-hydration-facial.png",
+        "src/assets/SkillNear-Salon-at-Home-Images/PNG/korean-glass-hydration-facial.png",
+        "/project-assets/SkillNear-Salon-at-Home-Images/WebP/korean-glass-hydration-facial.webp",
+        "SkillNear-Salon-at-Home-Images/WebP/korean-glass-hydration-facial.webp",
+        "src/assets/SkillNear-Salon-at-Home-Images/WebP/korean-glass-hydration-facial.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_7bbf6c5d4a13",
+      "sourceType": "src_asset",
+      "currentRelPath": "Salon-at-Home-Images/peel-off-face-waxing.webp",
+      "url": "/project-assets/Salon-at-Home-Images/peel-off-face-waxing.webp",
+      "sha256": "c735db305182d0db3a2362ae23bdc8a45d20d05978a3280ccff915af4c7f7133",
+      "version": "c735db30",
+      "sizeBytes": 37468,
+      "filename": "peel-off-face-waxing.webp",
+      "folderPath": "src/assets/Salon-at-Home-Images",
+      "folderSegments": [
+        "src/assets",
+        "Salon-at-Home-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Salon-at-Home-Images/peel-off-face-waxing.webp",
+        "/project-assets/SkillNear-Salon-at-Home-Images/PNG/peel-off-face-waxing.png",
+        "SkillNear-Salon-at-Home-Images/PNG/peel-off-face-waxing.png",
+        "src/assets/SkillNear-Salon-at-Home-Images/PNG/peel-off-face-waxing.png",
+        "/project-assets/SkillNear-Salon-at-Home-Images/WebP/peel-off-face-waxing.webp",
+        "SkillNear-Salon-at-Home-Images/WebP/peel-off-face-waxing.webp",
+        "src/assets/SkillNear-Salon-at-Home-Images/WebP/peel-off-face-waxing.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_9cef7c69710c",
+      "sourceType": "src_asset",
+      "currentRelPath": "Salon-at-Home-Images/power-glow-cleanup.webp",
+      "url": "/project-assets/Salon-at-Home-Images/power-glow-cleanup.webp",
+      "sha256": "227257927bf4686206ab0f32d86e41214c9cf1d3a98d2585cf04d3e8aa11559e",
+      "version": "22725792",
+      "sizeBytes": 23100,
+      "filename": "power-glow-cleanup.webp",
+      "folderPath": "src/assets/Salon-at-Home-Images",
+      "folderSegments": [
+        "src/assets",
+        "Salon-at-Home-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Salon-at-Home-Images/power-glow-cleanup.webp",
+        "/project-assets/SkillNear-Salon-at-Home-Images/PNG/power-glow-cleanup.png",
+        "SkillNear-Salon-at-Home-Images/PNG/power-glow-cleanup.png",
+        "src/assets/SkillNear-Salon-at-Home-Images/PNG/power-glow-cleanup.png",
+        "/project-assets/SkillNear-Salon-at-Home-Images/WebP/power-glow-cleanup.webp",
+        "SkillNear-Salon-at-Home-Images/WebP/power-glow-cleanup.webp",
+        "src/assets/SkillNear-Salon-at-Home-Images/WebP/power-glow-cleanup.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_01664842b303",
+      "sourceType": "src_asset",
+      "currentRelPath": "Salon-at-Home-Images/rose-manicure.webp",
+      "url": "/project-assets/Salon-at-Home-Images/rose-manicure.webp",
+      "sha256": "5da66ceb3ffb06c085a64747980889996d43a95edef7b2e6fd1d9a168f4ee218",
+      "version": "5da66ceb",
+      "sizeBytes": 26752,
+      "filename": "rose-manicure.webp",
+      "folderPath": "src/assets/Salon-at-Home-Images",
+      "folderSegments": [
+        "src/assets",
+        "Salon-at-Home-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Salon-at-Home-Images/rose-manicure.webp",
+        "/project-assets/SkillNear-Salon-at-Home-Images/PNG/rose-manicure.png",
+        "SkillNear-Salon-at-Home-Images/PNG/rose-manicure.png",
+        "src/assets/SkillNear-Salon-at-Home-Images/PNG/rose-manicure.png",
+        "/project-assets/SkillNear-Salon-at-Home-Images/WebP/rose-manicure.webp",
+        "SkillNear-Salon-at-Home-Images/WebP/rose-manicure.webp",
+        "src/assets/SkillNear-Salon-at-Home-Images/WebP/rose-manicure.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_cc8287e2543d",
+      "sourceType": "src_asset",
+      "currentRelPath": "Salon-at-Home-Images/shine-and-glow-facial.webp",
+      "url": "/project-assets/Salon-at-Home-Images/shine-and-glow-facial.webp",
+      "sha256": "c8f3a6956f946493a1de29d12989a449c4a2a2168acd0bde26cebf5a322ae61d",
+      "version": "c8f3a695",
+      "sizeBytes": 41866,
+      "filename": "shine-and-glow-facial.webp",
+      "folderPath": "src/assets/Salon-at-Home-Images",
+      "folderSegments": [
+        "src/assets",
+        "Salon-at-Home-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Salon-at-Home-Images/shine-and-glow-facial.webp",
+        "/project-assets/SkillNear-Salon-at-Home-Images/PNG/shine-and-glow-facial.png",
+        "SkillNear-Salon-at-Home-Images/PNG/shine-and-glow-facial.png",
+        "src/assets/SkillNear-Salon-at-Home-Images/PNG/shine-and-glow-facial.png",
+        "/project-assets/SkillNear-Salon-at-Home-Images/WebP/shine-and-glow-facial.webp",
+        "SkillNear-Salon-at-Home-Images/WebP/shine-and-glow-facial.webp",
+        "src/assets/SkillNear-Salon-at-Home-Images/WebP/shine-and-glow-facial.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_34a81ef61fb0",
+      "sourceType": "src_asset",
+      "currentRelPath": "Salon-at-Home-Images/spatula-waxing.webp",
+      "url": "/project-assets/Salon-at-Home-Images/spatula-waxing.webp",
+      "sha256": "bd00b40ab7763976543273442fea4a3065abf5090e076bf23797aed88910815e",
+      "version": "bd00b40a",
+      "sizeBytes": 31858,
+      "filename": "spatula-waxing.webp",
+      "folderPath": "src/assets/Salon-at-Home-Images",
+      "folderSegments": [
+        "src/assets",
+        "Salon-at-Home-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Salon-at-Home-Images/spatula-waxing.webp",
+        "/project-assets/SkillNear-Salon-at-Home-Images/PNG/spatula-waxing.png",
+        "SkillNear-Salon-at-Home-Images/PNG/spatula-waxing.png",
+        "src/assets/SkillNear-Salon-at-Home-Images/PNG/spatula-waxing.png",
+        "/project-assets/SkillNear-Salon-at-Home-Images/WebP/spatula-waxing.webp",
+        "SkillNear-Salon-at-Home-Images/WebP/spatula-waxing.webp",
+        "src/assets/SkillNear-Salon-at-Home-Images/WebP/spatula-waxing.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_f24ec847d532",
+      "sourceType": "src_asset",
+      "currentRelPath": "Salon-at-Home-Images/threading.webp",
+      "url": "/project-assets/Salon-at-Home-Images/threading.webp",
+      "sha256": "d49a941400974ca47b4ca123099df0d676f3985182944a33c730f652c1c3566d",
+      "version": "d49a9414",
+      "sizeBytes": 30948,
+      "filename": "threading.webp",
+      "folderPath": "src/assets/Salon-at-Home-Images",
+      "folderSegments": [
+        "src/assets",
+        "Salon-at-Home-Images"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Salon-at-Home-Images/threading.webp",
+        "/project-assets/SkillNear-Salon-at-Home-Images/PNG/threading.png",
+        "SkillNear-Salon-at-Home-Images/PNG/threading.png",
+        "src/assets/SkillNear-Salon-at-Home-Images/PNG/threading.png",
+        "/project-assets/SkillNear-Salon-at-Home-Images/WebP/threading.webp",
+        "SkillNear-Salon-at-Home-Images/WebP/threading.webp",
+        "src/assets/SkillNear-Salon-at-Home-Images/WebP/threading.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_eae8c33d0fea",
+      "sourceType": "src_asset",
+      "currentRelPath": "SkillNear-Service-Icons/ac-appliance-repair.webp",
+      "url": "/project-assets/SkillNear-Service-Icons/ac-appliance-repair.webp",
+      "sha256": "3aec2ea21aba1b9e3da3b8f94fe732a5c1635ebe17e471dcec0296ee4025a59d",
+      "version": "3aec2ea2",
+      "sizeBytes": 14304,
+      "filename": "ac-appliance-repair.webp",
+      "folderPath": "src/assets/SkillNear-Service-Icons",
+      "folderSegments": [
+        "src/assets",
+        "SkillNear-Service-Icons"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/SkillNear-Service-Icons/ac-appliance-repair.webp",
+        "/project-assets/SkillNear-Service-Icons/WebP/ac-appliance-repair.webp",
+        "SkillNear-Service-Icons/WebP/ac-appliance-repair.webp",
+        "src/assets/SkillNear-Service-Icons/WebP/ac-appliance-repair.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_1a02b19c2c05",
+      "sourceType": "src_asset",
+      "currentRelPath": "SkillNear-Service-Icons/electrician-plumber-carpenter.webp",
+      "url": "/project-assets/SkillNear-Service-Icons/electrician-plumber-carpenter.webp",
+      "sha256": "4daf8c3c46d57c12c2e30bcbbe994210036f7774ff8897d12a1d3d2b7f2f5a22",
+      "version": "4daf8c3c",
+      "sizeBytes": 16400,
+      "filename": "electrician-plumber-carpenter.webp",
+      "folderPath": "src/assets/SkillNear-Service-Icons",
+      "folderSegments": [
+        "src/assets",
+        "SkillNear-Service-Icons"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/SkillNear-Service-Icons/electrician-plumber-carpenter.webp",
+        "/project-assets/SkillNear-Service-Icons/WebP/electrician-plumber-carpenter.webp",
+        "SkillNear-Service-Icons/WebP/electrician-plumber-carpenter.webp",
+        "src/assets/SkillNear-Service-Icons/WebP/electrician-plumber-carpenter.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_291f71cae04f",
+      "sourceType": "src_asset",
+      "currentRelPath": "SkillNear-Service-Icons/mens-salon-massage.webp",
+      "url": "/project-assets/SkillNear-Service-Icons/mens-salon-massage.webp",
+      "sha256": "e3358c70726b1e267794d8e0ec79c95a69255e5259a23bc06adcbe868f0b9220",
+      "version": "e3358c70",
+      "sizeBytes": 16266,
+      "filename": "mens-salon-massage.webp",
+      "folderPath": "src/assets/SkillNear-Service-Icons",
+      "folderSegments": [
+        "src/assets",
+        "SkillNear-Service-Icons"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/SkillNear-Service-Icons/mens-salon-massage.webp",
+        "/project-assets/SkillNear-Service-Icons/WebP/mens-salon-massage.webp",
+        "SkillNear-Service-Icons/WebP/mens-salon-massage.webp",
+        "src/assets/SkillNear-Service-Icons/WebP/mens-salon-massage.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_fc101fbfd4d7",
+      "sourceType": "src_asset",
+      "currentRelPath": "SkillNear-Service-Icons/painting-waterproofing.webp",
+      "url": "/project-assets/SkillNear-Service-Icons/painting-waterproofing.webp",
+      "sha256": "3e043796955e396dc31b500403b08aba42d008e84a7837a60f51209d1f82727f",
+      "version": "3e043796",
+      "sizeBytes": 16788,
+      "filename": "painting-waterproofing.webp",
+      "folderPath": "src/assets/SkillNear-Service-Icons",
+      "folderSegments": [
+        "src/assets",
+        "SkillNear-Service-Icons"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "/project-assets/Painting%20%26%20Waterproofing/painting-waterproofing.webp",
+        "Painting & Waterproofing/painting-waterproofing.webp",
+        "src/assets/Painting & Waterproofing/painting-waterproofing.webp",
+        "/project-assets/SkillNear-Service-Icons/WebP/painting-waterproofing.webp",
+        "SkillNear-Service-Icons/WebP/painting-waterproofing.webp",
+        "src/assets/SkillNear-Service-Icons/WebP/painting-waterproofing.webp",
+        "src/assets/SkillNear-Service-Icons/painting-waterproofing.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_ffc808bd3fc0",
+      "sourceType": "src_asset",
+      "currentRelPath": "SkillNear-Service-Icons/smart-lock.webp",
+      "url": "/project-assets/SkillNear-Service-Icons/smart-lock.webp",
+      "sha256": "c73c5578de0c7135ae5cf7fedca69f9d4428864d9f8b10484f988b65215bbc0a",
+      "version": "c73c5578",
+      "sizeBytes": 8130,
+      "filename": "smart-lock.webp",
+      "folderPath": "src/assets/SkillNear-Service-Icons",
+      "folderSegments": [
+        "src/assets",
+        "SkillNear-Service-Icons"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/SkillNear-Service-Icons/smart-lock.webp",
+        "/project-assets/SkillNear-Service-Icons/WebP/smart-lock.webp",
+        "SkillNear-Service-Icons/WebP/smart-lock.webp",
+        "src/assets/SkillNear-Service-Icons/WebP/smart-lock.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_6f4971442aa3",
+      "sourceType": "src_asset",
+      "currentRelPath": "SkillNear-Service-Icons/womens-salon-spa.webp",
+      "url": "/project-assets/SkillNear-Service-Icons/womens-salon-spa.webp",
+      "sha256": "f98beda32cbab1830406b094c3f3eecc5b0a03935d733935893c627507c36d71",
+      "version": "f98beda3",
+      "sizeBytes": 16002,
+      "filename": "womens-salon-spa.webp",
+      "folderPath": "src/assets/SkillNear-Service-Icons",
+      "folderSegments": [
+        "src/assets",
+        "SkillNear-Service-Icons"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/SkillNear-Service-Icons/womens-salon-spa.webp",
+        "/project-assets/SkillNear-Service-Icons/WebP/womens-salon-spa.webp",
+        "SkillNear-Service-Icons/WebP/womens-salon-spa.webp",
+        "src/assets/SkillNear-Service-Icons/WebP/womens-salon-spa.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_d60366237e0e",
+      "sourceType": "src_asset",
+      "currentRelPath": "SkillNear-Spotlight-Banners/ac-service-repair.webp",
+      "url": "/project-assets/SkillNear-Spotlight-Banners/ac-service-repair.webp",
+      "sha256": "4769acd47989cbcdf7c4f1db0c6179f0d0f2955b9cc9f8507ae26704a0f1d3c5",
+      "version": "4769acd4",
+      "sizeBytes": 61838,
+      "filename": "ac-service-repair.webp",
+      "folderPath": "src/assets/SkillNear-Spotlight-Banners",
+      "folderSegments": [
+        "src/assets",
+        "SkillNear-Spotlight-Banners"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/SkillNear-Spotlight-Banners/ac-service-repair.webp",
+        "/project-assets/SkillNear-Spotlight-Banners/PNG/ac-service-repair.png",
+        "SkillNear-Spotlight-Banners/PNG/ac-service-repair.png",
+        "src/assets/SkillNear-Spotlight-Banners/PNG/ac-service-repair.png",
+        "/project-assets/SkillNear-Spotlight-Banners/WebP/ac-service-repair.webp",
+        "SkillNear-Spotlight-Banners/WebP/ac-service-repair.webp",
+        "src/assets/SkillNear-Spotlight-Banners/WebP/ac-service-repair.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_eab7f6a41660",
+      "sourceType": "src_asset",
+      "currentRelPath": "SkillNear-Spotlight-Banners/home-cleaning.webp",
+      "url": "/project-assets/SkillNear-Spotlight-Banners/home-cleaning.webp",
+      "sha256": "bf944b7f2621a3bea0269b26a53837225850a0c8be785253562a05414417c585",
+      "version": "bf944b7f",
+      "sizeBytes": 69788,
+      "filename": "home-cleaning.webp",
+      "folderPath": "src/assets/SkillNear-Spotlight-Banners",
+      "folderSegments": [
+        "src/assets",
+        "SkillNear-Spotlight-Banners"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/SkillNear-Spotlight-Banners/home-cleaning.webp",
+        "/project-assets/SkillNear-Spotlight-Banners/PNG/home-cleaning.png",
+        "SkillNear-Spotlight-Banners/PNG/home-cleaning.png",
+        "src/assets/SkillNear-Spotlight-Banners/PNG/home-cleaning.png",
+        "/project-assets/SkillNear-Spotlight-Banners/WebP/home-cleaning.webp",
+        "SkillNear-Spotlight-Banners/WebP/home-cleaning.webp",
+        "src/assets/SkillNear-Spotlight-Banners/WebP/home-cleaning.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_13143d87c3d3",
+      "sourceType": "src_asset",
+      "currentRelPath": "SkillNear-Spotlight-Banners/massage-for-men.webp",
+      "url": "/project-assets/SkillNear-Spotlight-Banners/massage-for-men.webp",
+      "sha256": "52b2f3a7b276924d5d9aa57aecee79de165f7ac2986d3dd8ed18a369e104ed8e",
+      "version": "52b2f3a7",
+      "sizeBytes": 56484,
+      "filename": "massage-for-men.webp",
+      "folderPath": "src/assets/SkillNear-Spotlight-Banners",
+      "folderSegments": [
+        "src/assets",
+        "SkillNear-Spotlight-Banners"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/SkillNear-Spotlight-Banners/massage-for-men.webp",
+        "/project-assets/SkillNear-Spotlight-Banners/PNG/massage-for-men.png",
+        "SkillNear-Spotlight-Banners/PNG/massage-for-men.png",
+        "src/assets/SkillNear-Spotlight-Banners/PNG/massage-for-men.png",
+        "/project-assets/SkillNear-Spotlight-Banners/WebP/massage-for-men.webp",
+        "SkillNear-Spotlight-Banners/WebP/massage-for-men.webp",
+        "src/assets/SkillNear-Spotlight-Banners/WebP/massage-for-men.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_2522c3de913b",
+      "sourceType": "src_asset",
+      "currentRelPath": "SkillNear-Spotlight-Banners/painting-waterproofing.webp",
+      "url": "/project-assets/SkillNear-Spotlight-Banners/painting-waterproofing.webp",
+      "sha256": "22ee8f4dc924010eae2c817e5dc563414770a2161d189488aeed6534c003e0c2",
+      "version": "22ee8f4d",
+      "sizeBytes": 55624,
+      "filename": "painting-waterproofing.webp",
+      "folderPath": "src/assets/SkillNear-Spotlight-Banners",
+      "folderSegments": [
+        "src/assets",
+        "SkillNear-Spotlight-Banners"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/SkillNear-Spotlight-Banners/painting-waterproofing.webp",
+        "/project-assets/SkillNear-Spotlight-Banners/PNG/painting-waterproofing.png",
+        "SkillNear-Spotlight-Banners/PNG/painting-waterproofing.png",
+        "src/assets/SkillNear-Spotlight-Banners/PNG/painting-waterproofing.png",
+        "/project-assets/SkillNear-Spotlight-Banners/WebP/painting-waterproofing.webp",
+        "SkillNear-Spotlight-Banners/WebP/painting-waterproofing.webp",
+        "src/assets/SkillNear-Spotlight-Banners/WebP/painting-waterproofing.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_66333c84a8f4",
+      "sourceType": "src_asset",
+      "currentRelPath": "SkillNear-Spotlight-Banners/smart-lock-installation.webp",
+      "url": "/project-assets/SkillNear-Spotlight-Banners/smart-lock-installation.webp",
+      "sha256": "bc6405efb9839131bc36a0147ce5817768f3ae85994d53b054654fbceeeaaa07",
+      "version": "bc6405ef",
+      "sizeBytes": 51406,
+      "filename": "smart-lock-installation.webp",
+      "folderPath": "src/assets/SkillNear-Spotlight-Banners",
+      "folderSegments": [
+        "src/assets",
+        "SkillNear-Spotlight-Banners"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/SkillNear-Spotlight-Banners/smart-lock-installation.webp",
+        "/project-assets/SkillNear-Spotlight-Banners/PNG/smart-lock-installation.png",
+        "SkillNear-Spotlight-Banners/PNG/smart-lock-installation.png",
+        "src/assets/SkillNear-Spotlight-Banners/PNG/smart-lock-installation.png",
+        "/project-assets/SkillNear-Spotlight-Banners/WebP/smart-lock-installation.webp",
+        "SkillNear-Spotlight-Banners/WebP/smart-lock-installation.webp",
+        "src/assets/SkillNear-Spotlight-Banners/WebP/smart-lock-installation.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_167402248fd0",
+      "sourceType": "src_asset",
+      "currentRelPath": "SkillNear-Spotlight-Banners/water-purifier-service.webp",
+      "url": "/project-assets/SkillNear-Spotlight-Banners/water-purifier-service.webp",
+      "sha256": "145c785aea05e2614a5452266ad2649fa353e89fc1cd388a1ea5463b3183394c",
+      "version": "145c785a",
+      "sizeBytes": 39686,
+      "filename": "water-purifier-service.webp",
+      "folderPath": "src/assets/SkillNear-Spotlight-Banners",
+      "folderSegments": [
+        "src/assets",
+        "SkillNear-Spotlight-Banners"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/SkillNear-Spotlight-Banners/water-purifier-service.webp",
+        "/project-assets/SkillNear-Spotlight-Banners/PNG/water-purifier-service.png",
+        "SkillNear-Spotlight-Banners/PNG/water-purifier-service.png",
+        "src/assets/SkillNear-Spotlight-Banners/PNG/water-purifier-service.png",
+        "/project-assets/SkillNear-Spotlight-Banners/WebP/water-purifier-service.webp",
+        "SkillNear-Spotlight-Banners/WebP/water-purifier-service.webp",
+        "src/assets/SkillNear-Spotlight-Banners/WebP/water-purifier-service.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_36776e9f759d",
+      "sourceType": "src_asset",
+      "currentRelPath": "Television/television-repair.png",
+      "url": "/project-assets/Television/television-repair.png",
+      "sha256": "b638aed0f2fbddd3324ef63e60db7172a46c941a3a44848bafc172994c594534",
+      "version": "b638aed0",
+      "sizeBytes": 91323,
+      "filename": "television-repair.png",
+      "folderPath": "src/assets/Television",
+      "folderSegments": [
+        "src/assets",
+        "Television"
+      ],
+      "extension": "png",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/television-repair.png",
+        "/project-assets/Appliance%20Repair/television-repair.png",
+        "src/assets/Television/television-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance%20Repair/television-repair.png",
+        "/project-assets/SkillNear-Service-Icons/Appliance Repair/television-repair.png",
+        "SkillNear-Service-Icons/Appliance Repair/television-repair.png",
+        "src/assets/SkillNear-Service-Icons/Appliance Repair/television-repair.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_5ab1ae941986",
+      "sourceType": "src_asset",
+      "currentRelPath": "Television/tv-checkup-2.webp",
+      "url": "/project-assets/Television/tv-checkup-2.webp",
+      "sha256": "04ed618ffe9611d13f105424d03241e5136dcedc829c0b7cb62735d4a19e5417",
+      "version": "04ed618f",
+      "sizeBytes": 35252,
+      "filename": "tv-checkup-2.webp",
+      "folderPath": "src/assets/Television",
+      "folderSegments": [
+        "src/assets",
+        "Television"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "Appliance Repair/tv-checkup.webp",
+        "/project-assets/Appliance%20Repair/tv-checkup.webp",
+        "Appliance Repair/tv-checkup-2.webp",
+        "/project-assets/Appliance%20Repair/tv-checkup-2.webp",
+        "src/assets/Television/tv-checkup-2.webp",
+        "/project-assets/SkillNear-Appliance-Repair-Images/webp/tv-checkup.webp",
+        "SkillNear-Appliance-Repair-Images/webp/tv-checkup.webp",
+        "src/assets/SkillNear-Appliance-Repair-Images/webp/tv-checkup.webp",
+        "/project-assets/Television/tv-checkup-original-04ed618f.webp",
+        "Television/tv-checkup-original-04ed618f.webp",
+        "src/assets/Television/tv-checkup-original-04ed618f.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_bb5de0093407",
+      "sourceType": "src_asset",
+      "currentRelPath": "Television/tv-checkup-2.webp",
+      "url": "/project-assets/Television/tv-checkup-2.webp",
+      "sha256": "04ed618ffe9611d13f105424d03241e5136dcedc829c0b7cb62735d4a19e5417",
+      "version": "04ed618f",
+      "sizeBytes": 35252,
+      "filename": "tv-checkup-2.webp",
+      "folderPath": "src/assets/Television",
+      "folderSegments": [
+        "src/assets",
+        "Television"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/",
+        "src/assets/SkillNear-Appliance-Repair-Images/png/tv-checkup.png",
+        "/project-assets/SkillNear-Appliance-Repair-Images/png/tv-checkup.png",
+        "SkillNear-Appliance-Repair-Images/png/tv-checkup.png"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_826e1e31433d",
+      "sourceType": "src_asset",
+      "currentRelPath": "Television/tv-checkup.webp",
+      "url": "/project-assets/Television/tv-checkup.webp",
+      "sha256": "f31db1370f776c39c1a7ef558216d6a6de07472fd623ac8b872c2643245c141e",
+      "version": "f31db137",
+      "sizeBytes": 87182,
+      "filename": "tv-checkup.webp",
+      "folderPath": "src/assets/Television",
+      "folderSegments": [
+        "src/assets",
+        "Television"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Television/tv-checkup.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_bed95480845e",
+      "sourceType": "src_asset",
+      "currentRelPath": "Television/tv-installation.webp",
+      "url": "/project-assets/Television/tv-installation.webp",
+      "sha256": "df3133e91846ded31f8d8883ce2b32623bac68b01679e3163701630f2e8b106a",
+      "version": "df3133e9",
+      "sizeBytes": 59086,
+      "filename": "tv-installation.webp",
+      "folderPath": "src/assets/Television",
+      "folderSegments": [
+        "src/assets",
+        "Television"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Television/tv-installation.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    },
+    {
+      "assetId": "ast_4c7d9eace4f1",
+      "sourceType": "src_asset",
+      "currentRelPath": "Television/tv-uninstallation.webp",
+      "url": "/project-assets/Television/tv-uninstallation.webp",
+      "sha256": "74f5a48b9be6a93bae901c3ba007acd14fec2513b46a4de95056269477346e8e",
+      "version": "74f5a48b",
+      "sizeBytes": 43284,
+      "filename": "tv-uninstallation.webp",
+      "folderPath": "src/assets/Television",
+      "folderSegments": [
+        "src/assets",
+        "Television"
+      ],
+      "extension": "webp",
+      "status": "active",
+      "candidates": [],
+      "aliases": [
+        "src/assets/Television/tv-uninstallation.webp"
+      ],
+      "replacedFromHash": null,
+      "updatedAt": "2026-12-31T17:43:08.000Z"
+    }
+  ]
+}

@@ -82,7 +82,7 @@
 
 .chat-filter-btn.active {
     background-color: #ffffff;
-    color: #003d9b;
+    color: #000000;
     box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
 }
 
@@ -220,10 +220,10 @@
 .service-context-badge {
     font-size: 10px;
     font-weight: 900;
-    color: #003d9b;
+    color: #000000;
     text-transform: uppercase;
     letter-spacing: 0.025em;
-    background-color: rgba(0,61,155,0.05);
+    background-color: rgba(0, 0, 0, 0.06);
     padding: 2px 8px;
     border-radius: 4px;
 }
@@ -327,7 +327,7 @@
 }
 
 .message-sender-me {
-    color: #003d9b;
+    color: #000000;
 }
 
 .message-sender-other {
@@ -343,10 +343,10 @@
 }
 
 .message-bubble-me {
-    background-color: #4f46e5;
+    background-color: #000000;
     color: #ffffff;
     border-radius: 18px 18px 2px 18px;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 }
 
 .message-bubble-other {
@@ -383,7 +383,7 @@
 }
 
 .message-file-link-other {
-    color: #003d9b;
+    color: #000000;
 }
 
 .message-voice {
@@ -512,7 +512,7 @@
 }
 
 .btn-send-message {
-    background-color: #4f46e5;
+    background-color: #000000;
     color: #ffffff;
     height: 40px;
     padding: 0 20px;
@@ -522,7 +522,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
     border: none;
     cursor: pointer;
 }

@@ -142,7 +142,7 @@ Backend: Node.js + Express
   |-- Socket.IO server
   |-- JWT auth middleware
   |-- Cloudinary upload handling
-  |-- Brevo email notifications
+  |-- Resend email notifications
   |
 MongoDB Atlas / MongoDB
   |
@@ -196,7 +196,7 @@ MongoDB Atlas / MongoDB
 - Multer
 - Cloudinary
 - Multer Storage Cloudinary
-- Brevo email API through Axios
+- Resend Node.js SDK email API
 - Morgan
 - Dotenv
 - Nodemon for development
@@ -276,7 +276,7 @@ Install the following before running the project:
 - npm
 - MongoDB Atlas account or local MongoDB instance
 - Cloudinary account
-- Brevo account for email/OTP notifications
+- Resend account and verified sending domain for email/OTP notifications
 
 Recommended:
 
@@ -294,18 +294,20 @@ Each app has its own environment file. Copy each `.env.example` to `.env` before
 
 ```env
 PORT=5000
-MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/SkillNearDB?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/SkillNear-DB?retryWrites=true&w=majority
+MONGODB_DB_NAME=SkillNear-DB
 JWT_SECRET=your_strong_jwt_secret_key_here
 
 CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 
-BREVO_API_KEY=your_brevo_api_key
+RESEND_API_KEY=your_resend_api_key
+RESEND_FROM=SkillNear <notifications@YOUR_VERIFIED_DOMAIN>
 ADMIN_EMAIL=your_admin_email@example.com
 
 FRONTEND_URL=http://localhost:5173
-ADMIN_FRONTEND_URL=http://localhost:5174
+ADMIN_FRONTEND_URL=http://localhost:5000
 
 NODE_ENV=development
 ```
@@ -326,7 +328,7 @@ Important notes:
 
 - Never commit real `.env` files.
 - `JWT_SECRET` should be long and random.
-- In production, `FRONTEND_URL` and `ADMIN_FRONTEND_URL` must match the deployed Vercel URLs.
+- In production, `FRONTEND_URL` must match the deployed client Vercel URL, and `ADMIN_FRONTEND_URL` (if set) should match the deployed backend URL that serves the admin console.
 - `VITE_API_URL` must point to the deployed backend URL in production.
 
 ---
@@ -399,9 +401,8 @@ npm run dev
 
 This starts:
 
-- Backend API on `http://localhost:5000`
+- Backend API & Admin Dashboard on `http://localhost:5000`
 - Client app on `http://localhost:5173`
-- Admin app on `http://localhost:5174`
 
 ---
 
@@ -452,7 +453,7 @@ npm run lint
 Local development:
 
 - Client: `http://localhost:5173`
-- Admin: `http://localhost:5174`
+- Admin Dashboard: `http://localhost:5000`
 - Backend API: `http://localhost:5000`
 - API health check: `http://localhost:5000/api/health`
 
@@ -626,7 +627,7 @@ Messages are saved in MongoDB, which means users can reload the page and still s
 
 ### Offline Email Notification
 
-When a provider is offline and receives a message, the backend can send an email notification using Brevo.
+When a provider is offline and receives a message, the backend can send an email notification using Resend.
 
 ---
 
@@ -756,10 +757,11 @@ JWT_SECRET=your_production_jwt_secret
 CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
-BREVO_API_KEY=your_brevo_api_key
+RESEND_API_KEY=your_resend_api_key
+RESEND_FROM=SkillNear <notifications@YOUR_VERIFIED_DOMAIN>
 ADMIN_EMAIL=your_admin_email
 FRONTEND_URL=your_client_vercel_url
-ADMIN_FRONTEND_URL=your_admin_vercel_url
+ADMIN_FRONTEND_URL=your_render_backend_url
 ```
 
 ### Client on Vercel
@@ -810,10 +812,9 @@ dist
 
 The backend allows:
 
+- `http://localhost:5000`
 - `http://localhost:5173`
-- `http://localhost:5174`
 - `https://skillnear.sushant.online`
-- `https://skillnear-admin.sushant.online`
 - values from `FRONTEND_URL`
 - values from `ADMIN_FRONTEND_URL`
 - ngrok URLs for temporary development tunnels

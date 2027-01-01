@@ -1,6 +1,6 @@
 :root {
-    --mobile-primary: #003d9b;
-    --mobile-primary-light: rgba(0, 61, 155, 0.08);
+    --mobile-primary: #000000;
+    --mobile-primary-light: rgba(0, 0, 0, 0.06);
     --mobile-bg: #faf8ff;
     --mobile-text: #1e293b;
     --mobile-text-muted: #64748b;

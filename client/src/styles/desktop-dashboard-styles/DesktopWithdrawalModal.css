@@ -71,7 +71,7 @@
 .balance-value {
     font-size: 2rem;
     font-weight: 900;
-    color: #003d9b;
+    color: #000000;
     margin-top: 4px;
 }
 
@@ -118,7 +118,7 @@
 }
 
 .withdrawal-input:focus {
-    border-color: #003d9b;
+    border-color: #000000;
     background-color: white;
 }
 
@@ -219,9 +219,9 @@
 }
 
 .modal-submit-btn.active {
-    background: #003d9b;
+    background: #000000;
     color: white;
-    box-shadow: 0 10px 15px -3px rgba(0, 61, 155, 0.3);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.22);
 }
 
 .modal-submit-btn.disabled {

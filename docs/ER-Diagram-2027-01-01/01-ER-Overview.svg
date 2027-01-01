@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="720pt" viewBox="0 0 1152 720" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2027-01-01T12:34:51.211610</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 720 
+L 1152 720 
+L 1152 0 
+L 0 0 
+z
+" style="fill: #f4f7fa"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 47.52 115.2 
+L 375.84 115.2 
+Q 385.92 115.2 385.92 125.28 
+L 385.92 352.8 
+Q 385.92 362.88 375.84 362.88 
+L 47.52 362.88 
+Q 37.44 362.88 37.44 352.8 
+L 37.44 125.28 
+Q 37.44 115.2 47.52 115.2 
+z
+" clip-path="url(#p1063cbffe4)" style="fill: #ffffff; stroke: #dee6ef; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 56.16 126.72 
+L 367.2 126.72 
+Q 374.4 126.72 374.4 133.92 
+L 374.4 154.08 
+Q 374.4 161.28 367.2 161.28 
+L 56.16 161.28 
+Q 48.96 161.28 48.96 154.08 
+L 48.96 133.92 
+Q 48.96 126.72 56.16 126.72 
+z
+" clip-path="url(#p1063cbffe4)" style="fill: #245e9b; stroke: #245e9b; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 411.84 115.2 
+L 740.16 115.2 
+Q 750.24 115.2 750.24 125.28 
+L 750.24 352.8 
+Q 750.24 362.88 740.16 362.88 
+L 411.84 362.88 
+Q 401.76 362.88 401.76 352.8 
+L 401.76 125.28 
+Q 401.76 115.2 411.84 115.2 
+z
+" clip-path="url(#p1063cbffe4)" style="fill: #ffffff; stroke: #dee6ef; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 420.48 126.72 
+L 731.52 126.72 
+Q 738.72 126.72 738.72 133.92 
+L 738.72 154.08 
+Q 738.72 161.28 731.52 161.28 
+L 420.48 161.28 
+Q 413.28 161.28 413.28 154.08 
+L 413.28 133.92 
+Q 413.28 126.72 420.48 126.72 
+z
+" clip-path="url(#p1063cbffe4)" style="fill: #087f75; stroke: #087f75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 776.16 115.2 
+L 1104.48 115.2 
+Q 1114.56 115.2 1114.56 125.28 
+L 1114.56 352.8 
+Q 1114.56 362.88 1104.48 362.88 
+L 776.16 362.88 
+Q 766.08 362.88 766.08 352.8 
+L 766.08 125.28 
+Q 766.08 115.2 776.16 115.2 
+z
+" clip-path="url(#p1063cbffe4)" style="fill: #ffffff; stroke: #dee6ef; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 784.8 126.72 
+L 1095.84 126.72 
+Q 1103.04 126.72 1103.04 133.92 
+L 1103.04 154.08 
+Q 1103.04 161.28 1095.84 161.28 
+L 784.8 161.28 
+Q 777.6 161.28 777.6 154.08 
+L 777.6 133.92 
+Q 777.6 126.72 784.8 126.72 
+z
+" clip-path="url(#p1063cbffe4)" style="fill: #5b51a6; stroke: #5b51a6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 47.52 378 
+L 375.84 378 
+Q 385.92 378 385.92 388.08 
+L 385.92 615.6 
+Q 385.92 625.68 375.84 625.68 
+L 47.52 625.68 
+Q 37.44 625.68 37.44 615.6 
+L 37.44 388.08 
+Q 37.44 378 47.52 378 
+z
+" clip-path="url(#p1063cbffe4)" style="fill: #ffffff; stroke: #dee6ef; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 56.16 389.52 
+L 367.2 389.52 
+Q 374.4 389.52 374.4 396.72 
+L 374.4 416.88 
+Q 374.4 424.08 367.2 424.08 
+L 56.16 424.08 
+Q 48.96 424.08 48.96 416.88 
+L 48.96 396.72 
+Q 48.96 389.52 56.16 389.52 
+z
+" clip-path="url(#p1063cbffe4)" style="fill: #9b5a14; stroke: #9b5a14; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 411.84 378 
+L 740.16 378 
+Q 750.24 378 750.24 388.08 
+L 750.24 615.6 
+Q 750.24 625.68 740.16 625.68 
+L 411.84 625.68 
+Q 401.76 625.68 401.76 615.6 
+L 401.76 388.08 
+Q 401.76 378 411.84 378 
+z
+" clip-path="url(#p1063cbffe4)" style="fill: #ffffff; stroke: #dee6ef; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 420.48 389.52 
+L 731.52 389.52 
+Q 738.72 389.52 738.72 396.72 
+L 738.72 416.88 
+Q 738.72 424.08 731.52 424.08 
+L 420.48 424.08 
+Q 413.28 424.08 413.28 416.88 
+L 413.28 396.72 
+Q 413.28 389.52 420.48 389.52 
+z
+" clip-path="url(#p1063cbffe4)" style="fill: #9d3d65; stroke: #9d3d65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 776.16 378 
+L 1104.48 378 
+Q 1114.56 378 1114.56 388.08 
+L 1114.56 615.6 
+Q 1114.56 625.68 1104.48 625.68 
+L 776.16 625.68 
+Q 766.08 625.68 766.08 615.6 
+L 766.08 388.08 
+Q 766.08 378 776.16 378 
+z
+" clip-path="url(#p1063cbffe4)" style="fill: #ffffff; stroke: #dee6ef; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 784.8 389.52 
+L 1095.84 389.52 
+Q 1103.04 389.52 1103.04 396.72 
+L 1103.04 416.88 
+Q 1103.04 424.08 1095.84 424.08 
+L 784.8 424.08 
+Q 777.6 424.08 777.6 416.88 
+L 777.6 396.72 
+Q 777.6 389.52 784.8 389.52 
+z
+" clip-path="url(#p1063cbffe4)" style="fill: #596778; stroke: #596778; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 37.44 686.16 
+L 1114.56 686.16 
+" clip-path="url(#p1063cbffe4)" style="fill: none; stroke: #dee6ef; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52677e" x="37.44" y="34.958438" transform="rotate(-0 37.44 34.958438)">SKILLNEAR  /  DATABASE ARCHITECTURE</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 26px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="37.44" y="67.389688" transform="rotate(-0 37.44 67.389688)">SkillNear | complete ER overview</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #56687c" x="38.88" y="91.878281" transform="rotate(-0 38.88 91.878281)">33 collections • 111 schema references • 36 logical ID links • MongoDB / Mongoose</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="59.04" y="144.177891" transform="rotate(-0 59.04 144.177891)">01 • Identity &amp; provider</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #56687c" x="54.72" y="180.398438" transform="rotate(-0 54.72 180.398438)">6 collections</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="203.250328" transform="rotate(-0 55.44 203.250328)">User</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="201.578672" transform="rotate(-0 368.64 201.578672)">191 fields</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="219.810328" transform="rotate(-0 55.44 219.810328)">ProviderApplication</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="218.138672" transform="rotate(-0 368.64 218.138672)">93 fields</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="236.370328" transform="rotate(-0 55.44 236.370328)">ProviderProfession</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="234.698672" transform="rotate(-0 368.64 234.698672)">13 fields</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="252.930328" transform="rotate(-0 55.44 252.930328)">ProviderOffering</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="251.258672" transform="rotate(-0 368.64 251.258672)">19 fields</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="269.490328" transform="rotate(-0 55.44 269.490328)">ProviderConsultation</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="267.818672" transform="rotate(-0 368.64 267.818672)">16 fields</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="286.050328" transform="rotate(-0 55.44 286.050328)">ProviderOnboardingConfig</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="284.378672" transform="rotate(-0 368.64 284.378672)">13 fields</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="423.36" y="144.177891" transform="rotate(-0 423.36 144.177891)">02 • Catalog &amp; discovery</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #56687c" x="419.04" y="180.398438" transform="rotate(-0 419.04 180.398438)">7 collections</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="419.76" y="203.250328" transform="rotate(-0 419.76 203.250328)">Category</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="732.96" y="201.578672" transform="rotate(-0 732.96 201.578672)">14 fields</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="419.76" y="219.810328" transform="rotate(-0 419.76 219.810328)">Service</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="732.96" y="218.138672" transform="rotate(-0 732.96 218.138672)">140 fields</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="419.76" y="236.370328" transform="rotate(-0 419.76 236.370328)">ServiceDetail</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="732.96" y="234.698672" transform="rotate(-0 732.96 234.698672)">70 fields</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="419.76" y="252.930328" transform="rotate(-0 419.76 252.930328)">HeroConfig</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="732.96" y="251.258672" transform="rotate(-0 732.96 251.258672)">14 fields</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="419.76" y="269.490328" transform="rotate(-0 419.76 269.490328)">HomeSection</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="732.96" y="267.818672" transform="rotate(-0 732.96 267.818672)">37 fields</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="419.76" y="286.050328" transform="rotate(-0 419.76 286.050328)">Cart</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="732.96" y="284.378672" transform="rotate(-0 732.96 284.378672)">33 fields</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="419.76" y="302.610328" transform="rotate(-0 419.76 302.610328)">Review</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="732.96" y="300.938672" transform="rotate(-0 732.96 300.938672)">15 fields</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="787.68" y="144.177891" transform="rotate(-0 787.68 144.177891)">03 • Booking &amp; dispatch</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #56687c" x="783.36" y="180.398438" transform="rotate(-0 783.36 180.398438)">5 collections</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="784.08" y="203.250328" transform="rotate(-0 784.08 203.250328)">Booking</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="1097.28" y="201.578672" transform="rotate(-0 1097.28 201.578672)">179 fields</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="784.08" y="219.810328" transform="rotate(-0 784.08 219.810328)">BookingPaymentRecord</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="1097.28" y="218.138672" transform="rotate(-0 1097.28 218.138672)">19 fields</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="784.08" y="236.370328" transform="rotate(-0 784.08 236.370328)">BookingMatchTrace</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="1097.28" y="234.698672" transform="rotate(-0 1097.28 234.698672)">68 fields</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="784.08" y="252.930328" transform="rotate(-0 784.08 252.930328)">BookingMessage</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="1097.28" y="251.258672" transform="rotate(-0 1097.28 251.258672)">7 fields</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="784.08" y="269.490328" transform="rotate(-0 784.08 269.490328)">SearchTimeoutConfig</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="1097.28" y="267.818672" transform="rotate(-0 1097.28 267.818672)">9 fields</text>
+   </g>
+   <g id="text_46">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="59.04" y="406.977891" transform="rotate(-0 59.04 406.977891)">04 • Finance &amp; settlement</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #56687c" x="54.72" y="443.198437" transform="rotate(-0 54.72 443.198437)">9 collections</text>
+   </g>
+   <g id="text_48">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="466.050328" transform="rotate(-0 55.44 466.050328)">Invoice</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="464.378672" transform="rotate(-0 368.64 464.378672)">81 fields</text>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="482.610328" transform="rotate(-0 55.44 482.610328)">ProviderLedgerEntry</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="480.938672" transform="rotate(-0 368.64 480.938672)">32 fields</text>
+   </g>
+   <g id="text_52">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="499.170328" transform="rotate(-0 55.44 499.170328)">ProviderSettlement</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="497.498672" transform="rotate(-0 368.64 497.498672)">27 fields</text>
+   </g>
+   <g id="text_54">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="515.730328" transform="rotate(-0 55.44 515.730328)">Withdrawal</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="514.058672" transform="rotate(-0 368.64 514.058672)">21 fields</text>
+   </g>
+   <g id="text_56">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="532.290328" transform="rotate(-0 55.44 532.290328)">FinanceLock</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="530.618672" transform="rotate(-0 368.64 530.618672)">3 fields</text>
+   </g>
+   <g id="text_58">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="548.850328" transform="rotate(-0 55.44 548.850328)">BillingRule</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="547.178672" transform="rotate(-0 368.64 547.178672)">32 fields</text>
+   </g>
+   <g id="text_60">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="565.410328" transform="rotate(-0 55.44 565.410328)">BillingRuleVersion</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="563.738672" transform="rotate(-0 368.64 563.738672)">11 fields</text>
+   </g>
+   <g id="text_62">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="581.970328" transform="rotate(-0 55.44 581.970328)">BillingSettings</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="580.298672" transform="rotate(-0 368.64 580.298672)">14 fields</text>
+   </g>
+   <g id="text_64">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="55.44" y="598.530328" transform="rotate(-0 55.44 598.530328)">BillingAuditLog</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="368.64" y="596.858672" transform="rotate(-0 368.64 596.858672)">13 fields</text>
+   </g>
+   <g id="text_66">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="423.36" y="406.977891" transform="rotate(-0 423.36 406.977891)">05 • Support &amp; notification</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #56687c" x="419.04" y="443.198437" transform="rotate(-0 419.04 443.198437)">4 collections</text>
+   </g>
+   <g id="text_68">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="419.76" y="466.050328" transform="rotate(-0 419.76 466.050328)">SupportThread</text>
+   </g>
+   <g id="text_69">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="732.96" y="464.378672" transform="rotate(-0 732.96 464.378672)">19 fields</text>
+   </g>
+   <g id="text_70">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="419.76" y="482.610328" transform="rotate(-0 419.76 482.610328)">SupportMessage</text>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="732.96" y="480.938672" transform="rotate(-0 732.96 480.938672)">8 fields</text>
+   </g>
+   <g id="text_72">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="419.76" y="499.170328" transform="rotate(-0 419.76 499.170328)">Notification</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="732.96" y="497.498672" transform="rotate(-0 732.96 497.498672)">19 fields</text>
+   </g>
+   <g id="text_74">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="419.76" y="515.730328" transform="rotate(-0 419.76 515.730328)">PushSubscription</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="732.96" y="514.058672" transform="rotate(-0 732.96 514.058672)">15 fields</text>
+   </g>
+   <g id="text_76">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="787.68" y="406.977891" transform="rotate(-0 787.68 406.977891)">06 • Operational controls</text>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #56687c" x="783.36" y="443.198437" transform="rotate(-0 783.36 443.198437)">2 collections</text>
+   </g>
+   <g id="text_78">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="784.08" y="466.050328" transform="rotate(-0 784.08 466.050328)">Counter</text>
+   </g>
+   <g id="text_79">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="1097.28" y="464.378672" transform="rotate(-0 1097.28 464.378672)">2 fields</text>
+   </g>
+   <g id="text_80">
+    <text style="font-weight: 500; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142438" x="784.08" y="482.610328" transform="rotate(-0 784.08 482.610328)">RateLimitBucket</text>
+   </g>
+   <g id="text_81">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="1097.28" y="480.938672" transform="rotate(-0 1097.28 480.938672)">4 fields</text>
+   </g>
+   <g id="text_82">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #56687c" x="38.88" y="655.598438" transform="rotate(-0 38.88 655.598438)">Read next: relationship diagrams by module, then entity cards. Full field/index dictionary is supplied separately.</text>
+   </g>
+   <g id="text_83">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #56687c" x="37.44" y="701.978672" transform="rotate(-0 37.44 701.978672)">Source: current Mongoose definitions • schema-only snapshot • not production data</text>
+   </g>
+   <g id="text_84">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #56687c" x="1114.56" y="703.763438" transform="rotate(-0 1114.56 703.763438)">01</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1063cbffe4">
+   <rect x="0" y="0" width="1152" height="720"/>
+  </clipPath>
+ </defs>
+</svg>

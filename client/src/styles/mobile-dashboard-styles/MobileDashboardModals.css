@@ -170,7 +170,7 @@
 
 .modal-btn-confirm {
     flex: 2;
-    background: #003d9b;
+    background: #000000;
     color: white;
 }
 
@@ -192,7 +192,7 @@
 .revision-number {
     font-size: 11px;
     font-weight: 900;
-    color: #003d9b;
+    color: #000000;
     text-transform: uppercase;
 }
 

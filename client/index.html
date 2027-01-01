@@ -2,13 +2,52 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#003d9b" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SkillNear | Local Home Services & Shops</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=4" />
+    <link rel="apple-touch-icon" href="/icons/icon-customer-192.png?v=4" />
+    <link rel="preload" as="image" href="/logo.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.json?v=4" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="light" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SkillNear" />
+    <style>
+      html,body,#root{margin:0;background:#ffffff;color-scheme:light;}
+      #sn-boot-splash{display:none;}
+      html[data-sn-splash="active"] #sn-boot-splash{
+        position:fixed;inset:0;z-index:10000;background:#ffffff;
+        display:flex;align-items:center;justify-content:center;pointer-events:none;
+        padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+      }
+      #sn-boot-splash img{
+        width:clamp(118px,28vw,156px);height:clamp(118px,28vw,156px);
+        object-fit:contain;display:block;
+      }
+    </style>
+    <script>
+      (function(){try{window.__SN_BOOT_TIME__=Date.now();window.__SN_BOOT_ACTIVE_APP__='CUSTOMER';document.documentElement.dataset.snSplash='active';window.setTimeout(function(){var el=document.getElementById('sn-boot-splash');if(el&&el.parentNode)el.parentNode.removeChild(el);delete document.documentElement.dataset.snSplash;},5000);}catch(e){}})();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Book trusted local home services and verified professionals in Lucknow for plumbing, electrical, cleaning, carpentry, repairs, and more." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://skillnear.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SkillNear" />
+    <meta property="og:title" content="SkillNear | Trusted Local Home Services in Lucknow" />
+    <meta property="og:description" content="Book trusted local home services and verified professionals in Lucknow for plumbing, electrical, cleaning, carpentry, repairs, and more." />
+    <meta property="og:url" content="https://skillnear.vercel.app/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="SkillNear | Trusted Local Home Services in Lucknow" />
+    <meta name="twitter:description" content="Book trusted local home services and verified professionals in Lucknow." />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"LocalBusiness","name":"SkillNear","url":"https://skillnear.vercel.app","description":"Hyperlocal home services marketplace connecting households in Lucknow with verified local professionals.","areaServed":{"@type":"City","name":"Lucknow","containedInPlace":{"@type":"State","name":"Uttar Pradesh"}}}
+    </script>
+    <title>SkillNear | Trusted Local Home Services in Lucknow</title>
   </head>
   <body>
+    <div id="sn-boot-splash" aria-hidden="true">
+      <img src="/logo.svg" alt="" width="156" height="156" decoding="sync" fetchpriority="high" />
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

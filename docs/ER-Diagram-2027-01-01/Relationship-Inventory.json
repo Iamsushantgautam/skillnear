@@ -1,0 +1,1178 @@
+[
+  {
+    "source": "BillingAuditLog",
+    "target": "Polymorphic entity (by entityType)",
+    "field": "entityId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "BillingAuditLog",
+    "target": "User",
+    "field": "actorId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "BillingRule",
+    "target": "Category",
+    "field": "scope.categoryIds",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "BillingRule",
+    "target": "Service",
+    "field": "scope.serviceIds",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "BillingRule",
+    "target": "User",
+    "field": "publishedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "BillingRule",
+    "target": "User",
+    "field": "updatedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "BillingRuleVersion",
+    "target": "BillingRule",
+    "field": "ruleId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "BillingRuleVersion",
+    "target": "User",
+    "field": "changedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "BillingSettings",
+    "target": "User",
+    "field": "updatedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Booking",
+    "target": "Category",
+    "field": "items.categoryId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Booking",
+    "target": "Invoice",
+    "field": "invoiceId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Booking",
+    "target": "ProviderOffering",
+    "field": "providerOfferingId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Booking",
+    "target": "ProviderProfession",
+    "field": "assignedProfessionSnapshot.professionId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Booking",
+    "target": "ProviderProfession",
+    "field": "items.eligibleProfessionSnapshots.professionId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Booking",
+    "target": "Service",
+    "field": "items.service",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Booking",
+    "target": "Service",
+    "field": "items.serviceGroupId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Booking",
+    "target": "Service",
+    "field": "service",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Booking",
+    "target": "Service.subServices",
+    "field": "items.subServiceId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Booking",
+    "target": "Service.variants / subServices.variants",
+    "field": "items.variantId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Booking",
+    "target": "User",
+    "field": "archivedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Booking",
+    "target": "User",
+    "field": "cancellationDetails.cancelledBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Booking",
+    "target": "User",
+    "field": "customerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Booking",
+    "target": "User",
+    "field": "declinedProviders",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Booking",
+    "target": "User",
+    "field": "deletedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Booking",
+    "target": "User",
+    "field": "notifiedProviders",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Booking",
+    "target": "User",
+    "field": "paymentConfirmedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Booking",
+    "target": "User",
+    "field": "preferredProvider",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Booking",
+    "target": "User",
+    "field": "provider",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "Booking",
+    "target": "User",
+    "field": "user",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "BookingMatchTrace",
+    "target": "Booking",
+    "field": "bookingId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "BookingMatchTrace",
+    "target": "User",
+    "field": "acceptedSummary.providerId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "BookingMatchTrace",
+    "target": "User",
+    "field": "customerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "BookingMatchTrace",
+    "target": "User",
+    "field": "distinctOfferedProviderIds",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "BookingMatchTrace",
+    "target": "User",
+    "field": "events.providerId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "BookingMatchTrace",
+    "target": "User",
+    "field": "excludedCandidates.providerId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "BookingMatchTrace",
+    "target": "User",
+    "field": "offers.providerId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "BookingMessage",
+    "target": "Booking",
+    "field": "bookingId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "BookingMessage",
+    "target": "User",
+    "field": "senderId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "BookingPaymentRecord",
+    "target": "Booking",
+    "field": "bookingId",
+    "kind": "Mongoose ref",
+    "source_card": "0..1",
+    "target_card": "1"
+  },
+  {
+    "source": "BookingPaymentRecord",
+    "target": "User",
+    "field": "confirmedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "BookingPaymentRecord",
+    "target": "User",
+    "field": "customerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "BookingPaymentRecord",
+    "target": "User",
+    "field": "providerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "Cart",
+    "target": "Category",
+    "field": "items.categoryId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Cart",
+    "target": "Service",
+    "field": "items.serviceGroupId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Cart",
+    "target": "Service",
+    "field": "items.serviceId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Cart",
+    "target": "Service.subServices",
+    "field": "items.subServiceId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Cart",
+    "target": "Service.variants / subServices.variants",
+    "field": "items.variantId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Cart",
+    "target": "User",
+    "field": "items.providerId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Cart",
+    "target": "User",
+    "field": "user",
+    "kind": "Mongoose ref",
+    "source_card": "0..1",
+    "target_card": "1"
+  },
+  {
+    "source": "HeroConfig",
+    "target": "Category",
+    "field": "primaryCategories.categoryId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "HeroConfig",
+    "target": "Category",
+    "field": "secondaryCategories.categoryId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "HomeSection",
+    "target": "Category",
+    "field": "cards.categoryId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "HomeSection",
+    "target": "Service",
+    "field": "cards.serviceId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "HomeSection",
+    "target": "Service.subServices",
+    "field": "cards.subServiceId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "HomeSection",
+    "target": "Service.variants / subServices.variants",
+    "field": "cards.variantId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Invoice",
+    "target": "Booking",
+    "field": "bookingId",
+    "kind": "Mongoose ref",
+    "source_card": "0..1",
+    "target_card": "1"
+  },
+  {
+    "source": "Invoice",
+    "target": "ProviderProfession",
+    "field": "items.professionSnapshot.professionId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Invoice",
+    "target": "Service",
+    "field": "items.serviceGroupId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Invoice",
+    "target": "Service",
+    "field": "serviceId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Invoice",
+    "target": "Service.subServices",
+    "field": "items.subServiceId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Invoice",
+    "target": "Service.variants / subServices.variants",
+    "field": "items.variantId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Invoice",
+    "target": "User",
+    "field": "adjustments.createdBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Invoice",
+    "target": "User",
+    "field": "customerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "Invoice",
+    "target": "User",
+    "field": "providerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Notification",
+    "target": "Polymorphic entity (by relatedEntityType)",
+    "field": "relatedEntityId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Notification",
+    "target": "User",
+    "field": "recipient",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "Notification",
+    "target": "User",
+    "field": "sender",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Notification",
+    "target": "User",
+    "field": "userId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "Category",
+    "field": "categoryConsultations.categoryId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "Category",
+    "field": "selectedOfferings.categoryId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "ProviderApplication",
+    "field": "parentApplicationId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "ProviderProfession",
+    "field": "approvedProfessionIds",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "ProviderProfession",
+    "field": "categoryConsultations.professionId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "ProviderProfession",
+    "field": "selectedProfessionIds",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "Service",
+    "field": "selectedOfferings.serviceGroupId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "Service.subServices",
+    "field": "selectedOfferings.subServiceId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "Service.variants / subServices.variants",
+    "field": "selectedOfferings.variantId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "User",
+    "field": "auditLog.actorId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "User",
+    "field": "documents.verifiedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "User",
+    "field": "reviewedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderApplication",
+    "target": "User",
+    "field": "userId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "ProviderConsultation",
+    "target": "Category",
+    "field": "categoryId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderConsultation",
+    "target": "ProviderProfession",
+    "field": "professionId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderConsultation",
+    "target": "User",
+    "field": "providerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "ProviderLedgerEntry",
+    "target": "Booking",
+    "field": "bookingId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderLedgerEntry",
+    "target": "ProviderSettlement",
+    "field": "settlementId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderLedgerEntry",
+    "target": "Service / service order reference (verify application semantics)",
+    "field": "serviceId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderLedgerEntry",
+    "target": "User",
+    "field": "createdBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderLedgerEntry",
+    "target": "User",
+    "field": "providerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "ProviderLedgerEntry",
+    "target": "Withdrawal",
+    "field": "withdrawalId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderOffering",
+    "target": "Category",
+    "field": "categoryId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "ProviderOffering",
+    "target": "Service",
+    "field": "serviceGroupId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderOffering",
+    "target": "Service.subServices",
+    "field": "subServiceId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderOffering",
+    "target": "Service.variants / subServices.variants",
+    "field": "variantId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderOffering",
+    "target": "User",
+    "field": "providerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "ProviderOnboardingConfig",
+    "target": "User",
+    "field": "updatedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderProfession",
+    "target": "User",
+    "field": "createdBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderProfession",
+    "target": "User",
+    "field": "updatedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ProviderSettlement",
+    "target": "User",
+    "field": "providerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "ProviderSettlement",
+    "target": "User",
+    "field": "verifiedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "PushSubscription",
+    "target": "User",
+    "field": "userId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "Review",
+    "target": "Booking",
+    "field": "bookingId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Review",
+    "target": "Service",
+    "field": "service",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Review",
+    "target": "Service",
+    "field": "serviceId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Review",
+    "target": "User",
+    "field": "customerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Review",
+    "target": "User",
+    "field": "provider",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "Review",
+    "target": "User",
+    "field": "providerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Review",
+    "target": "User",
+    "field": "user",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "SearchTimeoutConfig",
+    "target": "User",
+    "field": "updatedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Service",
+    "target": "Category",
+    "field": "categoryId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Service",
+    "target": "ProviderProfession",
+    "field": "eligibleProfessionIds",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Service",
+    "target": "ProviderProfession",
+    "field": "subServices.eligibleProfessionIds",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Service",
+    "target": "ProviderProfession",
+    "field": "subServices.variants.eligibleProfessionIds",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Service",
+    "target": "ProviderProfession",
+    "field": "variants.eligibleProfessionIds",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Service",
+    "target": "User",
+    "field": "deletedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Service",
+    "target": "User",
+    "field": "provider",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "ServiceDetail",
+    "target": "Service",
+    "field": "serviceId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "ServiceDetail",
+    "target": "Service.subServices",
+    "field": "subServiceId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "ServiceDetail",
+    "target": "User",
+    "field": "updatedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "SupportMessage",
+    "target": "Booking",
+    "field": "bookingId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "SupportMessage",
+    "target": "SupportThread",
+    "field": "threadId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "SupportMessage",
+    "target": "User",
+    "field": "senderId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "SupportThread",
+    "target": "Booking",
+    "field": "bookingId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "SupportThread",
+    "target": "User",
+    "field": "customerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  },
+  {
+    "source": "SupportThread",
+    "target": "User",
+    "field": "resolvedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "User",
+    "target": "Category",
+    "field": "providerDetails.categoryConsultations.categoryId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "Category",
+    "field": "providerDetails.categoryRequests.categoryConsultations.categoryId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "Category",
+    "field": "providerDetails.categoryRequests.categoryId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "Category",
+    "field": "providerDetails.selectedCategoryIds",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "ProviderProfession",
+    "field": "providerDetails.approvedProfessionIds",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "ProviderProfession",
+    "field": "providerDetails.categoryConsultations.professionId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "ProviderProfession",
+    "field": "providerDetails.categoryRequests.categoryConsultations.professionId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "ProviderProfession",
+    "field": "providerDetails.pendingProfessionIds",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "Service",
+    "field": "favorites",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "Service",
+    "field": "providerDetails.categoryRequests.selectedOptions.service",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "Service",
+    "field": "providerDetails.categoryRequests.selectedServices",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "Service",
+    "field": "providerDetails.selectedOptions.service",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "Service",
+    "field": "providerDetails.selectedServices",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "Service.subServices",
+    "field": "providerDetails.categoryRequests.selectedOptions.subServiceId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "Service.subServices",
+    "field": "providerDetails.selectedOptions.subServiceId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "Service.variants / subServices.variants",
+    "field": "providerDetails.categoryRequests.selectedOptions.variantId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "Service.variants / subServices.variants",
+    "field": "providerDetails.selectedOptions.variantId",
+    "kind": "Logical ID (not ref)",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "User",
+    "field": "providerDetails.categoryRequests.reviewedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "User",
+    "target": "User",
+    "field": "savedProviders",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..N"
+  },
+  {
+    "source": "Withdrawal",
+    "target": "User",
+    "field": "processedBy",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Withdrawal",
+    "target": "User",
+    "field": "providerId",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "0..1"
+  },
+  {
+    "source": "Withdrawal",
+    "target": "User",
+    "field": "user",
+    "kind": "Mongoose ref",
+    "source_card": "0..N",
+    "target_card": "1"
+  }
+]

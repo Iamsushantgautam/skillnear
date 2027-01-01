@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=4" />
+    <link rel="apple-touch-icon" href="/icons/icon-provider-192.png?v=4" />
+    <link rel="preload" as="image" href="/logo.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/provider-app/manifest.json?v=4" />
+    <meta name="theme-color" content="#0f0f0f" />
+    <meta name="color-scheme" content="light" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SN Provider" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <style>
+      html,body,#provider-root{margin:0;background:#ffffff;color-scheme:light;}
+      #sn-boot-splash{display:none;}
+      html[data-sn-splash="active"] #sn-boot-splash{
+        position:fixed;inset:0;z-index:10000;background:#ffffff;
+        display:flex;align-items:center;justify-content:center;pointer-events:none;
+        padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+      }
+      #sn-boot-splash img{
+        width:clamp(118px,28vw,156px);height:clamp(118px,28vw,156px);
+        object-fit:contain;display:block;
+      }
+    </style>
+    <script>
+      (function(){try{window.__SN_BOOT_TIME__=Date.now();window.__SN_BOOT_ACTIVE_APP__='PROVIDER';document.documentElement.dataset.snSplash='active';window.setTimeout(function(){var el=document.getElementById('sn-boot-splash');if(el&&el.parentNode)el.parentNode.removeChild(el);delete document.documentElement.dataset.snSplash;},5000);}catch(e){}})();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="SkillNear Provider partner app for managing nearby service requests, active jobs, schedules, and earnings." />
+    <title>SkillNear Provider | Partner App</title>
+  </head>
+  <body>
+    <div id="sn-boot-splash" aria-hidden="true">
+      <img src="/logo.svg" alt="" width="156" height="156" decoding="sync" fetchpriority="high" />
+    </div>
+    <div id="provider-root"></div>
+    <script type="module" src="/src/provider-main.jsx"></script>
+  </body>
+</html>

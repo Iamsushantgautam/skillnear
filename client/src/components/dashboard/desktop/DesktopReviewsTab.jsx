@@ -1,153 +1,161 @@
 import React from 'react';
-import { 
-    Star, 
-    Loader, 
-    Briefcase, 
-    MessageSquare, 
-    Calendar as CalendarIcon, 
-    Edit, 
-    Trash2 
-} from 'lucide-react';
-import '../../../styles/desktop-dashboard-styles/DesktopReviewsTab.css';
+import { Star, Pencil, Trash2 } from 'lucide-react';
+import Button from '../../ui/Button';
+import EmptyState from '../../ui/EmptyState';
+import { LoadingBoundary, SkeletonButton, SkeletonText } from '../../ui/Skeleton';
+import StatusBadge from '../shared/StatusBadge';
+import { getCategoryPath } from '../../../utils/catalog';
+import { formatDateTime } from '../../../utils/bookingTime';
 
 const DesktopReviewsTab = ({
-    myReviews = [],
-    myReviewsLoading,
-    role,
-    navigate,
-    editingReviewId,
-    setEditingReviewId,
-    editRating,
-    setEditRating,
-    editComment,
-    setEditComment,
-    handleUpdateReview,
-    handleDeleteReview,
-    handleEditReview
+  myReviews = [],
+  myReviewsLoading,
+  role,
+  navigate,
+  editingReviewId,
+  setEditingReviewId,
+  editRating,
+  setEditRating,
+  editComment,
+  setEditComment,
+  handleUpdateReview,
+  handleDeleteReview,
+  handleEditReview,
 }) => {
+  if (myReviewsLoading) {
     return (
-        <div className="reviews-tab-container animate-fade-in">
-            <div style={{ marginBottom: '24px' }}></div>
-
-            {myReviewsLoading ? (
-                <div className="loading-container">
-                    <Loader className="animate-spin" />
-                </div>
-            ) : myReviews.length === 0 ? (
-                <div className="empty-reviews">
-                    <Star size={48} color="#cbd5e1" style={{ marginBottom: '16px' }} />
-                    <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: '#1e293b' }}>No reviews found</h3>
-                    <p style={{ color: '#64748b', margin: '8px 0 0' }}>
-                        {role === 'provider' ? 'You have not received any reviews yet.' : 'You have not written any reviews yet.'}
-                    </p>
-                </div>
-            ) : (
-                <div className="reviews-grid">
-                    {myReviews.map(review => (
-                        <div key={review._id} className="review-card">
-                            <div className="review-header">
-                                <div className="reviewer-profile">
-                                    <div className="reviewer-avatar-wrapper">
-                                        <img 
-                                            src={review.service?.images?.[0] || (role === 'provider' ? review.user?.avatar : review.provider?.avatar) || `https://ui-avatars.com/api/?name=${encodeURIComponent(review.service?.title || 'S')}&background=ede9fe&color=4f46e5`} 
-                                            alt="" 
-                                            className="reviewer-avatar"
-                                            onError={(e) => { e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(review.service?.title || 'S')}&background=ede9fe&color=4f46e5`; }} 
-                                        />
-                                    </div>
-                                    <div>
-                                        <h4 className="reviewer-name">
-                                            {role === 'provider' ? review.user?.name : review.provider?.name || 'Professional'}
-                                        </h4>
-                                        {review.service && (
-                                            <div 
-                                                className="service-link-badge"
-                                                onClick={() => navigate(`/services/${review.service._id}`)}
-                                            >
-                                                <Briefcase size={12} />
-                                                {review.service?.title}
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
-                                <div className="rating-badge">
-                                    <span className="rating-value">{review.rating}</span>
-                                    <Star size={16} fill="#d97706" color="#d97706" />
-                                </div>
-                            </div>
-                            
-                            {editingReviewId === review._id ? (
-                                <div className="edit-mode-container">
-                                    <div className="star-rating-selector">
-                                        {[1, 2, 3, 4, 5].map(star => (
-                                            <Star 
-                                                key={star}
-                                                size={24} 
-                                                fill={star <= editRating ? "#d97706" : "none"} 
-                                                color={star <= editRating ? "#d97706" : "#cbd5e1"} 
-                                                style={{ cursor: 'pointer' }}
-                                                onClick={() => setEditRating(star)}
-                                            />
-                                        ))}
-                                    </div>
-                                    <textarea 
-                                        value={editComment}
-                                        onChange={(e) => setEditComment(e.target.value)}
-                                        className="review-textarea"
-                                        placeholder="Write your review here..."
-                                    />
-                                    <div className="edit-actions">
-                                        <button 
-                                            onClick={() => handleUpdateReview(review._id)}
-                                            className="save-review-btn"
-                                        >
-                                            Save Changes
-                                        </button>
-                                        <button 
-                                            onClick={() => setEditingReviewId(null)}
-                                            className="cancel-review-btn"
-                                        >
-                                            Cancel
-                                        </button>
-                                    </div>
-                                </div>
-                            ) : (
-                                <>
-                                    <p className="review-text-bubble">
-                                        <MessageSquare size={16} className="review-quote-icon" />
-                                        <span style={{ paddingLeft: '28px', display: 'block' }}>"{review.comment}"</span>
-                                    </p>
-                                    
-                                    <div className="review-footer">
-                                        <span className="review-date">
-                                            <CalendarIcon size={14} />
-                                            {new Date(review.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}
-                                        </span>
-                                        {role === 'customer' && (
-                                            <div className="review-card-actions">
-                                                <button 
-                                                    onClick={() => handleEditReview(review)} 
-                                                    className="edit-btn"
-                                                >
-                                                    <Edit size={14} /> Edit
-                                                </button>
-                                                <button 
-                                                    onClick={() => handleDeleteReview(review._id)} 
-                                                    className="delete-btn"
-                                                >
-                                                    <Trash2 size={14} /> Delete
-                                                </button>
-                                            </div>
-                                        )}
-                                    </div>
-                                </>
-                            )}
-                        </div>
-                    ))}
-                </div>
-            )}
-        </div>
+      <LoadingBoundary loading label="Loading reviews" className="dash-grid-2">
+        {[1, 2].map((i) => (
+          <article key={i} className="dash-review-card sn-skel-card--loading" aria-hidden="true">
+            <div className="dash-review-card__head">
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <SkeletonText loading width="52%" height={16} />
+                <SkeletonText loading width="38%" height={12} />
+              </div>
+              <SkeletonButton loading width={52} height={24} />
+            </div>
+            <SkeletonText loading lines={2} width="94%" lastLineWidth="62%" height={13} gap={6} />
+          </article>
+        ))}
+      </LoadingBoundary>
     );
+  }
+
+  if (myReviews.length === 0) {
+    return (
+      <EmptyState
+        title="No reviews yet"
+        description={
+          role === 'provider'
+            ? 'Customer reviews for completed jobs will appear here.'
+            : 'Reviews you submit after completed bookings will appear here.'
+        }
+      />
+    );
+  }
+
+  return (
+    <div className="dash-grid-2">
+      {myReviews.map((review) => {
+        const displayName =
+          role === 'provider'
+            ? review.user?.name || 'Customer'
+            : review.provider?.name || 'Service provider';
+        const isEditing = editingReviewId === review._id;
+
+        return (
+          <article key={review._id} className="dash-review-card">
+            <div className="dash-review-card__head">
+              <div style={{ minWidth: 0 }}>
+                <h3 className="dash-section-title">{displayName}</h3>
+                {review.service && (
+                  <Button
+                    variant="link"
+                    size="sm"
+                    onClick={() =>
+                      navigate(
+                        review.service.category
+                          ? getCategoryPath(review.service.category, review.service._id)
+                          : '/'
+                      )
+                    }
+                  >
+                    {review.service.title}
+                  </Button>
+                )}
+              </div>
+              <StatusBadge status="warning" label={`${review.rating} / 5`} />
+            </div>
+
+            {isEditing ? (
+              <div className="dash-stack" style={{ gap: 'var(--space-3)' }}>
+                <div style={{ display: 'flex', gap: 6 }} role="group" aria-label="Rating">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      aria-label={`${star} stars`}
+                      onClick={() => setEditRating(star)}
+                      style={{ background: 'none', border: 'none', padding: 2, cursor: 'pointer' }}
+                    >
+                      <Star
+                        size={20}
+                        fill={star <= editRating ? '#92400e' : 'none'}
+                        color={star <= editRating ? '#92400e' : '#9ca3af'}
+                      />
+                    </button>
+                  ))}
+                </div>
+                <textarea
+                  className="dash-textarea"
+                  value={editComment}
+                  onChange={(e) => setEditComment(e.target.value)}
+                  placeholder="Update your review…"
+                />
+                <div className="dash-page-actions">
+                  <Button variant="primary" size="sm" onClick={() => handleUpdateReview(review._id)}>
+                    Save
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={() => setEditingReviewId(null)}>
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <p className="dash-review-card__text">&ldquo;{review.comment}&rdquo;</p>
+                <div className="dash-review-card__foot">
+                  <span>
+                    {review.createdAt ? formatDateTime(review.createdAt) : ''}
+                  </span>
+                  {role === 'customer' && (
+                    <div className="dash-page-actions">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        icon={<Pencil size={13} aria-hidden="true" />}
+                        onClick={() => handleEditReview(review)}
+                      >
+                        Edit
+                      </Button>
+                      <Button
+                        variant="danger"
+                        size="sm"
+                        icon={<Trash2 size={13} aria-hidden="true" />}
+                        onClick={() => handleDeleteReview(review._id)}
+                      >
+                        Delete
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  );
 };
 
 export default DesktopReviewsTab;

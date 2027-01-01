@@ -50,8 +50,12 @@ async function seedLocal() {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('MongoDB Connected');
 
+    const seedPassword = process.env.SEED_PASSWORD;
+    if (!seedPassword) {
+      throw new Error('SEED_PASSWORD environment variable is required (no default password is set).');
+    }
     const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash('123456', salt);
+    const hashedPassword = await bcrypt.hash(seedPassword, salt);
 
     const providers = [];
     

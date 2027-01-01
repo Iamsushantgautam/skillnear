@@ -1,0 +1,258 @@
+/* Shared Button component — SkillNear Soft Minimal Monochrome system */
+.sn-btn {
+  --btn-bg: transparent;
+  --btn-bg-hover: var(--color-paper-3);
+  --btn-bg-active: var(--color-surface-hover);
+  --btn-ink: var(--color-ink);
+  --btn-border: transparent;
+  --btn-height: var(--control-height-md);
+  --btn-px: 18px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--btn-height);
+  padding-inline: var(--btn-px);
+  padding-block: 0;
+  border: var(--rule-hair) solid var(--btn-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--btn-bg);
+  color: var(--btn-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  flex-shrink: 0;
+  transition:
+    background-color var(--dur-micro) var(--ease-standard),
+    color var(--dur-micro) var(--ease-standard),
+    border-color var(--dur-micro) var(--ease-standard),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+/* Expanded hit target on compact/icon controls (44px touch target) */
+.sn-btn--sm::before,
+.sn-btn--icon::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+
+.sn-btn--sm {
+  --btn-height: var(--control-height-sm);
+  --btn-px: 13px;
+  font-size: var(--text-xs);
+}
+
+.sn-btn--icon {
+  --btn-height: var(--control-height-sm);
+  --btn-px: 0;
+  width: var(--control-height-sm);
+  min-width: var(--control-height-sm);
+  --btn-ink: var(--color-ink-2);
+  border-radius: var(--radius-control);
+}
+
+.sn-btn--full {
+  width: 100%;
+}
+
+/* Variants */
+.sn-btn--primary {
+  --btn-bg: var(--color-accent);
+  --btn-bg-hover: var(--color-accent-hover);
+  --btn-bg-active: var(--color-accent-active);
+  --btn-ink: var(--color-accent-ink);
+}
+
+.sn-btn--secondary {
+  --btn-bg: var(--color-paper-2);
+  --btn-bg-hover: var(--color-paper-3);
+  --btn-bg-active: var(--color-surface-hover);
+  --btn-ink: var(--color-ink);
+  --btn-border: var(--color-rule);
+}
+
+.sn-btn--outline {
+  --btn-bg: var(--color-paper-2);
+  --btn-bg-hover: var(--color-paper-3);
+  --btn-bg-active: var(--color-surface-hover);
+  --btn-ink: var(--color-ink);
+  --btn-border: var(--color-rule-strong);
+}
+
+.sn-btn--ghost {
+  --btn-bg: transparent;
+  --btn-bg-hover: var(--color-paper-3);
+  --btn-bg-active: var(--color-surface-hover);
+  --btn-ink: var(--color-ink-2);
+}
+
+.sn-btn--danger {
+  --btn-bg: var(--color-error);
+  --btn-bg-hover: var(--color-error-hover);
+  --btn-bg-active: var(--color-error-hover);
+  --btn-ink: #ffffff;
+}
+
+.sn-btn--danger-soft {
+  --btn-bg: var(--color-error-soft);
+  --btn-bg-hover: color-mix(in srgb, var(--color-error-soft) 84%, var(--color-error));
+  --btn-bg-active: color-mix(in srgb, var(--color-error-soft) 74%, var(--color-error));
+  --btn-ink: var(--color-error);
+}
+
+.sn-btn--success {
+  --btn-bg: var(--color-success);
+  --btn-bg-hover: var(--color-success-hover);
+  --btn-bg-active: var(--color-success-hover);
+  --btn-ink: #ffffff;
+}
+
+.sn-btn--success-soft {
+  --btn-bg: var(--color-success-soft);
+  --btn-bg-hover: color-mix(in srgb, var(--color-success-soft) 84%, var(--color-success));
+  --btn-bg-active: color-mix(in srgb, var(--color-success-soft) 74%, var(--color-success));
+  --btn-ink: var(--color-success);
+}
+
+.sn-btn--tab {
+  --btn-bg: transparent;
+  --btn-bg-hover: rgba(0, 0, 0, 0.04);
+  --btn-bg-active: rgba(0, 0, 0, 0.07);
+  --btn-ink: var(--color-muted);
+  --btn-height: 36px;
+  --btn-px: 12px;
+  font-weight: 500;
+  border-radius: 10px 10px 0 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+}
+
+.sn-btn--tab.is-active,
+.sn-btn--tab[aria-selected="true"],
+.sn-btn--tab[aria-pressed="true"] {
+  --btn-bg: transparent;
+  --btn-ink: var(--color-accent);
+  font-weight: 600;
+  border-bottom-color: var(--color-accent);
+}
+
+.sn-btn--icon-danger {
+  --btn-ink: var(--color-error);
+  --btn-bg-hover: var(--color-error-soft);
+}
+
+.sn-btn--icon-success {
+  --btn-ink: var(--color-success);
+  --btn-bg-hover: var(--color-success-soft);
+}
+
+.sn-btn--icon-warning {
+  --btn-ink: var(--color-warning);
+  --btn-bg-hover: var(--color-warning-soft);
+}
+
+/* Interactive states */
+@media (hover: hover) {
+  .sn-btn:not(:disabled):not([aria-disabled="true"]):hover,
+  .sn-btn.is-hover {
+    background-color: var(--btn-bg-hover);
+  }
+}
+
+.sn-btn:focus-visible,
+.sn-btn.is-focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.sn-btn:not(:disabled):not([aria-disabled="true"]):active,
+.sn-btn.is-active:not(.sn-btn--tab) {
+  background-color: var(--btn-bg-active);
+  transform: scale(0.985);
+}
+
+.sn-btn:disabled,
+.sn-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.sn-btn.is-loading {
+  cursor: wait;
+}
+
+.sn-btn.is-error {
+  --btn-bg: var(--color-error-soft);
+  --btn-ink: var(--color-error);
+  --btn-border: var(--color-error);
+}
+
+.sn-btn.is-success {
+  --btn-bg: var(--color-success-soft);
+  --btn-ink: var(--color-success);
+}
+
+.sn-btn__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: sn-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.sn-btn__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding-inline: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-3);
+  font-family: var(--font-outlier);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-2);
+}
+
+.sn-btn--primary .sn-btn__count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.sn-btn--tab.is-active .sn-btn__count,
+.sn-btn--tab[aria-pressed="true"] .sn-btn__count {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.sn-btn__count--alert {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+@media (pointer: coarse) {
+  .sn-btn {
+    min-height: var(--hit-target);
+  }
+  .sn-btn--icon {
+    width: var(--hit-target);
+    min-width: var(--hit-target);
+    min-height: var(--hit-target);
+  }
+  .sn-btn--sm {
+    min-height: 36px;
+  }
+}

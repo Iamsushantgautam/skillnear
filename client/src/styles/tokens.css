@@ -1,0 +1,139 @@
+/* ==========================================================================
+   SkillNear Design Tokens — Soft Minimal Monochrome Design System
+   Calm neutral surfaces, hairline dividers, soft rounded cards & pill CTAs.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Oxygen-Sans, Ubuntu, Cantarell, Helvetica, Arial, sans-serif;
+
+  --text-xs: 0.75rem;          /* 12px */
+  --text-sm: 0.875rem;         /* 14px */
+  --text-base: 0.9375rem;      /* 15px */
+  --text-lg: 1.0625rem;        /* 17px — card titles */
+  --text-xl: 1.375rem;         /* 22px */
+  --text-title-mobile: 1.75rem;    /* 28px */
+  --text-title-desktop: 2.125rem;  /* 34px */
+
+  --leading-tight: 1.22;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+
+  /* Core Neutral Palette (WCAG 2.2 AA verified on #FFFFFF and #F0F1F3) */
+  --bg-app: #f0f1f3;
+  --surface-primary: #ffffff;
+  --surface-subtle: #e9eaed;
+  --surface-hover: #e2e3e6;
+
+  --text-primary: #202020;
+  --text-secondary: #666970;
+  --text-muted: #666970;
+  --text-on-dark: #ffffff;
+
+  --border-subtle: #e2e3e6;
+  --border-strong: #000000;
+
+  /* Monochrome Primary Action */
+  --color-accent: #000000;
+  --color-accent-hover: #1a1a1a;
+  --color-accent-soft: #e9eaed;
+  --primary-rgb: 0, 0, 0;
+
+  /* Restrained Semantic States (meaningful statuses only) */
+  --color-success: #0f6b48;
+  --color-success-soft: #eaf5f0;
+  --color-warning: #8f4a0e;
+  --color-warning-soft: #f9f2e6;
+  --color-error: #a62626;
+  --color-error-soft: #f8ecec;
+  --color-focus: #000000;
+
+  /* Spacing Scale (4px–64px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Layout */
+  --container-max: 1200px;
+  --home-container-max: 1360px;
+  --gutter-desktop: 24px;
+  --gutter-mobile: 16px;
+  --gutter-home: clamp(16px, 3vw, 40px);
+  --section-gap-desktop: 40px;
+  --section-gap-mobile: 28px;
+  --header-height: 76px;
+  --bottom-nav-height: 74px;
+  --touch-min: 44px;
+  --cta-height-mobile: 50px;
+
+  /* Subtle Soft Backdrops (flat monochrome by default) */
+  --hero-backdrop: linear-gradient(180deg, #f0f1f3 0%, #e9eaed 100%);
+  --campaign-navy: #000000;
+  --campaign-navy-mid: #262626;
+  --campaign-gold: #e2e3e6;
+  --campaign-ink: #ffffff;
+  --campaign-muted: rgba(255, 255, 255, 0.8);
+  --shadow-soft-panel: 0 1px 2px rgba(32, 32, 32, 0.04), 0 4px 16px rgba(32, 32, 32, 0.03);
+
+  /* Radii (Soft Minimal: 18–24px major cards, 12–16px compact, 24–28px modals, pill CTAs) */
+  --radius-control: 14px;
+  --radius-card-compact: 14px;
+  --radius-card: 20px;
+  --radius-card-lg: 22px;
+  --radius-media: 14px;
+  --radius-modal: 26px;
+  --radius-pill: 9999px;
+
+  /* Elevation (calm flat cards; whisper-soft lift only where needed) */
+  --shadow-none: none;
+  --shadow-card: 0 1px 2px rgba(32, 32, 32, 0.035);
+  --shadow-overlay: 0 18px 44px rgba(32, 32, 32, 0.14);
+
+  /* Motion */
+  --duration-fast: 140ms;
+  --duration-base: 180ms;
+  --duration-sheet: 280ms;
+  --duration-reveal: 380ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Legacy Aliases — keep existing dashboards and secondary pages consistent */
+  --bg-color: var(--bg-app);
+  --surface-muted: var(--surface-subtle);
+  --card-bg: var(--surface-primary);
+  --text-main: var(--text-primary);
+
+  --primary: var(--color-accent);
+  --primary-hover: var(--color-accent-hover);
+  --primary-dark: #000000;
+  --secondary: var(--surface-subtle);
+  --secondary-hover: var(--surface-hover);
+  --success: var(--color-success);
+  --warning: var(--color-warning);
+  --danger: var(--color-error);
+  --info: var(--color-accent);
+  --focus-ring: var(--color-focus);
+
+  --border-color: var(--border-subtle);
+  --shadow-sm: var(--shadow-card);
+  --shadow-md: var(--shadow-overlay);
+  --shadow-lg: var(--shadow-overlay);
+  --shadow-hover: var(--shadow-card);
+
+  --radius-sm: var(--radius-control);
+  --radius-md: var(--radius-card-compact);
+  --radius-lg: var(--radius-card);
+  --radius-full: var(--radius-pill);
+
+  --transition-normal: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}

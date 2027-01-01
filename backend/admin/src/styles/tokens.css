@@ -1,0 +1,141 @@
+/* SkillNear unified backend admin — Soft Minimal Monochrome design tokens
+ * Mirrors client/src/styles/tokens.css adapted for administrative workflows. */
+:root {
+  /* Spacing scale (4px grid) */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 36px;
+  --space-2xl: 56px;
+  --space-3xl: 80px;
+  --space-4xl: 120px;
+
+  /* Typography — identical system sans stack as SkillNear client */
+  --text-xs: 0.75rem;          /* 12px */
+  --text-sm: 0.875rem;         /* 14px */
+  --text-md: 0.9375rem;        /* 15px */
+  --text-lg: 1.0625rem;        /* 17px */
+  --text-xl: 1.25rem;          /* 20px */
+  --text-2xl: 1.5rem;          /* 24px */
+  --text-3xl: 1.875rem;        /* 30px */
+
+  --text-display-s: 1.375rem;
+  --text-display: 1.75rem;
+  --text-section: 1.0625rem;
+  --text-title: 0.9375rem;
+  --text-lead: 0.875rem;
+
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Oxygen-Sans, Ubuntu, Cantarell, Helvetica, Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Oxygen-Sans, Ubuntu, Cantarell, Helvetica, Arial, sans-serif;
+  --font-outlier: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --display-weight: 700;
+  --tracking-display: -0.025em;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 140ms;
+  --dur-short: 220ms;
+  --dur-long: 380ms;
+
+  /* Core Neutral Palette (matching client #F0F1F3 / #FFFFFF / #E9EAED / #E2E3E6) */
+  --color-paper: #f0f1f3;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #e9eaed;
+  --color-surface-hover: #e2e3e6;
+
+  --color-ink: #202020;
+  --color-ink-2: #4b4e54;
+  --color-muted: #666970;
+
+  --color-rule: #e2e3e6;
+  --color-rule-strong: #d0d2d7;
+
+  /* Pure Black Primary Action (matching client) */
+  --color-accent: #000000;
+  --color-accent-hover: #1a1a1a;
+  --color-accent-active: #0a0a0a;
+  --color-accent-soft: #e9eaed;
+  --color-accent-ink: #ffffff;
+  --color-focus: #000000;
+
+  /* Restrained Semantic Tones (matching client) */
+  --color-success: #0f6b48;
+  --color-success-hover: #0b5539;
+  --color-success-soft: #eaf5f0;
+
+  --color-warning: #8f4a0e;
+  --color-warning-soft: #f9f2e6;
+
+  --color-error: #a62626;
+  --color-error-hover: #871f1f;
+  --color-error-soft: #f8ecec;
+
+  --color-info: #202020;
+  --color-info-soft: #e9eaed;
+
+  --color-overlay: rgba(20, 20, 22, 0.45);
+  --color-scrim: rgba(15, 15, 17, 0.72);
+  --color-scrim-ink: #ffffff;
+
+  /* Client alias tokens (keeps shared CSS & fallbacks 100% consistent) */
+  --bg-app: var(--color-paper);
+  --surface-primary: var(--color-paper-2);
+  --surface-subtle: var(--color-paper-3);
+  --border-subtle: var(--color-rule);
+  --color-surface: var(--color-paper-2);
+  --color-danger: var(--color-error);
+  --border: var(--color-rule);
+  --ink: var(--color-ink);
+  --ink-muted: var(--color-muted);
+
+  /* Layout metrics */
+  --container: 1440px;
+  --gutter: 28px;
+  --gap-columns: 20px;
+  --section-gap-s: 20px;
+  --section-gap: 28px;
+  --section-gap-l: 36px;
+
+  --sidebar-width: 256px;
+  --topbar-height: 60px;
+  --control-height-sm: 34px;
+  --control-height-md: 40px;
+  --hit-target: 44px;
+
+  /* Soft minimal radii matching client */
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-surface: 20px;
+  --radius-modal: 24px;
+  --radius-pill: 9999px;
+  --rule-hair: 1px;
+
+  /* Whisper-soft elevation matching client */
+  --shadow-card: 0 1px 2px rgba(32, 32, 32, 0.04);
+  --shadow-panel: 0 1px 2px rgba(32, 32, 32, 0.04), 0 4px 16px rgba(32, 32, 32, 0.03);
+  --shadow-overlay: 0 18px 44px rgba(32, 32, 32, 0.14);
+
+  /* Z layers */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 16px;
+    --gap-columns: 16px;
+    --section-gap: 24px;
+  }
+}

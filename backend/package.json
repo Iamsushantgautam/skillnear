@@ -1,18 +1,25 @@
 {
-  "name": "backend",
+  "name": "skillnear-backend",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "server.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "node scripts/syncProjectAssets.mjs && vite build",
+    "sync-assets": "node scripts/syncProjectAssets.mjs",
+    "build:watch": "vite build --watch",
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "vite build && concurrently -n api,ui -c blue,green \"nodemon --ignore admin --ignore dist server.js\" \"vite build --watch\"",
+    "dev:server": "nodemon --ignore admin --ignore dist server.js",
+    "test": "node scripts/runTests.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "SkillNear unified API and admin dashboard",
   "dependencies": {
     "@faker-js/faker": "^10.3.0",
+    "@stream-io/node-sdk": "^0.9.12",
+    "@vitejs/plugin-react": "^5.1.1",
     "axios": "^1.13.5",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^1.41.3",
@@ -20,14 +27,25 @@
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^0.575.0",
     "mongoose": "^9.2.1",
     "morgan": "^1.10.1",
     "multer": "^2.0.2",
     "multer-storage-cloudinary": "^4.0.0",
-    "socket.io": "^4.8.3"
+    "qrcode": "^1.5.4",
+    "razorpay": "^2.9.9",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.13.0",
+    "resend": "^6.51.2",
+    "skillnear": "file:..",
+    "socket.io": "^4.8.3",
+    "vite": "^7.3.1",
+    "web-push": "^4.0.0",
+    "zustand": "^5.0.11"
   },
   "devDependencies": {
+    "concurrently": "^8.2.2",
     "nodemon": "^3.1.13"
-  },
-  "type": "module"
+  }
 }

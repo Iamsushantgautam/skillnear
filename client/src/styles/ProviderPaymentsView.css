@@ -1,0 +1,251 @@
+/* SkillNear — Provider Payments, Dues & Settlement UI (Monochrome B&W) */
+
+.pf-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #0f0f0f;
+}
+
+.pf-alert {
+  border: 1.5px solid #0f0f0f;
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pf-alert--warn {
+  border-color: #92400e;
+  background: #fffbeb;
+}
+
+.pf-alert__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f0f0f;
+}
+
+.pf-alert__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-alert__desc {
+  margin: 0;
+  font-size: 13px;
+  color: #52525b;
+}
+
+.pf-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.pf-kpi {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pf-kpi--dark {
+  background: #0f0f0f;
+  border-color: #0f0f0f;
+  color: #ffffff;
+}
+
+.pf-kpi__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #52525b;
+}
+
+.pf-kpi--dark .pf-kpi__label {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.pf-kpi__value {
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.pf-kpi__sub {
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+.pf-kpi--dark .pf-kpi__sub {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.pf-section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pf-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pf-section__title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f0f0f;
+}
+
+.pf-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #f1f2f4;
+  font-size: 13.5px;
+}
+
+.pf-row:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.pf-row:last-child {
+  padding-bottom: 0;
+}
+
+.pf-row__main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pf-row__title {
+  font-weight: 600;
+  color: #0f0f0f;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.pf-row__sub {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.pf-row__right {
+  text-align: right;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.pf-tab {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pf-tab.is-active {
+  background: #0f0f0f;
+  border-color: #0f0f0f;
+  color: #ffffff;
+}
+
+.pf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pf-modal {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #0f0f0f;
+}
+
+.pf-input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 15px;
+  background: #ffffff;
+  color: #0f0f0f;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .pf-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 8px;
+  }
+  .pf-kpi-grid .pf-kpi {
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+  .pf-kpi-grid .pf-kpi__value {
+    font-size: clamp(17px, 5vw, 22px);
+  }
+  .pf-kpi-grid .pf-kpi .sn-btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .pf-modal-backdrop {
+    align-items: flex-end;
+    padding: 12px;
+  }
+}

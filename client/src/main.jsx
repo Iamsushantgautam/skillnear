@@ -1,19 +1,40 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import './styles/components.css';
+import App from './App.jsx';
+
+if (typeof window !== 'undefined') {
+  window.__SKILLNEAR_APP_TYPE__ = 'CUSTOMER';
+  // Prevent accidental wheel-scroll value changes on focused numeric inputs without blocking scrolling
+  window.addEventListener(
+    'wheel',
+    () => {
+      const active = document.activeElement;
+      if (active && active.tagName === 'INPUT' && active.type === 'number') {
+        active.blur();
+      }
+    },
+    { passive: true }
+  );
+  // Recover once if a freshly deployed build replaced a lazy-loaded JS chunk
+  window.addEventListener('vite:preloadError', (event) => {
+    try {
+      const key = 'sn-chunk-reload-at';
+      const last = Number(window.sessionStorage?.getItem(key) || 0);
+      if (Date.now() - last > 30000) {
+        window.sessionStorage?.setItem(key, String(Date.now()));
+        event.preventDefault();
+        window.location.reload();
+      }
+    } catch {
+      /* allow default error boundary fallback */
+    }
+  });
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
-  </StrictMode>,
-)
-
-// Register Service Worker for PWA
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
-      .then(registration => console.log('SW registered:', registration))
-      .catch(error => console.log('SW registration failed:', error));
-  });
-}
+  </StrictMode>
+);

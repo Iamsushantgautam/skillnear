@@ -1,0 +1,203 @@
+/* SkillNear Seamless Map Ripple Launch Animation (Installed Standalone PWAs)
+ *
+ * Frame 0 matches #sn-boot-splash and the OS/browser white native splash
+ * pixel-for-pixel: pure #ffffff canvas, exact centered mark at opacity 1 & scale 1.
+ * The wordmark is positioned absolutely below the dead-center logo stage so its
+ * reveal never shifts the logo upward off center.
+ */
+
+.sn-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding:
+    env(safe-area-inset-top, 0px)
+    env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
+  background: #ffffff;
+  color-scheme: light;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.sn-splash.is-exiting {
+  opacity: 0;
+}
+
+/* Subtle abstract monochrome street-map texture fading smoothly from edges */
+.sn-splash__map-wrap {
+  position: absolute;
+  inset: -4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(1.03) translate3d(0, -4px, 0);
+  animation: sn-splash-map-in 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.52) 42%, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.52) 42%, transparent 74%);
+  will-change: transform, opacity;
+}
+
+.sn-splash__map-svg {
+  width: 100%;
+  height: 100%;
+  min-width: 720px;
+  min-height: 720px;
+  object-fit: cover;
+}
+
+/* Dead-center logo marker stage — exact same sizing as #sn-boot-splash */
+.sn-splash__marker-stage {
+  position: relative;
+  z-index: 2;
+  width: clamp(118px, 28vw, 156px);
+  height: clamp(118px, 28vw, 156px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Thin expanding circular ripple waves emerging directly from behind the logo */
+.sn-splash__ripple {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  border: 1.5px solid rgba(17, 17, 17, 0.22);
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: sn-splash-ripple 1120ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sn-splash__ripple--1 {
+  animation-delay: 80ms;
+}
+
+.sn-splash__ripple--2 {
+  animation-delay: 280ms;
+  border-color: rgba(17, 17, 17, 0.16);
+}
+
+.sn-splash__ripple--3 {
+  animation-delay: 480ms;
+  border-color: rgba(17, 17, 17, 0.11);
+}
+
+/* Stationary logo mark: no fade-in, no zoom pulse, never blinks out or appears twice */
+.sn-splash__logo {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* Wordmark sits below the centered logo without pushing the logo upward */
+.sn-splash__wordmark-wrap {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translate3d(-50%, 6px, 0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  opacity: 0;
+  animation: sn-splash-wordmark-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 140ms forwards;
+  will-change: transform, opacity;
+}
+
+.sn-splash__wordmark {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(22px, 5.2vw, 27px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #111111;
+}
+
+.sn-splash__subtitle {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(11px, 2.6vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #525252;
+}
+
+@keyframes sn-splash-map-in {
+  from {
+    opacity: 0;
+    transform: scale(1.03) translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sn-splash-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  16% {
+    opacity: 0.82;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.75);
+  }
+}
+
+@keyframes sn-splash-wordmark-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-splash {
+    transition-duration: 150ms;
+  }
+  .sn-splash__map-wrap {
+    animation: none;
+    opacity: 0.65;
+    transform: none;
+  }
+  .sn-splash__ripple {
+    display: none;
+  }
+  .sn-splash__wordmark-wrap {
+    animation: none;
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}

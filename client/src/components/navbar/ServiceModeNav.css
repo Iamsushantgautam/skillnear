@@ -1,0 +1,91 @@
+/* ==========================================================================
+   SkillNear Desktop Fixed Bottom Service Mode Dock
+   Single floating softly rounded dock integrating all 3 destinations on one
+   translucent neutral surface. Quiet black icon/text active state (no inner
+   tab boxes). Desktop only (>= 1024px) to avoid duplicating mobile BottomNav.
+   ========================================================================== */
+
+.sn-mode-nav-bar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .sn-mode-nav-bar {
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 800;
+    padding: 0 24px;
+    pointer-events: none;
+  }
+
+  .sn-mode-nav {
+    pointer-events: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    width: 100%;
+    max-width: 396px;
+    min-height: 60px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(244, 245, 247, 0.94);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  }
+
+  .sn-mode-nav__tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 50px;
+    padding: 6px 8px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .sn-mode-nav__tab:hover {
+    color: var(--color-accent);
+  }
+
+  .sn-mode-nav__tab.is-active {
+    color: #000000;
+    font-weight: 600;
+  }
+
+  .sn-mode-nav__tab:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+
+  .sn-mode-nav__tab:active {
+    transform: scale(0.96);
+  }
+
+  .sn-mode-nav__label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media print {
+  .sn-mode-nav-bar {
+    display: none !important;
+  }
+}

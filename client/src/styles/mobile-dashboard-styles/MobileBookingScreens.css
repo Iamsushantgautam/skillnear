@@ -7,7 +7,7 @@
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.1em;
-    color: #003d9b;
+    color: #000000;
     text-transform: uppercase;
     margin-bottom: 8px;
     display: block;
@@ -22,7 +22,7 @@
 }
 
 .booking-header-accent {
-    color: #0052cc;
+    color: #000000;
 }
 
 /* Tabs */
@@ -45,9 +45,9 @@
 }
 
 .booking-tab-btn.active {
-    background: #003d9b;
+    background: #000000;
     color: white;
-    box-shadow: 0 10px 20px rgba(0, 61, 155, 0.2);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16);
 }
 
 .booking-tab-btn.inactive {
@@ -139,7 +139,7 @@
 .booking-card-price {
     font-size: 18px;
     font-weight: 900;
-    color: #003d9b;
+    color: #000000;
 }
 
 .booking-card-actions-wrapper {
@@ -173,12 +173,12 @@
     line-height: 1.2;
 }
 
-.booking-btn-primary { background: #003d9b; color: white; }
+.booking-btn-primary { background: #000000; color: white; }
 .booking-btn-danger { background: #fee2e2; color: #ef4444; }
 .booking-btn-success { background: #10b981; color: white; }
 .booking-btn-info { background: #eff6ff; color: #3b82f6; }
 .booking-btn-muted { background: #f1f5f9; color: #475569; }
-.booking-btn-light { background: #fff; color: #003d9b; border: 1px solid #e0e7ff; }
+.booking-btn-light { background: #fff; color: #000000; border: 1px solid var(--border-subtle, #e2e3e6); }
 
 /* Booking Details Screen */
 .booking-detail-section {

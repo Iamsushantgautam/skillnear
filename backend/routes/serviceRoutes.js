@@ -2,30 +2,27 @@ import express from 'express';
 import {
     getServices,
     getServiceById,
-    createService,
-    updateService,
-    deleteService,
-    getMyServices,
     getNearbyServices,
+    getMyShops,
+    createShopListing,
+    updateShopListing,
+    deleteShopListing,
 } from '../controllers/serviceController.js';
-import { protect, provider } from '../middleware/authMiddleware.js';
+import { getSubServiceById } from '../controllers/catalogController.js';
+import { protect } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-// Public: Get nearby services map
+// Authenticated shop listing submission & management (customers & providers; admin approval required)
+router.get('/shops/mine', protect, getMyShops);
+router.post('/shops', protect, createShopListing);
+router.put('/shops/:id', protect, updateShopListing);
+router.delete('/shops/:id', protect, deleteShopListing);
+
+// Read-only catalog endpoints (providers select from existing categories/options instead of creating gigs)
 router.get('/nearby', getNearbyServices);
-
-// Public: Get all APPROVED services
-router.route('/')
-    .get(getServices)
-    .post(protect, createService); // Any logged-in user with role=provider can submit (requires role check inside controller)
-
-// Private: Get current provider's own gigs (all statuses)
-router.get('/mine', protect, getMyServices);
-
-router.route('/:id')
-    .get(getServiceById)
-    .put(protect, updateService)
-    .delete(protect, deleteService);
+router.get('/:groupId/sub-services/:subServiceId', getSubServiceById);
+router.get('/', getServices);
+router.get('/:id', getServiceById);
 
 export default router;

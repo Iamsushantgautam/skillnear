@@ -80,8 +80,8 @@
 }
 
 .desktop-payment-option:hover {
-    border-color: #003d9b;
-    background: #f0f7ff;
+    border-color: #000000;
+    background: #f5f5f5;
     transform: translateY(-2px);
 }
 
@@ -100,8 +100,8 @@
 }
 
 .desktop-payment-icon.online {
-    background: #eff6ff;
-    color: #003d9b;
+    background: #e9eaed;
+    color: #000000;
 }
 
 .desktop-payment-name {

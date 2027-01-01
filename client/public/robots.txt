@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /account
+Disallow: /dashboard
+Disallow: /chat
+Disallow: /checkout
+Disallow: /cart
+Disallow: /finding/
+Disallow: /bookings
+Disallow: /invoice/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /provider-booking/
+Disallow: /become-a-provider
+Disallow: /provider-app/
+
+Sitemap: https://skillnear.vercel.app/sitemap.xml

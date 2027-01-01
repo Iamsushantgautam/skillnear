@@ -1,0 +1,1299 @@
+/* ==========================================================================
+   SkillNear — Full-Screen Real-Time Provider Finding Experience
+   Minimal black-and-white palette, GPU-composited radar animation,
+   safe-area & reduced-motion compliant across 320px–1920px.
+   ========================================================================== */
+
+.pfind-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+.pfind-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  padding: env(safe-area-inset-top) 16px 0;
+  background-color: var(--surface-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pfind-back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  color: #0f0f0f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-standard), background-color 140ms var(--ease-standard);
+}
+
+.pfind-back-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.pfind-back-btn:active {
+  transform: scale(0.95);
+}
+
+.pfind-brand {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0f0f0f;
+}
+
+.pfind-topbar-spacer {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.pfind-reconnect-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background-color: #0f0f0f;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.pfind-body {
+  flex: 1;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px calc(env(safe-area-inset-bottom) + 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- Radar Animation ---------- */
+.pfind-anim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 8px 8px;
+}
+
+.pfind-radar {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.pfind-radar__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(15, 15, 15, 0.2);
+  background-color: rgba(15, 15, 15, 0.02);
+  transform: scale(0.32);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: pfindRingExpand 2.8s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.pfind-radar__ring--2 {
+  animation-delay: 0.93s;
+}
+
+.pfind-radar__ring--3 {
+  animation-delay: 1.86s;
+}
+
+.pfind-radar__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: pfindOrbit 14s linear infinite;
+  will-change: transform;
+}
+
+.pfind-radar__dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #0f0f0f;
+  opacity: 0.22;
+  animation: pfindDotPulse 2.2s ease-in-out infinite;
+}
+
+.pfind-radar__dot--1 {
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.pfind-radar__dot--2 {
+  right: 16%;
+  top: 52%;
+  animation-delay: 0.55s;
+}
+
+.pfind-radar__dot--3 {
+  bottom: 18%;
+  left: 42%;
+  animation-delay: 1.1s;
+}
+
+.pfind-radar__dot--4 {
+  left: 17%;
+  top: 38%;
+  animation-delay: 1.65s;
+}
+
+.pfind-radar__core {
+  position: relative;
+  z-index: 2;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: #0f0f0f;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(15, 15, 15, 0.18);
+  animation: pfindCoreBreath 2.4s ease-in-out infinite;
+}
+
+.pfind-anim__title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f0f0f;
+}
+
+.pfind-anim__subtitle {
+  margin: 8px 0 0;
+  max-width: 340px;
+  font-size: 0.925rem;
+  line-height: 1.48;
+  color: #545454;
+}
+
+.pfind-anim__chips {
+  margin-top: 14px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pfind-anim__location,
+.pfind-anim__timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid #e5e7eb;
+  background-color: #f7f7f7;
+  color: #0f0f0f;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.pfind-anim__timer {
+  border-color: #0f0f0f;
+  background-color: #0f0f0f;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pfind-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.pfind-extend-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pfind-extend-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background-color: #f4f4f5;
+  color: #0f0f0f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pfind-extend-meta {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pfind-extend-meta__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: #545454;
+}
+
+.pfind-extend-meta__row strong {
+  color: #0f0f0f;
+  font-weight: 700;
+}
+
+.pfind-dialog__extend {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+  border: none;
+  background-color: #0f0f0f;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pfind-dialog__extend:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.pfind-dialog__cancel-alt {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  background-color: #ffffff;
+  color: #b91c1c;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pfind-dialog__cancel-alt:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@keyframes pfindRingExpand {
+  0% {
+    transform: scale(0.32);
+    opacity: 0.6;
+  }
+  70% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes pfindOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pfindDotPulse {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes pfindCoreBreath {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+/* ---------- Status Hero (Accepted / Unavailable / Cancelled) ---------- */
+.pfind-state-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 8px 4px;
+}
+
+.pfind-state-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  background-color: #0f0f0f;
+  color: #ffffff;
+}
+
+.pfind-state-icon--success {
+  background-color: var(--color-success-soft, #ecf7f2);
+  color: var(--color-success, #0f6b48);
+}
+
+.pfind-state-icon--muted {
+  background-color: #f3f4f6;
+  color: #0f0f0f;
+}
+
+.pfind-provider-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.pfind-provider-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+  background-color: #f5f5f5;
+  flex-shrink: 0;
+}
+
+.pfind-provider-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pfind-provider-status {
+  font-size: 11px;
+  font-weight: 600;
+  color: #666666;
+  line-height: 1.2;
+}
+
+.pfind-provider-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f0f0f;
+}
+
+.pfind-provider-sub {
+  font-size: 0.82rem;
+  color: #545454;
+}
+
+.pfind-otp-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+.pfind-otp-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pfind-otp-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #666666;
+  margin: 0;
+}
+
+.pfind-otp-code {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #0f0f0f;
+  font-variant-numeric: tabular-nums;
+}
+
+.pfind-otp-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #666666;
+}
+
+.pfind-otp-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  color: #0f0f0f;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms var(--ease-standard);
+}
+
+.pfind-otp-copy:hover {
+  background-color: #f5f5f5;
+}
+
+/* ---------- Journey Map & Summary (Assigned & En Route) ---------- */
+.pfind-journey {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.pfind-journey__map-wrap {
+  position: relative;
+  width: 100%;
+  height: 248px;
+  background-color: #f4f4f5;
+}
+
+.pfind-journey__map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.pfind-map-pin-wrap {
+  background: transparent;
+  border: none;
+}
+
+.pfind-map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  box-shadow: 0 3px 10px rgba(15, 15, 15, 0.25);
+}
+
+.pfind-map-pin--customer {
+  width: 28px;
+  height: 28px;
+  background-color: #ffffff;
+  border: 2.5px solid #0f0f0f;
+}
+
+.pfind-map-pin__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #0f0f0f;
+}
+
+.pfind-map-pin--provider {
+  width: 32px;
+  height: 32px;
+  background-color: #0f0f0f;
+  border: 2.5px solid #ffffff;
+}
+
+.pfind-map-pin__core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+.pfind-journey__recenter {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 400;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  color: #0f0f0f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 15, 15, 0.14);
+}
+
+.pfind-assigned-grid,
+.pfind-assigned__main,
+.pfind-assigned__side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+
+.pfind-state-hero--card {
+  padding: 24px 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: #fafafa;
+}
+
+.pfind-journey__map .leaflet-tile-pane {
+  filter: grayscale(100%) contrast(1.04) brightness(1.02);
+}
+
+.pfind-journey__map .leaflet-control-attribution {
+  font-size: 10px;
+  line-height: 1.3;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #525252;
+  padding: 1px 6px;
+  border-top-left-radius: 6px;
+  max-width: 100%;
+}
+
+.pfind-journey__map .leaflet-control-attribution a {
+  color: #0f0f0f;
+}
+
+.pfind-journey__tile-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 450;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 20px;
+  background-color: #f4f4f5;
+  color: #0f0f0f;
+}
+
+.pfind-journey__tile-fallback .pfind-journey__empty-sub {
+  max-width: 320px;
+}
+
+.pfind-journey__retry-btn {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid #d4d4d4;
+  background-color: #ffffff;
+  color: #0f0f0f;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pfind-journey__retry-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.pfind-journey__legend {
+  position: absolute;
+  left: 10px;
+  bottom: 26px;
+  z-index: 400;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: calc(100% - 20px);
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e5e7eb;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f0f0f;
+}
+
+.pfind-journey__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pfind-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pfind-legend-dot--customer {
+  background-color: #ffffff;
+  border: 2px solid #0f0f0f;
+}
+
+.pfind-legend-dot--provider {
+  background-color: #0f0f0f;
+}
+
+.pfind-journey__summary {
+  padding: 12px 14px;
+  border-top: 1px solid #e5e7eb;
+  background-color: #ffffff;
+}
+
+.pfind-journey__metrics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pfind-journey__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pfind-journey__metric-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #666666;
+}
+
+.pfind-journey__metric-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f0f0f;
+}
+
+.pfind-journey__waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #525252;
+}
+
+.pfind-journey__freshness {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: #666666;
+}
+
+.pfind-journey__freshness.is-stale {
+  color: #92400e;
+  font-weight: 600;
+}
+
+.pfind-journey__empty {
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #525252;
+}
+
+.pfind-journey__empty-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f0f0f;
+}
+
+.pfind-journey__empty-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #666666;
+  line-height: 1.4;
+}
+
+/* ---------- Shared Assigned Screen Card Rules ---------- */
+.pfind-body--assigned .pfind-provider-row,
+.pfind-pay-row,
+.pfind-otp-box,
+.pfind-services-summary {
+  border: none;
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  background-color: var(--surface-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.pfind-body--assigned .pfind-provider-row {
+  gap: 12px;
+}
+
+.pfind-body--assigned .pfind-provider-avatar {
+  width: 44px;
+  height: 44px;
+}
+
+/* ---------- Compact Payment Method Row ---------- */
+.pfind-pay-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ---------- Compact Selected Services Summary (Mobile / Tablet) ---------- */
+.pfind-services-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pfind-services-summary__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pfind-services-summary__meta,
+.pfind-services-summary__total {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pfind-services-summary__total {
+  align-items: flex-end;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.pfind-services-summary__amount {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f0f0f;
+  font-variant-numeric: tabular-nums;
+}
+
+.pfind-services-summary__foot {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pfind-services-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pfind-services-sheet__list {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ececec;
+}
+
+.pfind-services-sheet__bill {
+  padding-bottom: 4px;
+}
+
+/* ---------- Mobile / Tablet Map-First Assigned Layout (< 1024px) ---------- */
+@media (max-width: 1023px) {
+  .pfind-body--assigned {
+    max-width: 100%;
+    padding: 0 0 calc(env(safe-area-inset-bottom) + 32px);
+    gap: 0;
+  }
+
+  .pfind-body--assigned .pfind-assigned-grid {
+    gap: 0;
+  }
+
+  .pfind-body--assigned .pfind-state-hero--card {
+    margin: 16px 16px 0;
+  }
+
+  .pfind-body--assigned .pfind-journey {
+    border: none;
+    border-bottom: 1px solid #e5e7eb;
+    border-radius: 0;
+  }
+
+  .pfind-body--assigned .pfind-journey__map-wrap {
+    height: clamp(300px, 46dvh, 420px);
+  }
+
+  .pfind-body--assigned .pfind-journey__summary {
+    padding: 12px 16px;
+  }
+
+  .pfind-body--assigned .pfind-assigned__side {
+    padding: 14px 16px 0;
+  }
+}
+
+.pfind-pay-row__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pfind-pay-row__label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #666666;
+}
+
+.pfind-pay-row__val {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f0f0f;
+}
+
+/* ---------- Summary Status Text ---------- */
+.pfind-services__status {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #666666;
+}
+
+.pfind-services__status.is-paid {
+  color: #0f6b48;
+}
+
+/* ---------- Action Footer ---------- */
+.pfind-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.pfind-actions-row {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pfind-support-btn {
+  width: 100%;
+}
+
+.pfind-cancel-link {
+  background: transparent;
+  border: none;
+  padding: 10px 16px;
+  color: #666666;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pfind-cancel-link:hover {
+  color: #b91c1c;
+}
+
+/* ---------- Cancel Confirmation Dialog ---------- */
+.pfind-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  background-color: rgba(15, 15, 15, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: pfindFadeIn 160ms var(--ease-standard) both;
+}
+
+.pfind-dialog {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--surface-primary);
+  border-radius: var(--radius-modal);
+  padding: 24px 22px 20px;
+  box-shadow: var(--shadow-overlay);
+  animation: pfindDialogPop 190ms var(--ease-out) both;
+}
+
+.pfind-dialog__title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0f0f0f;
+}
+
+.pfind-dialog__desc {
+  margin: 8px 0 18px;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: #545454;
+}
+
+.pfind-dialog__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pfind-dialog__confirm {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+  border: none;
+  background-color: #b91c1c;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pfind-dialog__confirm:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.pfind-dialog__keep {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  color: #0f0f0f;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Post-Assignment Cancellation Reason Selector ---------- */
+.pfind-reason-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pfind-reason-opt {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #e5e7eb;
+  background-color: #ffffff;
+  color: #0f0f0f;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.pfind-reason-opt.is-selected {
+  border-color: #0f0f0f;
+  background-color: #f7f7f8;
+  font-weight: 600;
+}
+
+.pfind-reason-opt:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.pfind-reason-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #a3a3a3;
+  background-color: #ffffff;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.pfind-reason-radio.is-selected {
+  border-color: #0f0f0f;
+}
+
+.pfind-reason-radio.is-selected::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background-color: #0f0f0f;
+}
+
+.pfind-reason-custom {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pfind-reason-custom__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #0f0f0f;
+}
+
+.pfind-reason-textarea {
+  width: 100%;
+  border: 1px solid #d4d4d4;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: #0f0f0f;
+  background-color: #ffffff;
+  resize: vertical;
+  min-height: 76px;
+}
+
+.pfind-reason-textarea:focus {
+  outline: none;
+  border-color: #0f0f0f;
+}
+
+.pfind-reason-count {
+  align-self: flex-end;
+  font-size: 0.75rem;
+  color: #666666;
+  font-variant-numeric: tabular-nums;
+}
+
+.pfind-reason-error {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+/* ---------- Floating Active Booking Pill ---------- */
+.pfind-pill {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 12px);
+  z-index: 980;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  min-height: 44px;
+  padding: 0 14px 0 12px;
+  border: none;
+  border-radius: 9999px;
+  background-color: #0f0f0f;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(15, 15, 15, 0.24);
+  animation: pfindPillEnter 220ms var(--ease-out) both;
+  transition: transform 140ms var(--ease-standard), opacity 140ms var(--ease-standard);
+}
+
+.pfind-pill:active {
+  transform: translateX(-50%) scale(0.96);
+}
+
+.pfind-pill--above-cart {
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 78px);
+}
+
+.pfind-pill__indicator {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pfind-pill__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  transform: scale(0.5);
+  opacity: 0;
+  animation: pfindRingExpand 1.9s ease-out infinite;
+}
+
+.pfind-pill__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pfind-pill__chevron {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+@media (min-width: 1024px) {
+  .pfind-body--assigned {
+    max-width: 1120px;
+    padding: 24px 24px 48px;
+  }
+
+  .pfind-assigned-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .pfind-body--assigned .pfind-journey {
+    border-radius: 12px;
+  }
+
+  .pfind-body--assigned .pfind-journey__map-wrap {
+    height: 460px;
+  }
+
+  .pfind-body--assigned .pfind-journey__summary {
+    padding: 12px 16px;
+  }
+
+  .pfind-body--assigned .pfind-actions-row > * {
+    flex: 1 1 0;
+  }
+
+  .pfind-pill,
+  .pfind-pill--above-cart {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes pfindPillEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes pfindFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pfindDialogPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 420px) {
+  .pfind-radar {
+    width: 184px;
+    height: 184px;
+  }
+  .pfind-radar__core {
+    width: 60px;
+    height: 60px;
+  }
+  .pfind-anim__title {
+    font-size: 1.3rem;
+  }
+  .pfind-journey__map-wrap {
+    height: 224px;
+  }
+  .pfind-body--assigned .pfind-journey__map-wrap {
+    height: clamp(260px, 42dvh, 340px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pfind-radar__ring,
+  .pfind-radar__dots,
+  .pfind-radar__dot,
+  .pfind-radar__core,
+  .pfind-pill,
+  .pfind-pill__pulse,
+  .pfind-dialog-overlay,
+  .pfind-dialog {
+    animation: none !important;
+  }
+  .pfind-radar__ring--1 {
+    transform: scale(0.62);
+    opacity: 0.35;
+  }
+  .pfind-radar__ring--2 {
+    transform: scale(0.86);
+    opacity: 0.18;
+  }
+  .pfind-radar__ring--3 {
+    display: none;
+  }
+  .pfind-pill__pulse {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+}

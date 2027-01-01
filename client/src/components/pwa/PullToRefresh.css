@@ -1,0 +1,148 @@
+/* SkillNear Pull-to-Refresh Band (Mobile Web & Installed PWA)
+ * Sits cleanly beneath the persistent header and collapses smoothly to 0px.
+ */
+
+body.sn-ptr-enabled {
+  overscroll-behavior-y: contain;
+}
+
+.sn-ptr {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f7f7f8;
+  border-bottom: 0 solid transparent;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  will-change: height;
+}
+
+.sn-ptr--overlay {
+  position: fixed;
+  top: calc(60px + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  z-index: 850;
+  box-shadow: 0 6px 18px rgba(15, 15, 15, 0.08);
+  border-radius: 0 0 16px 16px;
+}
+
+.sn-ptr.is-visible {
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.sn-ptr.is-settling {
+  transition: height 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+
+.sn-ptr__inner {
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sn-ptr__icons {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  height: 36px;
+}
+
+.sn-ptr__icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 8px;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform: translate3d(0, 0, 0) scale(0.92);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sn-ptr.is-armed .sn-ptr__icon {
+  transform: translate3d(0, -3px, 0) scale(1);
+}
+
+.sn-ptr.is-refreshing .sn-ptr__icon {
+  animation: sn-ptr-hop 900ms cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.sn-ptr.is-refreshing .sn-ptr__icon--2 {
+  animation-delay: 140ms;
+}
+
+.sn-ptr.is-refreshing .sn-ptr__icon--3 {
+  animation-delay: 280ms;
+}
+
+.sn-ptr__label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #525252;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.sn-ptr__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sn-ptr.is-refreshing .sn-ptr__progress::after {
+  content: '';
+  display: block;
+  width: 38%;
+  height: 100%;
+  background: #0f0f0f;
+  animation: sn-ptr-slide 950ms ease-in-out infinite;
+}
+
+@keyframes sn-ptr-hop {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.04);
+  }
+}
+
+@keyframes sn-ptr-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-ptr.is-settling,
+  .sn-ptr__inner,
+  .sn-ptr__icon {
+    transition: none;
+  }
+  .sn-ptr.is-refreshing .sn-ptr__icon,
+  .sn-ptr.is-refreshing .sn-ptr__progress::after {
+    animation: none;
+  }
+  .sn-ptr.is-refreshing .sn-ptr__progress::after {
+    width: 100%;
+    transform: none;
+  }
+}

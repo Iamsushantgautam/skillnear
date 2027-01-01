@@ -22,7 +22,7 @@
 }
 
 .admin-search-input:focus {
-    border-color: #003d9b;
+    border-color: #000000;
 }
 
 .admin-user-card {
@@ -67,20 +67,20 @@
 .admin-badge-container {
     display: flex;
     gap: 8px;
-    marginTop: 4px;
+    margin-top: 4px;
 }
 
 .admin-badge {
-    fontSize: 10px;
-    fontWeight: 900;
-    textTransform: uppercase;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
     padding: 2px 8px;
-    borderRadius: 99px;
+    border-radius: 99px;
 }
 
 .admin-badge-role {
-    background: rgba(0, 61, 155, 0.08);
-    color: #003d9b;
+    background: rgba(0, 0, 0, 0.07);
+    color: #000000;
 }
 
 .admin-badge-banned {

@@ -1,5 +1,7 @@
 import React from 'react';
 import { Bell } from 'lucide-react';
+import ClearNotificationsButton from '../notifications/ClearNotificationsButton';
+import { formatDateTime } from '../../utils/bookingTime';
 
 const NotificationMenu = ({ 
     show, 
@@ -7,7 +9,6 @@ const NotificationMenu = ({
     notifications, 
     unreadCount, 
     markAllAsRead, 
-    user, 
     navigate,
     notificationRef
 }) => {
@@ -16,7 +17,7 @@ const NotificationMenu = ({
             <button 
                 onClick={() => {
                     setShow(!show);
-                    if (!show && unreadCount > 0) markAllAsRead(user.token);
+                    if (!show && unreadCount > 0) markAllAsRead('CUSTOMER');
                 }}
                 className="bell-btn"
             >
@@ -32,7 +33,7 @@ const NotificationMenu = ({
                 <div className="animate-fade-in notif-dropdown">
                     <div className="notif-header">
                         <h4 style={{ margin: 0, fontWeight: '800' }}>Notifications</h4>
-                        <span style={{ fontSize: '12px', color: '#94a3b8' }}>{notifications.length} total</span>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><ClearNotificationsButton appType="CUSTOMER" /><span style={{ fontSize: '12px', color: '#94a3b8' }}>{notifications.length} total</span></div>
                     </div>
                     <div className="notif-list">
                         {notifications.length === 0 ? (
@@ -52,19 +53,11 @@ const NotificationMenu = ({
                                 >
                                     <div className="notif-item-title">{notif.title}</div>
                                     <div className="notif-item-message">{notif.message}</div>
-                                    <div className="notif-item-time">{new Date(notif.createdAt).toLocaleDateString()}</div>
+                                    <div className="notif-item-time">{formatDateTime(notif.createdAt)}</div>
                                 </div>
                             ))
                         )}
                     </div>
-                    {notifications.length > 0 && (
-                        <button 
-                            onClick={() => markAllAsRead(user.token)}
-                            className="notif-footer-btn"
-                        >
-                            Mark all as read
-                        </button>
-                    )}
                 </div>
             )}
         </div>

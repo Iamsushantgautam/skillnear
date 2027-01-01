@@ -1,0 +1,891 @@
+/* ==========================================================================
+   SkillNear — Mobile Checkout UI (Monochrome Black & White)
+   Desktop (>= 768px) retains the existing checkout layout unchanged.
+   Mobile  (<= 767px) displays the dedicated app-like single-column flow.
+   ========================================================================== */
+
+.mco-root,
+.mco-sheet-backdrop {
+  display: none;
+}
+
+.checkout-desktop-only {
+  display: block;
+}
+
+.mco-text-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mco-bill {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mco-bill.sn-cart-totals-bill {
+  margin-bottom: 14px;
+}
+
+.mco-bill.sn-cart-totals {
+  padding-top: var(--space-4, 16px);
+}
+
+.mco-bill__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mco-bill__row span:last-child {
+  white-space: nowrap;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.mco-bill__divider {
+  height: 1px;
+  background-color: var(--border-subtle);
+  margin: 4px 0;
+}
+
+.mco-bill__total {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mco-bill__total span:last-child {
+  font-weight: 700;
+}
+
+.mco-pay-sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mco-pay-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-card-compact);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-primary);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mco-pay-option.is-selected {
+  border-color: var(--text-primary);
+  background-color: var(--surface-subtle);
+}
+
+.mco-pay-option__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--surface-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mco-pay-option__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.mco-pay-option__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f0f0f;
+}
+
+.mco-pay-option__desc {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #666666;
+  line-height: 1.35;
+}
+
+.mco-pay-option__radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #c4c4c4;
+  background-color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.mco-pay-option__radio.is-selected {
+  border-color: #0f0f0f;
+  background-color: #0f0f0f;
+}
+
+@media (max-width: 767px) {
+  .checkout-desktop-only {
+    display: none;
+  }
+
+  .mco-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    padding-bottom: calc(196px + env(safe-area-inset-bottom));
+    overflow-x: clip;
+  }
+
+  /* 1. Compact Mobile Location Header */
+  .mco-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e8e8e8;
+    padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+  }
+
+  .mco-header__btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #0f0f0f;
+    cursor: pointer;
+    min-height: 40px;
+  }
+
+  .mco-header__pin {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #f2f2f2;
+    color: #0f0f0f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .mco-header__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .mco-header__label-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .mco-header__label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f0f0f;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mco-header__addr {
+    font-size: 12px;
+    color: #666666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Scrollable Body Sections */
+  .mco-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 12px 20px;
+    min-width: 0;
+  }
+
+  .mco-alerts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mco-alerts .sn-cart-warning,
+  .mco-alerts .sn-cart-error,
+  .mco-alerts .checkout-validation-summary {
+    margin-bottom: 0;
+    background-color: #ffffff;
+  }
+
+  .mco-card {
+    background-color: var(--surface-primary);
+    border: none;
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
+    min-width: 0;
+  }
+
+  .mco-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .mco-card__title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #0f0f0f;
+  }
+
+  .mco-card__meta {
+    font-size: 12px;
+    color: #666666;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 2. Selected Services List (shared SelectedServiceCard.css) */
+
+  /* 3. Contact & Address Card */
+  .mco-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mco-contact__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #333333;
+    min-width: 0;
+  }
+
+  .mco-contact__icon {
+    color: #0f0f0f;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .mco-contact__primary {
+    font-weight: 600;
+    color: #0f0f0f;
+    overflow-wrap: anywhere;
+  }
+
+  .mco-contact__secondary {
+    color: #555555;
+    overflow-wrap: anywhere;
+  }
+
+  .mco-contact__missing {
+    color: #b91c1c;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .mco-contact__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: #666666;
+  }
+
+  .mco-contact__dot {
+    color: #bcbcbc;
+  }
+
+  .mco-form-error {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #fecaca;
+    background-color: #fef2f2;
+    color: #991b1b;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  /* 5. Fixed Bottom Booking Panel */
+  .mco-bottom-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background-color: #ffffff;
+    border-top: 1px solid #e4e4e4;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .mco-pay-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #efefef;
+  }
+
+  .mco-pay-row__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .mco-pay-row__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid #e6e6e6;
+    background-color: #fafafa;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #0f0f0f;
+    flex-shrink: 0;
+  }
+
+  .mco-pay-row__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .mco-pay-row__label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f0f0f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mco-pay-row__sub {
+    font-size: 11px;
+    color: #666666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mco-total-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mco-total-row__label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #555555;
+  }
+
+  .mco-total-row__value {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f0f0f;
+    letter-spacing: -0.02em;
+  }
+
+  /* Fixed bottom bar total row stays mobile-only */
+
+  /* Bottom Sheet Modal — portaled above navbar/dropdowns/overlays */
+  .mco-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2200;
+    background-color: rgba(32, 32, 32, 0.42);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .mco-sheet {
+    width: 100%;
+    max-height: 90dvh;
+    background-color: var(--surface-primary);
+    border-radius: var(--radius-modal) var(--radius-modal) 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: mcoSheetUp 240ms var(--ease-out);
+  }
+
+  @keyframes mcoSheetUp {
+    from {
+      transform: translateY(100%);
+    }
+
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .mco-sheet__handle {
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background-color: #d4d4d4;
+    margin: 10px auto 0;
+    flex-shrink: 0;
+  }
+
+  .mco-sheet__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px 6px;
+    flex-shrink: 0;
+  }
+
+  .mco-sheet__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f0f0f;
+  }
+
+  .mco-sheet__subtitle {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #666666;
+  }
+
+  .mco-sheet__close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: transparent;
+    color: #0f0f0f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mco-sheet__body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .mco-sheet__foot {
+    padding: 14px 18px calc(16px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .mco-sheet__foot>* {
+    flex: 1;
+  }
+
+  .mco-sheet-map {
+    margin-top: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #eaeaea;
+  }
+
+  .mco-empty {
+    padding: 48px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mco-sheet,
+  .mco-slider__fill,
+  .mco-slider__thumb {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Desktop Checkout — Compact Contact & Address Card + Responsive Edit Dialog
+   ========================================================================== */
+.dco-contact-card {
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background-color: #ffffff;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dco-contact-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dco-contact-card__title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: #0f0f0f;
+}
+
+.dco-contact-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dco-contact-card__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #262626;
+  min-width: 0;
+}
+
+.dco-contact-card__icon {
+  color: #0f0f0f;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.dco-contact-card__primary {
+  font-weight: 600;
+  color: #0f0f0f;
+  overflow-wrap: anywhere;
+}
+
+.dco-contact-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #666666;
+}
+
+.dco-contact-card__dot {
+  color: #bcbcbc;
+}
+
+.dco-contact-card__missing {
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+
+  .mco-form-error {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #fecaca;
+    background-color: #fef2f2;
+    color: #991b1b;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .mco-sheet-backdrop.mco-sheet-backdrop--dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 2200;
+    background-color: rgba(32, 32, 32, 0.42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .mco-sheet-backdrop--dialog .mco-sheet {
+    width: 100%;
+    max-width: 560px;
+    max-height: min(88dvh, 780px);
+    background-color: var(--surface-primary);
+    border: none;
+    border-radius: var(--radius-modal);
+    box-shadow: var(--shadow-overlay);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .mco-sheet-backdrop--dialog .mco-sheet__handle {
+    display: none;
+  }
+
+  .mco-sheet-backdrop--dialog .mco-sheet__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 22px 6px;
+    flex-shrink: 0;
+  }
+
+  .mco-sheet-backdrop--dialog .mco-sheet__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f0f0f;
+  }
+
+  .mco-sheet-backdrop--dialog .mco-sheet__subtitle {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #666666;
+  }
+
+  .mco-sheet-backdrop--dialog .mco-sheet__close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: transparent;
+    color: #0f0f0f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mco-sheet-backdrop--dialog .mco-sheet__close:hover {
+    background-color: #f5f5f5;
+  }
+
+  .mco-sheet-backdrop--dialog .mco-sheet__body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .mco-sheet-backdrop--dialog .mco-sheet__foot {
+    padding: 16px 22px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .mco-sheet-backdrop--dialog .mco-sheet-map {
+    margin-top: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #eaeaea;
+  }
+}
+
+/* ==========================================================================
+   Shared Slide-to-Confirm Control (Desktop Checkout, Mobile Checkout &
+   Provider Post-Completion Payment Collection)
+   ========================================================================== */
+.mco-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.mco-slider {
+  position: relative;
+  width: 100%;
+  height: 56px;
+  border-radius: 999px;
+  background-color: #f0f1f3;
+  border: 1px solid #e2e3e6;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  outline: none;
+}
+
+.mco-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.22);
+  border-color: #000000;
+}
+
+.mco-slider.is-disabled {
+  background-color: #f5f5f5;
+  border-color: #e6e6e6;
+  cursor: not-allowed;
+}
+
+.mco-slider.is-loading {
+  background-color: #000000;
+  border-color: #000000;
+}
+
+.mco-slider__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background-color: #000000;
+  transition: width 180ms ease;
+  pointer-events: none;
+}
+
+.mco-slider__fill.is-dragging {
+  transition: none;
+}
+
+.mco-slider.is-disabled .mco-slider__fill {
+  background-color: #e0e0e0;
+}
+
+.mco-slider__label {
+  position: relative;
+  z-index: 2;
+  padding: 0 58px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #111111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.mco-slider.is-loading .mco-slider__label {
+  color: #ffffff;
+}
+
+.mco-slider.is-disabled .mco-slider__label {
+  color: #777777;
+}
+
+.mco-slider__thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background-color: #000000;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  transition: transform 180ms ease, background-color 140ms ease;
+  touch-action: none;
+}
+
+.mco-slider__thumb:active,
+.mco-slider__thumb.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.mco-slider__thumb:disabled {
+  background-color: #bdbdbd;
+  color: #ffffff;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.mco-slider.is-loading .mco-slider__thumb {
+  background-color: #1f1f1f;
+  color: #ffffff;
+}
+
+.mco-slider__alt-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #555555;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.mco-slider__alt-btn:hover {
+  color: #000000;
+}
+
+.mco-slider__alt-btn:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+  border-radius: 4px;
+}

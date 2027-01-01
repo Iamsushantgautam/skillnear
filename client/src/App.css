@@ -8,14 +8,32 @@
 .main-content {
   flex-grow: 1;
   padding-top: 0;
-  padding-top: 0;
   padding-bottom: 0;
+}
+
+.main-content--standalone {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (min-width: 1024px) {
+  .main-content--standalone:not(.main-content--checkout) {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
 }
 
 /* Mobile responsive generic adjustments */
 @media (max-width: 768px) {
   .main-content {
     padding-bottom: 1rem;
+  }
+
+  .main-content--standalone {
+    padding-bottom: calc(var(--bottom-nav-height, 68px) + env(safe-area-inset-bottom) + 12px);
+  }
+
+  .main-content--checkout,
+  .main-content--standalone.main-content--checkout {
+    padding-bottom: 0;
   }
 
   .hide-on-mobile {
@@ -117,44 +135,4 @@
   transition: color 0.15s;
 }
 
-/* Skeleton Loading */
-@keyframes shimmer {
-  0% {
-    background-position: -468px 0;
-  }
-
-  100% {
-    background-position: 468px 0;
-  }
-}
-
-.skeleton {
-  background: #f6f7f8;
-  background-image: linear-gradient(to right,
-      #f6f7f8 0%,
-      #edeef1 20%,
-      #f6f7f8 40%,
-      #f6f7f8 100%);
-  background-repeat: no-repeat;
-  background-size: 800px 100%;
-  display: inline-block;
-  position: relative;
-  animation-duration: 1.5s;
-  animation-fill-mode: forwards;
-  animation-iteration-count: infinite;
-  animation-name: shimmer;
-  animation-timing-function: linear;
-  border-radius: 4px;
-}
-
-.skeleton-circle {
-  border-radius: 50%;
-}
-
-.skeleton-rounded {
-  border-radius: 12px;
-}
-
-.skeleton-pill {
-  border-radius: 9999px;
-}
+/* Skeleton classes now live in index.css (single shared shimmer for Customer & Provider) */

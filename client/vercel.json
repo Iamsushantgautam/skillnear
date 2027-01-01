@@ -1,7 +1,15 @@
 {
     "rewrites": [
         {
-            "source": "/(.*)",
+            "source": "/provider-app",
+            "destination": "/provider-app/index.html"
+        },
+        {
+            "source": "/provider-app/((?!.*\\.[a-zA-Z0-9]+$).*)",
+            "destination": "/provider-app/index.html"
+        },
+        {
+            "source": "/((?!.*\\.[a-zA-Z0-9]+$).*)",
             "destination": "/index.html"
         }
     ]

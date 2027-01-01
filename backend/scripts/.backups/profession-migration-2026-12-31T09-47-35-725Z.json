@@ -1,0 +1,1842 @@
+{
+  "createdAt": "2026-12-31T09:47:32.228Z",
+  "createdProfessionIds": [
+    "6b3624b24a9db704753477fd",
+    "6b3624b24a9db70475347802",
+    "6b3624b24a9db70475347806",
+    "6b3624b24a9db70475347809",
+    "6b3624b24a9db7047534780c",
+    "6b3624b24a9db7047534780f",
+    "6b3624b24a9db70475347814",
+    "6b3624b24a9db70475347818",
+    "6b3624b34a9db7047534781c",
+    "6b3624b34a9db70475347820",
+    "6b3624b34a9db70475347824",
+    "6b3624b34a9db70475347829",
+    "6b3624b34a9db7047534782c",
+    "6b3624b34a9db70475347830",
+    "6b3624b34a9db70475347834"
+  ],
+  "services": [
+    {
+      "_id": "69f8a9553fd620e11d8f99a8",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Ceiling-mounted hanger installation",
+          "slug": "ceiling-mounted-hanger-installation",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/growth/luminosity/1714032579918-778d26.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 550,
+          "pricePaise": 55000,
+          "priceInPaise": 55000,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b3374f2582e0c350f5b23b8"
+        },
+        {
+          "title": "Wall/door hanger installation",
+          "slug": "wall-door-hanger-installation",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/growth/luminosity/1714032420379-ae5eb1.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 199,
+          "pricePaise": 19900,
+          "priceInPaise": 19900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 1,
+          "variants": [],
+          "_id": "6b338c76a70c5a08083a440a"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c554a01a0fd8bd49f933",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Bath Accessory Installation",
+          "slug": "bath-accessory-installation",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726219092326-2055ac.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 148,
+          "pricePaise": 14800,
+          "priceInPaise": 14800,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c554a01a0fd8bd49f934"
+        },
+        {
+          "title": "Shower Installation",
+          "slug": "shower-installation",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726211292907-df8c23.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 136,
+          "pricePaise": 13600,
+          "priceInPaise": 13600,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 1,
+          "variants": [
+            {
+              "name": "Ceiling Mounted",
+              "title": "Ceiling Mounted",
+              "slug": "ceiling-mounted",
+              "description": "",
+              "image": "",
+              "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726209919206-453eb1.jpeg?bucket=urbanclap-prod&quality=90&format=auto&dpr=2",
+              "price": 209,
+              "pricePaise": 20900,
+              "priceInPaise": 20900,
+              "duration": "",
+              "inclusions": [],
+              "exclusions": [],
+              "supportedLocations": [
+                "Lucknow"
+              ],
+              "maxQuantity": 10,
+              "isActive": true,
+              "isAvailable": true,
+              "displayOrder": 0,
+              "_id": "6b32c554a01a0fd8bd49f936"
+            },
+            {
+              "name": "Wall Mounted / Handheld",
+              "title": "Wall Mounted / Handheld",
+              "slug": "wall-mounted-handheld",
+              "description": "",
+              "image": "",
+              "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726209921144-7eae59.jpeg?bucket=urbanclap-prod&quality=90&format=auto&dpr=2",
+              "price": 174,
+              "pricePaise": 17400,
+              "priceInPaise": 17400,
+              "duration": "",
+              "inclusions": [],
+              "exclusions": [],
+              "supportedLocations": [
+                "Lucknow"
+              ],
+              "maxQuantity": 10,
+              "isActive": true,
+              "isAvailable": true,
+              "displayOrder": 1,
+              "_id": "6b32c554a01a0fd8bd49f937"
+            }
+          ],
+          "_id": "6b32c554a01a0fd8bd49f935"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c554a01a0fd8bd49f93e",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Washbasin Installation",
+          "slug": "washbasin-installation",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726208786381-99c5c9.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=64&dpr=2",
+          "description": "",
+          "price": 459,
+          "pricePaise": 45900,
+          "priceInPaise": 45900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c554a01a0fd8bd49f93f"
+        },
+        {
+          "title": "Waste pipe replacement",
+          "slug": "sink-blockage-removal",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726210543792-75cd96.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 139,
+          "pricePaise": 13900,
+          "priceInPaise": 13900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 1,
+          "variants": [],
+          "_id": "6b32c554a01a0fd8bd49f940"
+        },
+        {
+          "title": "Sink drainage removal",
+          "slug": "waste-pipe-replacement",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/growth/luminosity/1729101219554-beac8d.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 209,
+          "pricePaise": 20900,
+          "priceInPaise": 20900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 2,
+          "variants": [],
+          "_id": "6b32c554a01a0fd8bd49f941"
+        },
+        {
+          "title": "Waste coupling installation",
+          "slug": "waste-coupling-installation",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1753104421831-246e1c.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 149,
+          "pricePaise": 14900,
+          "priceInPaise": 14900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 3,
+          "variants": [],
+          "_id": "6b32caddf426f6569fd85a7c"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c554a01a0fd8bd49f945",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Bathroom Tile Grouting",
+          "slug": "bathroom-tile-grouting",
+          "image": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1727250904809-5f176d.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1727250904809-5f176d.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 1500,
+          "pricePaise": 150000,
+          "priceInPaise": 150000,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c554a01a0fd8bd49f946"
+        },
+        {
+          "title": "Kitchen Tile Grouting",
+          "slug": "kitchen-tile-grouting",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1727250907733-973c5a.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 1000,
+          "pricePaise": 100000,
+          "priceInPaise": 100000,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 1,
+          "variants": [],
+          "_id": "6b32c554a01a0fd8bd49f947"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c554a01a0fd8bd49f94a",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Shower filter installation",
+          "slug": "water-filter-installation",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726208791525-b93fc6.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=64&dpr=2",
+          "description": "",
+          "price": 199,
+          "pricePaise": 19900,
+          "priceInPaise": 19900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c554a01a0fd8bd49f94b"
+        },
+        {
+          "title": "Washing machine filter installation",
+          "slug": "water-filter-replacement",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726210435119-18cf0b.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 139,
+          "pricePaise": 13900,
+          "priceInPaise": 13900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 1,
+          "variants": [],
+          "_id": "6b32c554a01a0fd8bd49f94c"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c554a01a0fd8bd49f94f",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Drainage cover installation",
+          "slug": "drain-blockage-removal",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1722512948637-244ae4.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 168,
+          "pricePaise": 16800,
+          "priceInPaise": 16800,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c554a01a0fd8bd49f950"
+        },
+        {
+          "title": "Bathroom drainage removal",
+          "slug": "drain-pipe-repair",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1722512946516-b4467c.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 409,
+          "pricePaise": 40900,
+          "priceInPaise": 40900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 1,
+          "variants": [],
+          "_id": "6b32c554a01a0fd8bd49f951"
+        },
+        {
+          "title": "Balcony drainage removal",
+          "slug": "balcony-drainage-removal",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1722512867340-6b9029.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 309,
+          "pricePaise": 30900,
+          "priceInPaise": 30900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 2,
+          "variants": [],
+          "_id": "6b3362bf18c298219694dd31"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c555a01a0fd8bd49f954",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Toilet seat cover replacement",
+          "slug": "toilet-installation",
+          "image": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726210446503-5b5620.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726210446503-5b5620.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 148,
+          "pricePaise": 14800,
+          "priceInPaise": 14800,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f955"
+        },
+        {
+          "title": "Flush tank repair",
+          "slug": "flush-tank-repair",
+          "image": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726589265439-0225bf.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726210448739-e846e0.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 99,
+          "pricePaise": 9900,
+          "priceInPaise": 9900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 1,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f956"
+        },
+        {
+          "title": "Flush tank repair (concealed)",
+          "slug": "toilet-blockage-removal",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726589265439-0225bf.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 169,
+          "pricePaise": 16900,
+          "priceInPaise": 16900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 2,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f957"
+        },
+        {
+          "title": "Indian toilet installation",
+          "slug": "indian-toilet-installation",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726210463418-11d4eb.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 1599,
+          "pricePaise": 159900,
+          "priceInPaise": 159900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 3,
+          "variants": [],
+          "_id": "6b360a902614e782a4f0de71"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c555a01a0fd8bd49f95a",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Tap Repair",
+          "slug": "tap-repair",
+          "image": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1796376066841-86f328.jpeg?bucket=urbanclap-prod&quality=85&format=auto",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726210489725-a62b89.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 139,
+          "pricePaise": 13900,
+          "priceInPaise": 13900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f95b"
+        },
+        {
+          "title": "Water mixer tap repair",
+          "slug": "tap-replacement",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726589696379-bd3700.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 299,
+          "pricePaise": 29900,
+          "priceInPaise": 29900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 1,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f95c"
+        },
+        {
+          "title": "Tap installation",
+          "slug": "water-mixer-installation",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726210476495-a9f9ed.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 199,
+          "pricePaise": 19900,
+          "priceInPaise": 19900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 2,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f95d"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c555a01a0fd8bd49f960",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Water Tank Installation",
+          "slug": "water-tank-installation",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726210509573-73c735.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 169,
+          "pricePaise": 16900,
+          "priceInPaise": 16900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f961"
+        },
+        {
+          "title": "Water Tank Leakage Repair",
+          "slug": "water-tank-leakage-repair",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726210509573-73c735.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 149,
+          "pricePaise": 14900,
+          "priceInPaise": 14900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 1,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f962"
+        },
+        {
+          "title": "Overhead tank cleaning (open placed)",
+          "slug": "overhead-tank-cleaning-open-placed",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726210494427-73598e.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 799,
+          "pricePaise": 79900,
+          "priceInPaise": 79900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 2,
+          "variants": [],
+          "_id": "6b33673418c298219694ed33"
+        },
+        {
+          "title": "Underground tank cleaning",
+          "slug": "underground-tank-cleaning",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726842125244-e67c00.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 1699,
+          "pricePaise": 169900,
+          "priceInPaise": 169900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 3,
+          "variants": [],
+          "_id": "6b360d652614e782a4f10f0b"
+        },
+        {
+          "title": "Pipeline leakage repair",
+          "slug": "pipeline-leakage-repair",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726210502754-4a5d90.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 309,
+          "pricePaise": 30900,
+          "priceInPaise": 30900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 4,
+          "variants": [],
+          "_id": "6b360d652614e782a4f10f0c"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c555a01a0fd8bd49f965",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Switchboard/switchbox repair",
+          "slug": "switch-socket-replacement",
+          "image": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1796376030109-1ba59d.jpeg?bucket=urbanclap-prod&quality=85&format=auto",
+          "secondaryImage": "https://www.urbancompany.com/img/images/growth/luminosity/1713963216053-f1bc31.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 109,
+          "pricePaise": 10900,
+          "priceInPaise": 10900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f966"
+        },
+        {
+          "title": "Switchboard Repair",
+          "slug": "switchboard-repair",
+          "image": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726660614263-a79c79.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "secondaryImage": "",
+          "description": "",
+          "price": 279,
+          "pricePaise": 27900,
+          "priceInPaise": 27900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 1,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f967"
+        },
+        {
+          "title": "Smart switch installation",
+          "slug": "smart-switch-installation",
+          "image": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1726731012290-c2849f.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "secondaryImage": "",
+          "description": "",
+          "price": 150,
+          "pricePaise": 15000,
+          "priceInPaise": 15000,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 2,
+          "variants": [],
+          "_id": "6b335d019b356f674f64af6d"
+        },
+        {
+          "title": "Smart appliance controller",
+          "slug": "smart-appliance-controller",
+          "image": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1701149690867-c12f53.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "secondaryImage": "",
+          "description": "",
+          "price": 199,
+          "pricePaise": 19900,
+          "priceInPaise": 19900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 3,
+          "variants": [],
+          "_id": "6b335d019b356f674f64af6e"
+        },
+        {
+          "title": "Wi-Fi smart switch installation",
+          "slug": "wi-fi-smart-switch-installation",
+          "image": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1701149738446-fcaf6b.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "secondaryImage": "",
+          "description": "",
+          "price": 199,
+          "pricePaise": 19900,
+          "priceInPaise": 19900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 4,
+          "variants": [],
+          "_id": "6b335d019b356f674f64af6f"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c555a01a0fd8bd49f96a",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Fan Installation",
+          "slug": "fan-installation",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f96b"
+        },
+        {
+          "title": "Fan Repair",
+          "slug": "fan-repair",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f96c"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c555a01a0fd8bd49f96f",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Light Installation",
+          "slug": "light-installation",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f970"
+        },
+        {
+          "title": "Decorative Lights Installation",
+          "slug": "decorative-lights-installation",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f971"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c555a01a0fd8bd49f974",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Wiring Fault Inspection",
+          "slug": "wiring-fault-inspection",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f975"
+        },
+        {
+          "title": "New Wiring Point",
+          "slug": "new-wiring-point",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c555a01a0fd8bd49f976"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c556a01a0fd8bd49f979",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Doorbell Installation",
+          "slug": "doorbell-installation",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c556a01a0fd8bd49f97a"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c556a01a0fd8bd49f97d",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Minor wooden door repair",
+          "slug": "door-hinge-repair",
+          "image": "https://www.urbancompany.com/img/images/supply/customer-app-supply/1796376064003-3fbb82.jpeg?bucket=urbanclap-prod&quality=85&format=auto",
+          "secondaryImage": "https://www.urbancompany.com/img/images/growth/luminosity/1715066754546-93a438.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 179,
+          "pricePaise": 17900,
+          "priceInPaise": 17900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c556a01a0fd8bd49f97e"
+        },
+        {
+          "title": "Wooden Door Adjustment",
+          "slug": "wooden-door-adjustment",
+          "image": "",
+          "secondaryImage": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 1,
+          "variants": [],
+          "_id": "6b32c556a01a0fd8bd49f97f"
+        },
+        {
+          "title": "Major wooden door repair",
+          "slug": "major-wooden-door-repair",
+          "image": "",
+          "secondaryImage": "https://www.urbancompany.com/img/images/growth/luminosity/1714032498837-b79978.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=128&dpr=2",
+          "description": "",
+          "price": 299,
+          "pricePaise": 29900,
+          "priceInPaise": 29900,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": true,
+          "isAvailable": true,
+          "displayOrder": 2,
+          "variants": [],
+          "_id": "6b337417582e0c350f5b237b"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c556a01a0fd8bd49f991",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Threading",
+          "slug": "threading",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [
+            {
+              "name": "Eyebrow",
+              "title": "Eyebrow",
+              "slug": "eyebrow",
+              "description": "",
+              "image": "",
+              "price": null,
+              "pricePaise": null,
+              "priceInPaise": null,
+              "duration": "",
+              "inclusions": [],
+              "exclusions": [],
+              "supportedLocations": [
+                "Lucknow"
+              ],
+              "maxQuantity": 10,
+              "isActive": false,
+              "isAvailable": false,
+              "displayOrder": 0,
+              "_id": "6b32c556a01a0fd8bd49f993"
+            },
+            {
+              "name": "Upper Lip",
+              "title": "Upper Lip",
+              "slug": "upper-lip",
+              "description": "",
+              "image": "",
+              "price": null,
+              "pricePaise": null,
+              "priceInPaise": null,
+              "duration": "",
+              "inclusions": [],
+              "exclusions": [],
+              "supportedLocations": [
+                "Lucknow"
+              ],
+              "maxQuantity": 10,
+              "isActive": false,
+              "isAvailable": false,
+              "displayOrder": 1,
+              "_id": "6b32c556a01a0fd8bd49f994"
+            },
+            {
+              "name": "Chin",
+              "title": "Chin",
+              "slug": "chin",
+              "description": "",
+              "image": "",
+              "price": null,
+              "pricePaise": null,
+              "priceInPaise": null,
+              "duration": "",
+              "inclusions": [],
+              "exclusions": [],
+              "supportedLocations": [
+                "Lucknow"
+              ],
+              "maxQuantity": 10,
+              "isActive": false,
+              "isAvailable": false,
+              "displayOrder": 2,
+              "_id": "6b32c556a01a0fd8bd49f995"
+            },
+            {
+              "name": "Forehead",
+              "title": "Forehead",
+              "slug": "forehead",
+              "description": "",
+              "image": "",
+              "price": null,
+              "pricePaise": null,
+              "priceInPaise": null,
+              "duration": "",
+              "inclusions": [],
+              "exclusions": [],
+              "supportedLocations": [
+                "Lucknow"
+              ],
+              "maxQuantity": 10,
+              "isActive": false,
+              "isAvailable": false,
+              "displayOrder": 3,
+              "_id": "6b32c556a01a0fd8bd49f996"
+            },
+            {
+              "name": "Full Face",
+              "title": "Full Face",
+              "slug": "full-face",
+              "description": "",
+              "image": "",
+              "price": null,
+              "pricePaise": null,
+              "priceInPaise": null,
+              "duration": "",
+              "inclusions": [],
+              "exclusions": [],
+              "supportedLocations": [
+                "Lucknow"
+              ],
+              "maxQuantity": 10,
+              "isActive": false,
+              "isAvailable": false,
+              "displayOrder": 4,
+              "_id": "6b32c556a01a0fd8bd49f997"
+            }
+          ],
+          "_id": "6b32c556a01a0fd8bd49f992"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c556a01a0fd8bd49f99a",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Waxing",
+          "slug": "waxing",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [
+            {
+              "name": "Full Arms",
+              "title": "Full Arms",
+              "slug": "full-arms",
+              "description": "",
+              "image": "",
+              "price": null,
+              "pricePaise": null,
+              "priceInPaise": null,
+              "duration": "",
+              "inclusions": [],
+              "exclusions": [],
+              "supportedLocations": [
+                "Lucknow"
+              ],
+              "maxQuantity": 10,
+              "isActive": false,
+              "isAvailable": false,
+              "displayOrder": 0,
+              "_id": "6b32c556a01a0fd8bd49f99c"
+            },
+            {
+              "name": "Half Arms",
+              "title": "Half Arms",
+              "slug": "half-arms",
+              "description": "",
+              "image": "",
+              "price": null,
+              "pricePaise": null,
+              "priceInPaise": null,
+              "duration": "",
+              "inclusions": [],
+              "exclusions": [],
+              "supportedLocations": [
+                "Lucknow"
+              ],
+              "maxQuantity": 10,
+              "isActive": false,
+              "isAvailable": false,
+              "displayOrder": 1,
+              "_id": "6b32c556a01a0fd8bd49f99d"
+            },
+            {
+              "name": "Full Legs",
+              "title": "Full Legs",
+              "slug": "full-legs",
+              "description": "",
+              "image": "",
+              "price": null,
+              "pricePaise": null,
+              "priceInPaise": null,
+              "duration": "",
+              "inclusions": [],
+              "exclusions": [],
+              "supportedLocations": [
+                "Lucknow"
+              ],
+              "maxQuantity": 10,
+              "isActive": false,
+              "isAvailable": false,
+              "displayOrder": 2,
+              "_id": "6b32c556a01a0fd8bd49f99e"
+            }
+          ],
+          "_id": "6b32c556a01a0fd8bd49f99b"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c557a01a0fd8bd49f9a1",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Facial",
+          "slug": "facial",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c557a01a0fd8bd49f9a2"
+        },
+        {
+          "title": "Cleanup",
+          "slug": "cleanup",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c557a01a0fd8bd49f9a3"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c557a01a0fd8bd49f9a6",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Manicure",
+          "slug": "manicure",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c557a01a0fd8bd49f9a7"
+        },
+        {
+          "title": "Pedicure",
+          "slug": "pedicure",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c557a01a0fd8bd49f9a8"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c557a01a0fd8bd49f9ab",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Bathroom Deep Cleaning",
+          "slug": "bathroom-deep-cleaning",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c557a01a0fd8bd49f9ac"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c557a01a0fd8bd49f9af",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Kitchen Deep Cleaning",
+          "slug": "kitchen-deep-cleaning",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c557a01a0fd8bd49f9b0"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c557a01a0fd8bd49f9b3",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Sofa Cleaning",
+          "slug": "sofa-cleaning",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c557a01a0fd8bd49f9b4"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c557a01a0fd8bd49f9b7",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Full-Home Cleaning",
+          "slug": "full-home-cleaning",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c557a01a0fd8bd49f9b8"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c557a01a0fd8bd49f9bb",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "AC Service",
+          "slug": "ac-service",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c557a01a0fd8bd49f9bc"
+        },
+        {
+          "title": "AC Installation",
+          "slug": "ac-installation",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c557a01a0fd8bd49f9bd"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c558a01a0fd8bd49f9c0",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Washing Machine Checkup",
+          "slug": "washing-machine-checkup",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c558a01a0fd8bd49f9c1"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c558a01a0fd8bd49f9c4",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Refrigerator Checkup",
+          "slug": "refrigerator-checkup",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c558a01a0fd8bd49f9c5"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c558a01a0fd8bd49f9c8",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Geyser Service",
+          "slug": "geyser-service",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c558a01a0fd8bd49f9c9"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c558a01a0fd8bd49f9d0",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Television Checkup",
+          "slug": "television-checkup",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c558a01a0fd8bd49f9d1"
+        }
+      ]
+    },
+    {
+      "_id": "6b32c558a01a0fd8bd49f9d4",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": [
+        {
+          "title": "Water Purifier Service",
+          "slug": "water-purifier-service",
+          "image": "",
+          "description": "",
+          "price": null,
+          "pricePaise": null,
+          "priceInPaise": null,
+          "duration": "",
+          "inclusions": [],
+          "exclusions": [],
+          "supportedLocations": [
+            "Lucknow"
+          ],
+          "maxQuantity": 10,
+          "isActive": false,
+          "isAvailable": false,
+          "displayOrder": 0,
+          "variants": [],
+          "_id": "6b32c558a01a0fd8bd49f9d5"
+        }
+      ]
+    },
+    {
+      "_id": "6b338cc9a70c5a08083a4448",
+      "eligibleProfessionIds": [],
+      "requiredSkillKeys": [],
+      "subServices": []
+    }
+  ],
+  "users": [
+    {
+      "_id": "69e2809c7325aa43ccecc6e8",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34c7fec95a25dd755d041e",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34df12c95a25dd755d55cd",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34e279cfed0937291e7ca8",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34e279cfed0937291e7cad",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34e27acfed0937291e7cb2",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34e27acfed0937291e7cb5",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34e27acfed0937291e7cb9",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34e27bcfed0937291e7cbd",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34e27ccfed0937291e7cc1",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34e27ecfed0937291e7cc6",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34e27ecfed0937291e7ccb",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34e27fcfed0937291e7ccf",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34e27fcfed0937291e7cd3",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    },
+    {
+      "_id": "6b34e27fcfed0937291e7cd8",
+      "approvedProfessionIds": [],
+      "pendingProfessionIds": [],
+      "approvedSkills": [],
+      "professionReviewStatus": "none",
+      "professionReviewNote": ""
+    }
+  ]
+}

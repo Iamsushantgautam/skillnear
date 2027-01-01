@@ -1,85 +1,97 @@
 import React from 'react';
-import { Heart, Loader, Star, MapPin } from 'lucide-react';
-import '../../../styles/desktop-dashboard-styles/DesktopFavoritesTab.css';
+import { Star, MapPin } from 'lucide-react';
+import Button from '../../ui/Button';
+import EmptyState from '../../ui/EmptyState';
+import { LoadingBoundary, SkeletonMedia, SkeletonText } from '../../ui/Skeleton';
+import { getCategoryPath } from '../../../utils/catalog';
+import { formatMoney } from '../../../utils/serviceOptions';
 
-const DesktopFavoritesTab = ({
-    favorites = [],
-    favoritesLoading,
-    navigate
-}) => {
+const DesktopFavoritesTab = ({ favorites = [], favoritesLoading, navigate }) => {
+  if (favoritesLoading) {
     return (
-        <div className="favorites-tab-container animate-fade-in">
-            {favoritesLoading ? (
-                <div style={{ display: 'flex', justifyContent: 'center', padding: '100px' }}>
-                    <Loader className="animate-spin" />
-                </div>
-            ) : (!favorites || favorites.length === 0) ? (
-                <div className="empty-favorites">
-                    <Heart size={48} color="#cbd5e1" style={{ marginBottom: '16px' }} />
-                    <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: '#1e293b' }}>No favorites yet</h3>
-                    <p style={{ color: '#64748b' }}>Start exploring and save services you like!</p>
-                    <button 
-                        className="btn-primary browse-services-btn" 
-                        onClick={() => navigate('/services')}
-                    >
-                        Browse Services
-                    </button>
-                </div>
-            ) : (
-                <div className="favorites-grid">
-                    {favorites.map(srv => (
-                        <div
-                            key={srv._id}
-                            className="card service-card-premium"
-                            onClick={() => navigate(`/services/${srv._id}`)}
-                            style={{
-                                padding: 0,
-                                overflow: 'hidden',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                textDecoration: 'none',
-                                cursor: 'pointer'
-                            }}
-                        >
-                            <div style={{ position: 'relative', height: '180px' }}>
-                                <img
-                                    src={srv.images?.[0]?.url || srv.images?.[0]}
-                                    alt={srv.title}
-                                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                                />
-                                <div style={{ position: 'absolute', top: '12px', right: '12px', background: 'rgba(255,255,255,0.9)', padding: '6px', borderRadius: '50%', color: '#ef4444' }}>
-                                    <Heart size={18} fill="#ef4444" />
-                                </div>
-                            </div>
-                            <div style={{ padding: '20px' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                                    <span style={{ fontSize: '0.75rem', fontWeight: '700', color: 'var(--primary)', textTransform: 'uppercase', background: 'rgba(0,61,155,0.05)', padding: '4px 8px', borderRadius: '6px' }}>{srv.category}</span>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                        <Star size={14} fill="#d97706" color="#d97706" />
-                                        <span style={{ fontSize: '0.875rem', fontWeight: '800', color: '#1e293b' }}>{srv.rating?.toFixed(1) || 'New'}</span>
-                                    </div>
-                                </div>
-                                <h4 style={{ fontSize: '1rem', fontWeight: '800', color: '#1e293b', marginBottom: '8px', lineHeight: 1.4 }}>{srv.title}</h4>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#64748b', fontSize: '0.85rem', marginBottom: '16px' }}>
-                                    <MapPin size={14} />
-                                    <span>{srv.address?.city || 'Standard Delivery'}</span>
-                                </div>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '16px', borderTop: '1px solid #f1f5f9' }}>
-                                    <div>
-                                        <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: '600' }}>Price starting at</span>
-                                        <div style={{ fontSize: '1.1rem', fontWeight: '900', color: '#1e293b' }}>₹{srv.price}</div>
-                                    </div>
-                                    <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#f0f7ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary)' }}>
-                                        <Loader size={16} />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            )}
-        </div>
+      <LoadingBoundary loading label="Loading saved services" className="dash-grid-3">
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="dash-fav-card sn-skel-card--loading" aria-hidden="true">
+            <SkeletonMedia loading className="dash-fav-card__img" radius={0} />
+            <div className="dash-fav-card__body" style={{ gap: 8 }}>
+              <SkeletonText loading width="38%" height={12} />
+              <SkeletonText loading width="78%" height={16} />
+              <SkeletonText loading width="46%" height={12} />
+              <SkeletonText loading width="30%" height={15} />
+            </div>
+          </div>
+        ))}
+      </LoadingBoundary>
     );
+  }
+
+  if (!favorites || favorites.length === 0) {
+    return (
+      <EmptyState
+        title="No saved services yet"
+        description="Bookmark services from any category page to keep them handy here."
+        action={
+          <Button variant="primary" size="sm" onClick={() => navigate('/')}>
+            Browse services
+          </Button>
+        }
+      />
+    );
+  }
+
+  return (
+    <div className="dash-grid-3">
+      {favorites.map((srv) => {
+        const image = srv.images?.[0]?.url || srv.images?.[0] || '';
+        const hasRealRating = Number(srv.numReviews) > 0 && Number(srv.rating) > 0;
+        const price = Number(srv.price || 0);
+
+        return (
+          <button
+            key={srv._id}
+            type="button"
+            className="dash-fav-card"
+            onClick={() => navigate(getCategoryPath(srv.category, srv._id))}
+          >
+            {image ? (
+              <img src={image} alt={srv.title} className="dash-fav-card__img" loading="lazy" />
+            ) : (
+              <div className="dash-fav-card__img" aria-hidden="true" />
+            )}
+
+            <div className="dash-fav-card__body">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
+                  {srv.category}
+                </span>
+                {hasRealRating && (
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 'var(--text-xs)', fontWeight: 600 }}>
+                    <Star size={12} fill="currentColor" aria-hidden="true" />
+                    {Number(srv.rating).toFixed(1)}
+                  </span>
+                )}
+              </div>
+
+              <h3 className="dash-section-title">{srv.title}</h3>
+
+              {srv.address?.city && (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                  <MapPin size={12} aria-hidden="true" />
+                  {srv.address.city}
+                </span>
+              )}
+
+              {price > 0 && (
+                <div style={{ marginTop: 4, fontWeight: 700, fontSize: 'var(--text-sm)', fontVariantNumeric: 'tabular-nums' }}>
+                  {formatMoney(price, srv.currency || 'INR')}
+                </div>
+              )}
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  );
 };
 
 export default DesktopFavoritesTab;

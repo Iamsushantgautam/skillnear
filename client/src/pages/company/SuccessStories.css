@@ -1,0 +1,30 @@
+/* Success stories, following the shared information page skin. */
+.ss-page { display: grid; gap: 32px; }
+.ss-page .ss-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 56px); }
+.ss-page .ss-hero h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 12px; letter-spacing: -.025em; }
+.ss-page .ss-hero p { margin-bottom: 18px; }
+.ss-page .ss-hero img { width: 100%; height: clamp(170px, 25vw, 300px); display: block; object-fit: contain; border-radius: 12px; }
+.ss-page .ss-stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 24px 0; border-block: 1px solid var(--info-border); }
+.ss-page .ss-stats-grid div { display: flex; flex-direction: column; gap: 4px; }
+.ss-page .ss-stats-grid strong { font-size: clamp(1.5rem, 3.4vw, 2.25rem); letter-spacing: -.035em; line-height: 1.2; }
+.ss-page .ss-stats-grid span { font-size: .85rem; color: var(--info-muted); }
+.ss-page .ss-stories-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ss-page .ss-story-card { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 18px 0; border-top: 1px solid var(--info-border); }
+.ss-page .ss-person { display: flex; align-items: center; gap: 12px; }
+.ss-page .ss-person img { width: 64px; height: 64px; border-radius: 8px; object-fit: contain; flex-shrink: 0; }
+.ss-page .ss-person h3 { font-size: 1rem; margin: 0 0 2px; }
+.ss-page .ss-person p { font-size: .85rem; margin: 0; }
+.ss-page blockquote { font-size: .96rem; line-height: 1.7; color: var(--info-muted); margin: 0; flex: 1; }
+.ss-page .ss-impact { font-size: .82rem; font-weight: 650; align-self: flex-start; border: 1px solid var(--info-border); border-radius: 6px; padding: 5px 9px; }
+.ss-page .ss-cta { border-top: 1px solid var(--info-border); padding: 24px 0 0; }
+.ss-page .ss-cta-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 760px) {
+  .ss-page { gap: 24px; }
+  .ss-page .ss-hero, .ss-page .ss-stories-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .ss-page .ss-stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ss-page .ss-story-card { padding: 14px 0; }
+}
+@media (max-width: 380px) {
+  .ss-page .ss-cta-buttons { width: 100%; }
+  .ss-page .ss-cta-buttons > a { width: 100%; }
+}

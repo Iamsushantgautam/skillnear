@@ -1,197 +1,261 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Search, User, Menu, MapPin, ChevronDown, X, LocateFixed, Info, Mail, Shield, FileText, LogOut, Zap, Award, Bell, Trash } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { ShoppingBag } from 'lucide-react';
 import useAuthStore from '../../store/useAuthStore';
 import useNotificationStore from '../../store/useNotificationStore';
-import api, { API_URL } from '../../utils/api';
-import { toast } from 'react-hot-toast';
-import io from 'socket.io-client';
-import logo from '/favicon.png';
+import useCartStore, { computeCartSummary } from '../../store/useCartStore';
+import { acquireSocket, releaseSocket } from '../../utils/socket';
+import { useIsStandaloneApp } from '../../utils/pwa';
+import useIsDesktopViewport from '../../hooks/useIsDesktopViewport';
+import { resolveProfileIconDestination } from '../../utils/routes';
+import BrandLogo from '../ui/BrandLogo';
 
-// Sub-components
+import LocationSelector from './LocationSelector';
+import ServiceSearch from './ServiceSearch';
 import LocationModal from './LocationModal';
 import NotificationMenu from './NotificationMenu';
-import UserMenu from './UserMenu';
-import MobileDrawer from './MobileDrawer';
-import NavbarSearch from './NavbarSearch';
+import ProfileDropdown from './ProfileDropdown';
 
 import '../../styles/Navbar.css';
+import '../../styles/ProviderMarketplace.css';
 
 const Navbar = () => {
-    const { user, logout, userLocation, setLocation, updateUserInfo } = useAuthStore();
-    const { notifications, unreadCount, fetchNotifications, addNotification, markAllAsRead } = useNotificationStore();
-    const navigate = useNavigate();
-    // Location Modal State
-    const [showLocationModal, setShowLocationModal] = useState(false);
-    const [showNotifications, setShowNotifications] = useState(false);
-    const notificationRef = useRef(null);
-    const [searchKeyword, setSearchKeyword] = useState('');
-    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const { user, logout, userLocation, setLocation, updateUserInfo } = useAuthStore();
+  const { notifications, unreadCount, fetchNotifications, addNotification, setUnreadCount, markAllAsRead } =
+    useNotificationStore();
+  const cartItems = useCartStore((s) => s.items);
+  const openCartDrawer = useCartStore((s) => s.openDrawer);
+  const { itemCount } = computeCartSummary(cartItems);
 
-    // Socket Setup for Notifications
-    useEffect(() => {
-        if (user) {
-            fetchNotifications(user.token);
+  const navigate = useNavigate();
+  const location = useLocation();
 
-            const socket = io(API_URL);
-            socket.emit('setup', user._id);
+  const [showLocationModal, setShowLocationModal] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [searchKeyword, setSearchKeyword] = useState('');
+  const [isScrolled, setIsScrolled] = useState(false);
+  const isStandalone = useIsStandaloneApp();
+  const isDesktop = useIsDesktopViewport();
+  const profileDest = resolveProfileIconDestination({
+    user,
+    isDesktop,
+    isStandalonePwa: isStandalone,
+  });
 
-            socket.on('newNotification', (notif) => {
-                addNotification(notif);
-                toast(notif.title, {
-                    icon: '🔔',
-                    style: {
-                        borderRadius: '10px',
-                        background: '#333',
-                        color: '#fff',
-                    },
-                });
-            });
+  const isHomeRoute = location.pathname === '/';
+  const isAccountRoute =
+    location.pathname === '/account' ||
+    location.pathname.startsWith('/account/') ||
+    location.pathname === '/bookings' ||
+    location.pathname.startsWith('/bookings/');
+  const isCheckoutRoute =
+    location.pathname === '/checkout' ||
+    location.pathname.startsWith('/book/');
 
-            return () => socket.disconnect();
-        }
-    }, [user]);
+  useEffect(() => {
+    if (!isHomeRoute) return undefined;
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 16);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isHomeRoute]);
 
-    // Close notifications on click outside
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (notificationRef.current && !notificationRef.current.contains(event.target)) {
-                setShowNotifications(false);
-            }
-        };
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, []);
+  const notificationRef = useRef(null);
+  const profileMenuRef = useRef(null);
 
-    const handleSearch = (e) => {
-        if (e.key === 'Enter' && searchKeyword.trim()) {
-            navigate(`/services?keyword=${encodeURIComponent(searchKeyword)}`);
-        }
+  useEffect(() => {
+    if (!user?._id) return undefined;
+    fetchNotifications('CUSTOMER');
+
+    const socket = acquireSocket(user._id);
+    if (!socket) return undefined;
+
+    const handleNewNotification = (notif) => {
+      addNotification(notif, { appType: 'CUSTOMER', showBubble: true });
+    };
+    const handleBadgeUpdate = (evt) => {
+      if (evt?.appType === 'CUSTOMER') {
+        setUnreadCount(evt.unreadCount, 'CUSTOMER');
+        if (evt.listCleared) fetchNotifications('CUSTOMER');
+      }
     };
 
-    const getAvatar = (userData) => {
-        if (userData?.avatar && userData.avatar.startsWith('http')) return userData.avatar;
-        return `https://ui-avatars.com/api/?name=${encodeURIComponent(userData?.name || 'U')}&background=ede9fe&color=4f46e5&size=80`;
+    socket.on('newNotification', handleNewNotification);
+    socket.on('notificationBadgeUpdate', handleBadgeUpdate);
+    return () => {
+      socket.off('newNotification', handleNewNotification);
+      socket.off('notificationBadgeUpdate', handleBadgeUpdate);
+      releaseSocket();
     };
+  }, [user?._id, fetchNotifications, addNotification, setUnreadCount]);
 
-    const handleLogout = () => {
-        logout();
-        navigate('/login');
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (notificationRef.current && !notificationRef.current.contains(event.target)) {
+        setShowNotifications(false);
+      }
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target)) {
+        setShowProfileMenu(false);
+      }
     };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
+  // Ensure only one header overlay is open at a time
+  const handleOpenLocation = useCallback(() => {
+    setShowNotifications(false);
+    setShowProfileMenu(false);
+    setShowLocationModal(true);
+  }, []);
 
+  const handleSetNotifications = useCallback((nextValue) => {
+    setShowNotifications((prev) => {
+      const resolved = typeof nextValue === 'function' ? nextValue(prev) : nextValue;
+      if (resolved) {
+        setShowProfileMenu(false);
+        setShowLocationModal(false);
+      }
+      return resolved;
+    });
+  }, []);
 
-    return (
-        <nav className="navbar-main">
-            <div className="container navbar-container">
-                <div className="nav-left">
-                    {/* Logo */}
-                    <Link to="/" className="navbar-logo skillnear-logo">
-                        <img src={logo} alt="SkillNear" className="navbar-logo-img" />
-                        SkillNear
-                    </Link>
+  const handleSetProfileMenu = useCallback((nextValue) => {
+    setShowProfileMenu((prev) => {
+      const resolved = typeof nextValue === 'function' ? nextValue(prev) : nextValue;
+      if (resolved) {
+        setShowNotifications(false);
+        setShowLocationModal(false);
+      }
+      return resolved;
+    });
+  }, []);
 
-                    {/* Location Selector */}
-                    <div
-                        className="navbar-location-selector"
-                        style={{ position: 'relative' }}
-                        onClick={() => setShowLocationModal(true)}
-                    >
-                        {(!userLocation?.city || userLocation.city === 'All of India') && !['/login', '/register', '/dashboard'].includes(window.location.pathname) && (
-                            <div className="location-pulse-hint animate-bounce-subtle">
-                                <span style={{ marginRight: '4px' }}>📍</span> Plz select location first
-                            </div>
-                        )}
-                        <div className="location-label">
-                            <span className="text-small">LOCATION</span>
-                        </div>
-                        <div className={`location-value ${(!userLocation?.city || userLocation.city === 'All of India') ? 'pulse-highlight' : ''}`}>
-                            <MapPin size={16} color="var(--primary)" />
-                            <span className="loc-text truncate">
-                                {userLocation?.city && userLocation?.city !== 'All of India'
-                                    ? `${userLocation.city}${userLocation.pincode ? `, ${userLocation.pincode}` : ''}`
-                                    : (userLocation?.pincode || 'Select Area')}
-                            </span>
-                            <ChevronDown size={14} color="var(--text-muted)" />
-                        </div>
-                    </div>
-                </div>
+  const submitSearch = () => {
+    const trimmed = searchKeyword.trim();
+    if (!trimmed) {
+      navigate('/');
+      return;
+    }
+    const lower = trimmed.toLowerCase();
+    const keywordMap = [
+      { re: /plumb|tap|sink|toilet|shower|drain|pipe|tank|grout/, slug: 'plumbers' },
+      { re: /electr|switch|fan|light|wiring|doorbell/, slug: 'electricians' },
+      { re: /carpent|door|lock|furniture|shelf|drill/, slug: 'carpenters' },
+      { re: /salon|spa|thread|wax|facial|manicure|pedicure|hair|massage/, slug: 'salon' },
+      { re: /clean|sofa|bath|kitchen/, slug: 'cleaning' },
+      { re: /\bac\b|cool|fridge|refrigerator|washing|geyser|chimney|tv|purifier|ro/, slug: 'ac-repair' },
+      { re: /paint|waterproof|wall/, slug: 'painters' },
+      { re: /tutor|math|coding|english/, slug: 'tutors' },
+      { re: /grocer/, slug: 'groceries' },
+    ];
+    const matched = keywordMap.find((entry) => entry.re.test(lower));
+    if (matched) {
+      navigate(`/categories/${encodeURIComponent(matched.slug)}`);
+    } else {
+      navigate('/');
+    }
+  };
 
-                {/* Search Bar */}
-                <NavbarSearch
-                    searchKeyword={searchKeyword}
-                    setSearchKeyword={setSearchKeyword}
-                    handleSearch={handleSearch}
-                />
+  const handleLogout = useCallback(() => {
+    logout();
+    navigate('/login', { replace: true });
+  }, [logout, navigate]);
 
-                {/* Right Nav Links */}
-                <div className="nav-right">
-                    <div className="nav-links-desktop hide-on-mobile hide-on-tablet">
-                        <Link to="/shops" className="navbar-link">Local Shops</Link>
-                        <Link to="/services" className="navbar-link">Services</Link>
-                        <div className="navbar-divider"></div>
-                    </div>
+  return (
+    <>
+      <header
+        className={`navbar-main${isHomeRoute ? ' is-hero-overlay' : ''}${
+          isHomeRoute && isScrolled ? ' is-scrolled' : ''
+        }${isStandalone ? ' is-standalone-app' : ''}${
+          isAccountRoute ? ' is-account-route' : ''
+        }${isCheckoutRoute ? ' is-checkout-route' : ''}`}
+      >
+        <div className="container navbar-container">
+          <div className="nav-left">
+            <Link to="/" className="navbar-logo skillnear-logo" aria-label="SkillNear home">
+              <BrandLogo size={44} ariaHidden className="navbar-logo-img" />
+              <span className="navbar-wordmark" aria-hidden="true">
+                <span>Skill</span>
+                <span>Near</span>
+              </span>
+            </Link>
 
-                    {user ? (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-                            <NotificationMenu
-                                show={showNotifications}
-                                setShow={setShowNotifications}
-                                notifications={notifications}
-                                unreadCount={unreadCount}
-                                markAllAsRead={markAllAsRead}
-                                user={user}
-                                navigate={navigate}
-                                notificationRef={notificationRef}
-                            />
-                            <UserMenu user={user} getAvatar={getAvatar} />
-                        </div>
-                    ) : (
-                        <div className="nav-auth-container">
-                            <div className="auth-btns hide-on-mobile" style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-                                <Link to="/login" className="navbar-link">Login</Link>
-                                <Link to="/register" className="btn-primary">Sign Up</Link>
-                            </div>
-                            <Link to="/login" className="btn-login-small show-on-mobile">
-                                Login
-                            </Link>
-                        </div>
-                    )}
-
-                    {/* Mobile Hamburger Logic */}
-                    <button
-                        onClick={() => setIsDrawerOpen(true)}
-                        className="show-on-mobile"
-                        style={{ background: 'none', border: 'none', color: 'var(--text-main)', padding: '4px' }}
-                    >
-                        <Menu size={24} />
-                    </button>
-                </div>
-            </div>
-
-            {/* Mobile Drawer */}
-            <MobileDrawer
-                isOpen={isDrawerOpen}
-                onClose={() => setIsDrawerOpen(false)}
-                user={user}
-                getAvatar={getAvatar}
-                handleLogout={handleLogout}
-                navigate={navigate}
-            />
-
-            {/* Location Selection Modal */}
-            <LocationModal
-                show={showLocationModal}
-                onClose={() => setShowLocationModal(false)}
-                user={user}
+            <div className="nav-search-group">
+              <LocationSelector
                 userLocation={userLocation}
-                setLocation={setLocation}
-                updateUserInfo={updateUserInfo}
+                onClick={handleOpenLocation}
+              />
+
+              <ServiceSearch
+                id="navbar-search-input"
+                value={searchKeyword}
+                onChange={setSearchKeyword}
+                onSubmit={submitSearch}
+                className="hide-on-mobile"
+              />
+            </div>
+          </div>
+
+          <nav className="nav-right" aria-label="Primary">
+            <button
+              type="button"
+              className="nav-circle-btn"
+              onClick={openCartDrawer}
+              aria-label={`Open cart (${itemCount} ${itemCount === 1 ? 'item' : 'items'})`}
+            >
+              <ShoppingBag size={18} strokeWidth={1.9} aria-hidden="true" />
+              {itemCount > 0 && <span className="notif-badge">{itemCount}</span>}
+            </button>
+
+            {user && (
+              <NotificationMenu
+                show={showNotifications}
+                setShow={handleSetNotifications}
+                notifications={notifications}
+                unreadCount={unreadCount}
+                markAllAsRead={markAllAsRead}
+                user={user}
+                navigate={navigate}
+                notificationRef={notificationRef}
+              />
+            )}
+
+            <ProfileDropdown
+              show={showProfileMenu}
+              setShow={handleSetProfileMenu}
+              user={user}
+              profileDest={profileDest}
+              onLogout={handleLogout}
+              menuRef={profileMenuRef}
             />
-        </nav>
-    );
+          </nav>
+        </div>
+
+        <div className="container nav-mobile-search show-on-mobile">
+          <ServiceSearch
+            id="mobile-nav-search"
+            value={searchKeyword}
+            onChange={setSearchKeyword}
+            onSubmit={submitSearch}
+            className="sn-service-search--mobile"
+          />
+        </div>
+      </header>
+
+      <LocationModal
+        show={showLocationModal}
+        onClose={() => setShowLocationModal(false)}
+        user={user}
+        userLocation={userLocation}
+        setLocation={setLocation}
+        updateUserInfo={updateUserInfo}
+      />
+    </>
+  );
 };
-
-
 
 export default Navbar;

@@ -4,7 +4,7 @@ services:
     runtime: node
     region: oregon           # or "singapore" if your users are in Asia
     rootDir: backend
-    buildCommand: npm install
+    buildCommand: npm install && npm run build
     startCommand: node server.js
     plan: free               # upgrade to "starter" for always-on
     envVars:
@@ -18,7 +18,9 @@ services:
       # - CLOUDINARY_CLOUD_NAME
       # - CLOUDINARY_API_KEY
       # - CLOUDINARY_API_SECRET
-      # - BREVO_API_KEY
-      # - ADMIN_EMAIL
+      # - RESEND_API_KEY
+      # - RESEND_FROM         (e.g. SkillNear <notifications@your-verified-domain>)
+      # - ADMIN_EMAIL         (recipient for admin notifications)
+      # - STREAM_API_KEY
+      # - STREAM_API_SECRET
       # - FRONTEND_URL        (your client Vercel URL)
-      # - ADMIN_FRONTEND_URL  (your admin Vercel URL)
